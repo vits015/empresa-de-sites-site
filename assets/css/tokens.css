@@ -1,0 +1,86 @@
+/* tokens.css — 3 camadas (DESIGN-SPEC §3/§5).
+   Valor cru só na camada primitiva; componente consome token semântico/componente. */
+:root {
+  /* ---- primitivos: papel, tinta e marcação ---- */
+  --papel: #F4F3EF;
+  --papel-2: #EAE8E0;
+  --tinta: #141A21;
+  --grafite: #4C5763;
+  --linha: #D9D6CB;
+  --prancheta: #1E4E79;
+  --prancheta-clara: #7FA8C9;
+  --sinal: #FF4A1C;        /* só superfícies gráficas/grandes — nunca texto pequeno */
+  --sinal-texto: #C2350E;  /* sinal quando carrega texto ou fundo de botão */
+  --branco: #FFFFFF;
+  --whatsapp: #25D366;     /* só no glifo do WhatsApp */
+
+  /* ---- primitivos: tipografia ---- */
+  --fonte: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --fonte-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  /* Revisão cruzada (Junião): duas inclinações p/ a headline de 3 linhas caber
+     com Archivo expandida (120% ≈ +15% de largura vs. fallback dos screenshots).
+     Empilhado (≤1024px) a linha ocupa a largura toda; em 2 colunas ela vive
+     em 7/12 — 8.6vw quebrava a linha entre 1025–1350px e no mobile 360/390. */
+  --fs-hero: clamp(1.7rem, 7.8vw, 3.4rem);
+  --fs-h2: clamp(1.85rem, 4.5vw + 0.5rem, 3.5rem);
+  --fs-h3: clamp(1.25rem, 1.5vw + 0.75rem, 1.625rem);
+  --fs-body: clamp(1rem, 0.4vw + 0.9rem, 1.125rem);
+  --fs-small: 0.875rem;
+  --fs-mono: 0.8125rem;
+
+  /* ---- primitivos: espaço, raio, layout ---- */
+  --esp-1: .5rem; --esp-2: 1rem; --esp-3: 1.5rem;
+  --esp-4: 2.5rem; --esp-5: 4rem; --esp-6: 6.5rem;
+  --raio: 14px;
+  --raio-p: 8px;
+  --container: 1280px;
+  --margem: clamp(20px, 5vw, 64px);
+  --header-h: 64px;
+
+  /* ---- primitivos: motion ---- */
+  --ease-assinatura: cubic-bezier(.22, 1, .36, 1);
+  --ease-saida: cubic-bezier(.55, 0, 1, .45);
+  --dur-micro: 160ms;
+  --dur-ui: 240ms;
+  --dur-entrada: 560ms;
+  --dur-hero: 900ms;
+
+  /* ---- semânticos ---- */
+  --fundo: var(--papel);
+  --fundo-alt: var(--papel-2);
+  --fundo-escuro: var(--tinta);
+  --superficie: var(--branco);
+  --texto: var(--tinta);
+  --texto-2: var(--grafite);
+  --texto-claro: var(--papel);
+  --texto-claro-2: #B9C2CC; /* grafite clareado p/ fundo tinta (contraste > 7:1) */
+  --borda: var(--linha);
+  --borda-escura: #2C3641;
+  --acao: var(--tinta);
+  --acao-texto: var(--papel);
+  --destaque: var(--sinal);
+  --destaque-texto: var(--sinal-texto);
+  --link: var(--prancheta);
+  --link-claro: var(--prancheta-clara);
+  --foco: var(--sinal);
+
+  /* ---- componente ---- */
+  --botao-fundo: var(--acao);
+  --botao-texto: var(--acao-texto);
+  --botao-fundo-hover: var(--destaque-texto);
+  --card-fundo: var(--superficie);
+  --card-borda: var(--borda);
+  --input-fundo: var(--branco);
+  --input-borda: var(--linha);
+  --input-foco: var(--prancheta);
+  --erro: var(--sinal-texto);
+}
+
+@media (max-width: 860px) {
+  :root { --header-h: 56px; }
+}
+
+@media (min-width: 1025px) {
+  /* hero em 2 colunas: fonte amarrada à largura da coluna de texto (7/12) */
+  :root { --fs-hero: clamp(2.75rem, 4.55vw, 4rem); }
+}

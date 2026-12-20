@@ -1,0 +1,86 @@
+/* base.css — reset enxuto, tipografia, foco, utilidades, reduced-motion */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--fonte);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--link); }
+ul, ol { list-style: none; padding: 0; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* sinal-texto (não sinal puro): branco sobre #FF4A1C = ~3:1, reprova p/ texto selecionado */
+::selection { background: var(--destaque-texto); color: var(--branco); }
+
+/* Foco de teclado visível em tudo (DESIGN-SPEC §10/§11) */
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.secao-escura :focus-visible,
+.menu-mobile :focus-visible {
+  outline-color: var(--texto-claro);
+  box-shadow: 0 0 0 6px var(--destaque);
+}
+
+.container {
+  width: min(var(--container), 100% - (var(--margem) * 2));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-size: var(--fs-mono);
+  letter-spacing: .02em;
+}
+
+.visualmente-oculto {
+  position: absolute; width: 1px; height: 1px;
+  clip-path: inset(50%); overflow: hidden; white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed; top: -100px; left: 16px; z-index: 200;
+  background: var(--acao); color: var(--acao-texto);
+  padding: 12px 20px; border-radius: 999px; font-weight: 600;
+  text-decoration: none; transition: top var(--dur-ui) var(--ease-assinatura);
+}
+.skip-link:focus-visible { top: 12px; }
+
+/* Entrada de seção: só título/primeiro bloco, 1× (main.js adiciona .is-in).
+   Sem JS, [data-reveal] nasce visível — regra abaixo só vale com html.js. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--dur-entrada) var(--ease-assinatura),
+              transform var(--dur-entrada) var(--ease-assinatura);
+}
+html.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Reduced-motion: durações zeradas, conteúdo nasce visível, sem varredura (JS também checa) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  html.js [data-reveal],
+  html.js .hero-entra { opacity: 1 !important; transform: none !important; }
+}

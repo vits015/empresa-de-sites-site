@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Nome provisório (PRUMO) aguardando aprovação — ver assets/js/config.js e DESIGN-SPEC §2.
+       Ao trocar o nome, atualizar também title/description/OG abaixo (são estáticos por SEO). -->
+  <title>PRUMO — estúdio de sites sob medida, sem template</title>
+  <meta name="description" content="Criamos sites modernos e personalizados para empresários e pequenos negócios: bonitos de ver, fáceis de usar no celular e feitos para transformar visita em conversa no seu WhatsApp. Peça um orçamento sem compromisso.">
+  <meta name="theme-color" content="#F4F3EF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="PRUMO — estúdio de sites sob medida, sem template">
+  <meta property="og:description" content="Seu negócio merece um site que parece tão bom quanto ele é. Sites modernos e personalizados para empresários e pequenos negócios.">
+  <!-- og:image relativo: trocar por URL absoluta quando o domínio definitivo existir. -->
+  <!-- og:image removida na publicacao: imagem binaria nao sobe pelo conector; repor depois -->
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+
+  <!-- Marca que há JS antes da pintura: estados iniciais de animação só valem com .js,
+       então sem JS (ou com erro) nenhum conteúdo nasce invisível. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="wordmark" href="#topo" aria-label="Voltar ao início">
+        <span class="wordmark-prumo" aria-hidden="true"><span class="wordmark-fio"></span><span class="wordmark-peso"></span></span>
+        <span class="wordmark-nome"><span data-site-name>PRUMO</span><span class="wordmark-reg" aria-hidden="true">®</span></span>
+        <span class="wordmark-desc" data-site-descriptor>estúdio de sites</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Seções do site">
+        <a href="#servicos" data-nav="servicos">Serviços</a>
+        <a href="#portfolio" data-nav="portfolio">Portfólio</a>
+        <a href="#processo" data-nav="processo">Processo</a>
+        <a href="#solucoes" data-nav="solucoes">Soluções</a>
+        <a href="#faq" data-nav="faq">FAQ</a>
+      </nav>
+
+      <div class="header-acoes">
+        <a class="btn btn-primario btn-header" href="#contato"><span class="btn-header-full">Pedir orçamento</span><span class="btn-header-curto">Orçamento</span></a>
+        <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+          <span class="btn-menu-linha" aria-hidden="true"></span>
+          <span class="btn-menu-linha" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile tela cheia -->
+  <div class="menu-mobile" id="menu-mobile" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="container menu-mobile-topo">
+      <span class="wordmark wordmark-claro" aria-hidden="true">
+        <span class="wordmark-nome"><span data-site-name>PRUMO</span><span class="wordmark-reg">®</span></span>
+      </span>
+      <button class="btn-fechar-menu" type="button" aria-label="Fechar menu">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <nav class="container menu-mobile-nav" aria-label="Seções do site (menu)">
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#processo">Processo</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#faq">FAQ</a>
+      <a class="menu-mobile-cta" href="#contato">Pedir orçamento <span aria-hidden="true">→</span></a>
+    </nav>
+    <p class="container menu-mobile-nota mono">sem template pronto · você fala direto com quem faz</p>
+  </div>
+
+  <main id="conteudo">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero-grid">
+        <span class="corte corte-tl" aria-hidden="true">+</span>
+        <span class="corte corte-tr" aria-hidden="true">+</span>
+        <span class="corte corte-bl" aria-hidden="true">+</span>
+        <span class="corte corte-br" aria-hidden="true">+</span>
+
+        <div class="hero-texto">
+          <p class="hero-anotacao mono hero-entra" style="--ordem:0">estúdio de sites — sob medida, sem template</p>
+          <h1 class="hero-titulo" id="hero-titulo">
+            <span class="hero-linha hero-entra" style="--ordem:1">Seu negócio merece</span>
+            <span class="hero-linha hero-entra" style="--ordem:2">um site que parece</span>
+            <span class="hero-linha hero-entra" style="--ordem:3">tão bom quanto <em class="hero-destaque">ele é.</em></span>
+          </h1>
+          <p class="hero-sub hero-entra" style="--ordem:4">
+            Criamos sites modernos e personalizados para empresários e pequenos negócios:
+            bonitos de ver, fáceis de usar no celular e feitos para transformar visita em
+            conversa no seu WhatsApp.
+          </p>
+          <div class="hero-ctas hero-entra" style="--ordem:5">
+            <a class="btn btn-primario btn-grande" href="#contato">Pedir meu orçamento <span class="btn-seta" aria-hidden="true">→</span></a>
+            <a class="link-seta" href="#portfolio">Ver um site que já fizemos <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-confianca mono hero-entra" style="--ordem:6">sem template pronto · você fala direto com quem faz · orçamento sem compromisso</p>
+        </div>
+
+        <div class="hero-peca hero-entra" style="--ordem:4">
+          <figure class="comparador" id="comparador">
+            <div class="comparador-barra" aria-hidden="true">
+              <span class="comparador-pontos"><i></i><i></i><i></i></span>
+              <span class="comparador-url mono">seu-negocio.com.br</span>
+              <span class="comparador-rotulo mono">exemplo ilustrativo</span>
+            </div>
+            <div class="comparador-palco" id="comparador-palco">
+              <!-- Camada de baixo: wireframe -->
+              <div class="mini mini-wire" aria-hidden="true">
+                <div class="mini-nav">
+                  <span class="wire-caixa wire-logo"></span>
+                  <span class="wire-linha wire-navlink"></span>
+                  <span class="wire-linha wire-navlink"></span>
+                  <span class="wire-linha wire-navlink"></span>
+                  <span class="wire-caixa wire-navbtn"></span>
+                </div>
+                <p class="mini-tag mono">rascunho</p>
+                <div class="wire-caixa wire-headline"><span class="mono">headline</span></div>
+                <div class="wire-linha wire-sub"></div>
+                <div class="wire-linha wire-sub wire-sub-curta"></div>
+                <div class="wire-caixa wire-cta"><span class="mono">botão → whatsapp</span></div>
+                <div class="mini-cards">
+                  <div class="wire-caixa wire-card"><span class="mono">serviço</span></div>
+                  <div class="wire-caixa wire-card"><span class="mono">serviço</span></div>
+                  <div class="wire-caixa wire-card"><span class="mono">foto</span></div>
+                </div>
+              </div>
+              <!-- Camada de cima: site pronto (recortada pelo divisor) -->
+              <div class="mini mini-pronto" id="mini-pronto" aria-hidden="true">
+                <div class="mini-nav">
+                  <span class="pronto-logo"><span data-site-name>PRUMO</span><i></i></span>
+                  <span class="pronto-navlink">Serviços</span>
+                  <span class="pronto-navlink">Sobre</span>
+                  <span class="pronto-navlink">Contato</span>
+                  <span class="pronto-navbtn">Orçamento</span>
+                </div>
+                <p class="mini-tag mini-tag-pronto mono">site pronto</p>
+                <p class="pronto-headline">Sua empresa,<br>bem apresentada.</p>
+                <p class="pronto-sub">O cliente entende o que você faz em segundos — e chama no WhatsApp.</p>
+                <span class="pronto-cta">Pedir orçamento →</span>
+                <div class="mini-cards">
+                  <div class="pronto-card"><strong>Serviços</strong><span>o que você oferece</span></div>
+                  <div class="pronto-card"><strong>Confiança</strong><span>quem já fez, mostra</span></div>
+                  <div class="pronto-card pronto-card-foto"><span class="mono">sua foto aqui</span></div>
+                </div>
+              </div>
+              <!-- Divisor -->
+              <div class="comparador-divisor" id="comparador-divisor" aria-hidden="true"></div>
+              <button class="comparador-alca" id="comparador-alca" type="button" role="slider"
+                      aria-label="Comparar rascunho e site pronto"
+                      aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"
+                      aria-valuetext="62% site pronto">
+                <span aria-hidden="true">↔</span>
+              </button>
+            </div>
+            <figcaption class="comparador-legenda mono">
+              <span>← arraste: do rascunho ao site pronto</span>
+              <span class="comparador-legenda-nota">é assim que o seu também nasce</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="regua-servicos" aria-label="Formatos que fazemos">
+        <p class="container mono">
+          single page <span aria-hidden="true">·</span> landing page <span aria-hidden="true">·</span>
+          site institucional <span aria-hidden="true">·</span> site personalizado <span aria-hidden="true">·</span>
+          e-commerce
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="secao-cabecalho" data-reveal>
+          <h2 class="secao-titulo" id="servicos-titulo">O que a gente<br>constrói pra você.</h2>
+          <p class="secao-intro">Cinco formatos, do primeiro passo à loja completa. Toque num formato para comparar e já deixar ele escolhido no pedido de orçamento.</p>
+        </div>
+
+        <ul class="servicos-lista">
+          <li>
+            <a class="servico" href="#solucoes" data-formato="Single Page">
+              <span class="servico-num mono" aria-hidden="true">01</span>
+              <span class="servico-nome">Single Page</span>
+              <span class="servico-corpo">
+                <span class="servico-desc">Uma página única e direta com tudo que o cliente precisa saber: o que você faz, onde fica e como falar com você. Ideal para começar a existir na internet sem complicação.</span>
+                <span class="servico-entregas mono">1 página / whatsapp / mapa e contato</span>
+              </span>
+              <span class="servico-seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="#solucoes" data-formato="Landing Page">
+              <span class="servico-num mono" aria-hidden="true">02</span>
+              <span class="servico-nome">Landing Page</span>
+              <span class="servico-corpo">
+                <span class="servico-desc">Página focada em uma oferta só — um serviço, uma promoção, um lançamento — feita para a pessoa agir: pedir orçamento, agendar ou comprar.</span>
+                <span class="servico-entregas mono">foco em conversão / formulário / pronta para anúncio</span>
+              </span>
+              <span class="servico-seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="#solucoes" data-formato="Site Institucional">
+              <span class="servico-num mono" aria-hidden="true">03</span>
+              <span class="servico-nome">Site Institucional</span>
+              <span class="servico-corpo">
+                <span class="servico-desc">A casa oficial da sua empresa na internet: quem somos, serviços, portfólio e contato, com a cara da sua marca e estrutura para crescer.</span>
+                <span class="servico-entregas mono">várias páginas / identidade da marca / seo básico</span>
+              </span>
+              <span class="servico-seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="#solucoes" data-formato="Site Personalizado">
+              <span class="servico-num mono" aria-hidden="true">04</span>
+              <span class="servico-nome">Site Personalizado</span>
+              <span class="servico-corpo">
+                <span class="servico-desc">Projeto sob medida, desenhado do zero para o seu negócio: visual exclusivo, animações, áreas especiais e as funções que você precisar.</span>
+                <span class="servico-entregas mono">design exclusivo / motion design / funções sob medida</span>
+              </span>
+              <span class="servico-seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li>
+            <a class="servico" href="#solucoes" data-formato="E-commerce">
+              <span class="servico-num mono" aria-hidden="true">05</span>
+              <span class="servico-nome">E-commerce</span>
+              <span class="servico-corpo">
+                <span class="servico-desc">Sua loja aberta 24 horas: catálogo, carrinho e pagamento online, com a mesma qualidade visual dos nossos sites institucionais.</span>
+                <span class="servico-entregas mono">catálogo / carrinho / pagamento online</span>
+              </span>
+              <span class="servico-seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PORTFÓLIO ================= -->
+    <section class="secao secao-escura" id="portfolio" aria-labelledby="portfolio-titulo">
+      <div class="container">
+        <div class="secao-cabecalho" data-reveal>
+          <h2 class="secao-titulo" id="portfolio-titulo">Trabalho no ar,<br>não promessa.</h2>
+          <p class="secao-intro">Somos um estúdio novo e mostramos exatamente o que já entregamos. Este é o primeiro projeto publicado — o portfólio cresce a cada cliente, sem foto de banco fingindo ser trabalho nosso.</p>
+        </div>
+
+        <!-- Preenchido por portfolio.js a partir de window.PROJETOS (assets/js/data.js) -->
+        <div id="portfolio-projetos"></div>
+        <noscript>
+          <p class="portfolio-noscript">
+            Nosso primeiro projeto publicado é o site da
+            <a href="https://site-yse.vercel.app" target="_blank" rel="noopener">TWR Corretora de Seguros ↗</a>
+            — corretor de seguros com atendimento online em todo o Brasil, formulário de cotação e botão de WhatsApp.
+          </p>
+        </noscript>
+
+        <a class="proximo-projeto" href="#contato">
+          <span class="proximo-projeto-texto">O próximo site aqui pode ser o seu.</span>
+          <span class="proximo-projeto-cta mono">pedir orçamento <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= PROCESSO ================= -->
+    <section class="secao" id="processo" aria-labelledby="processo-titulo">
+      <div class="container">
+        <div class="secao-cabecalho" data-reveal>
+          <h2 class="secao-titulo" id="processo-titulo">Do primeiro olá<br>ao site no ar.</h2>
+          <p class="secao-intro">Você acompanha cada etapa e aprova o visual antes de virar código. Sem surpresa no caminho — e sem tecniquês.</p>
+        </div>
+
+        <div class="processo" id="processo-trilho-wrap">
+          <div class="processo-trilho" aria-hidden="true"><span class="processo-progresso" id="processo-progresso"></span></div>
+          <ol class="processo-etapas">
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">1</span>
+              <h3>Conversa</h3>
+              <p>Você conta o que seu negócio faz e o que espera do site. Sem compromisso e sem tecniquês.</p>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">2</span>
+              <h3>Proposta</h3>
+              <p>Você recebe a proposta com o formato ideal, o que está incluído e o valor fechado — antes de qualquer compromisso.</p>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">3</span>
+              <h3>Design</h3>
+              <p>Desenhamos a cara do seu site e você aprova o visual antes de virar código.</p>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">4</span>
+              <h3>Construção</h3>
+              <p>Programamos, testamos no celular e no computador e ajustamos os detalhes com você.</p>
+            </li>
+            <li class="etapa">
+              <span class="etapa-num" aria-hidden="true">5</span>
+              <h3>No ar</h3>
+              <p>Publicamos, conferimos tudo funcionando e te mostramos como usar. O site é seu.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUÇÕES ================= -->
+    <section class="secao secao-alt" id="solucoes" aria-labelledby="solucoes-titulo">
+      <div class="container">
+        <div class="secao-cabecalho" data-reveal>
+          <h2 class="secao-titulo" id="solucoes-titulo">Qual formato cabe<br>no seu negócio?</h2>
+          <p class="secao-intro">Compare e peça o orçamento do seu. O valor é sob medida — depende do tamanho e das funções do projeto — e você recebe a proposta fechada antes de decidir.</p>
+        </div>
+
+        <div class="tabela-wrap" data-reveal>
+          <table class="solucoes-tabela">
+            <caption class="visualmente-oculto">Comparativo dos cinco formatos de site, sem preços: o orçamento é personalizado.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Formato</th>
+                <th scope="col">Indicado para</th>
+                <th scope="col">Estrutura</th>
+                <th scope="col">Inclui</th>
+                <th scope="col"><span class="visualmente-oculto">Pedir orçamento</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="mono solucao-num" aria-hidden="true">01</span> Single Page</th>
+                <td data-rotulo="Indicado para">Quem está começando e precisa existir na internet</td>
+                <td data-rotulo="Estrutura">1 página completa</td>
+                <td data-rotulo="Inclui">Apresentação, serviços resumidos, WhatsApp e mapa</td>
+                <td class="solucao-acao"><a class="link-seta" href="#contato" data-formato="Single Page">Quero esse formato <span aria-hidden="true">→</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mono solucao-num" aria-hidden="true">02</span> Landing Page</th>
+                <td data-rotulo="Indicado para">Divulgar uma oferta, serviço ou campanha</td>
+                <td data-rotulo="Estrutura">1 página focada</td>
+                <td data-rotulo="Inclui">Argumento de venda, formulário e botão de ação</td>
+                <td class="solucao-acao"><a class="link-seta" href="#contato" data-formato="Landing Page">Quero esse formato <span aria-hidden="true">→</span></a></td>
+              </tr>
+              <tr class="solucao-destaque">
+                <th scope="row">
+                  <span class="mono solucao-num" aria-hidden="true">03</span> Site Institucional
+                  <span class="solucao-selo mono">comece por aqui se você ainda não tem site</span>
+                </th>
+                <td data-rotulo="Indicado para">Empresa que quer presença completa e credibilidade</td>
+                <td data-rotulo="Estrutura">Várias páginas</td>
+                <td data-rotulo="Inclui">Quem somos, serviços, portfólio, contato e SEO básico</td>
+                <td class="solucao-acao"><a class="link-seta" href="#contato" data-formato="Site Institucional">Quero esse formato <span aria-hidden="true">→</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mono solucao-num" aria-hidden="true">04</span> Site Personalizado</th>
+                <td data-rotulo="Indicado para">Quem quer visual exclusivo e funções especiais</td>
+                <td data-rotulo="Estrutura">Sob medida</td>
+                <td data-rotulo="Inclui">Design do zero, animações e integrações</td>
+                <td class="solucao-acao"><a class="link-seta" href="#contato" data-formato="Site Personalizado">Quero esse formato <span aria-hidden="true">→</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="mono solucao-num" aria-hidden="true">05</span> E-commerce</th>
+                <td data-rotulo="Indicado para">Quem quer vender online</td>
+                <td data-rotulo="Estrutura">Loja completa</td>
+                <td data-rotulo="Inclui">Catálogo, carrinho e pagamento online</td>
+                <td class="solucao-acao"><a class="link-seta" href="#contato" data-formato="E-commerce">Quero esse formato <span aria-hidden="true">→</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="solucoes-aviso mono">valores sob medida: o orçamento depende do tamanho e das funções do seu projeto. peça o seu — sem compromisso.</p>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="secao" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-grid">
+        <div class="secao-cabecalho faq-cabecalho" data-reveal>
+          <h2 class="secao-titulo" id="faq-titulo">Perguntas de quem nunca contratou um site</h2>
+          <p class="secao-intro">Não achou a sua? Pergunta no formulário aqui embaixo — a gente responde sem compromisso.</p>
+        </div>
+
+        <div class="faq-lista" data-reveal>
+          <div class="faq-item">
+            <h3><button class="faq-pergunta" type="button" aria-expanded="false" aria-controls="faq-r1" id="faq-p1">
+              Quanto custa um site? <span class="faq-icone" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="faq-resposta" id="faq-r1" role="region" aria-labelledby="faq-p1" hidden>
+              <div class="faq-resposta-inner"><p>Depende do formato e das funções. Por isso o orçamento é personalizado: você conta o que precisa, a gente devolve a proposta com valor fechado, sem surpresa depois. Pedir não custa nada.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-pergunta" type="button" aria-expanded="false" aria-controls="faq-r2" id="faq-p2">
+              Eu não tenho logo nem textos. E agora? <span class="faq-icone" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="faq-resposta" id="faq-r2" role="region" aria-labelledby="faq-p2" hidden>
+              <div class="faq-resposta-inner"><p>A gente te ajuda a organizar: indicamos o que escrever em cada parte e trabalhamos com o que você já tem. Se precisar de identidade visual completa, conversamos sobre isso na proposta.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-pergunta" type="button" aria-expanded="false" aria-controls="faq-r3" id="faq-p3">
+              O site funciona bem no celular? <span class="faq-icone" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="faq-resposta" id="faq-r3" role="region" aria-labelledby="faq-p3" hidden>
+              <div class="faq-resposta-inner"><p>Sim — a maioria dos seus clientes vai chegar pelo celular, então desenhamos pensando nele primeiro e testamos nos dois tamanhos de tela.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-pergunta" type="button" aria-expanded="false" aria-controls="faq-r4" id="faq-p4">
+              Depois de pronto, o site é meu? <span class="faq-icone" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="faq-resposta" id="faq-r4" role="region" aria-labelledby="faq-p4" hidden>
+              <div class="faq-resposta-inner"><p>É seu. Você recebe o site publicado e a orientação para usar e pedir ajustes quando precisar.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3><button class="faq-pergunta" type="button" aria-expanded="false" aria-controls="faq-r5" id="faq-p5">
+              Vocês fazem manutenção depois? <span class="faq-icone" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="faq-resposta" id="faq-r5" role="region" aria-labelledby="faq-p5" hidden>
+              <div class="faq-resposta-inner"><p>Fazemos ajustes e evoluções sob demanda. Na proposta a gente combina como funciona para o seu caso.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section class="secao secao-escura contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="container contato-grid">
+        <div class="contato-texto" data-reveal>
+          <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
+          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Respondemos com os próximos passos e a proposta — sem compromisso.</p>
+          <!-- href/label ajustados por main.js conforme config.js:
+               com WhatsApp confirmado abre wa.me; sem número, leva ao formulário (sem botão morto nem número falso). -->
+          <a class="btn btn-whatsapp btn-grande" id="btn-whatsapp" href="#formulario-orcamento">
+            <svg class="icone-whatsapp" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.19-.31a8.06 8.06 0 0 1-1.24-4.31c0-4.47 3.64-8.11 8.11-8.11 4.47 0 8.11 3.64 8.11 8.11s-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.28.37-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.65-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+            <span id="btn-whatsapp-label">Chamar no WhatsApp</span>
+          </a>
+          <p class="contato-nota mono" id="contato-nota" hidden></p>
+          <p class="contato-divisor mono" aria-hidden="true">ou preencha aqui ↓</p>
+        </div>
+
+        <form class="formulario" id="formulario-orcamento" novalidate data-reveal>
+          <div class="campo">
+            <label for="campo-nome">Seu nome <span aria-hidden="true">*</span></label>
+            <input id="campo-nome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" aria-describedby="erro-nome" required>
+            <p class="campo-erro" id="erro-nome" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="campo-whatsapp">Seu WhatsApp <span aria-hidden="true">*</span></label>
+            <input id="campo-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(DDD) 9 9999-9999" aria-describedby="erro-whatsapp" required>
+            <p class="campo-erro" id="erro-whatsapp" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="campo-tipo">Tipo de site</label>
+            <select id="campo-tipo" name="tipo">
+              <option value="Ainda não sei" selected>Ainda não sei</option>
+              <option value="Single Page">Single Page</option>
+              <option value="Landing Page">Landing Page</option>
+              <option value="Site Institucional">Site Institucional</option>
+              <option value="Site Personalizado">Site Personalizado</option>
+              <option value="E-commerce">E-commerce</option>
+            </select>
+            <p class="campo-dica mono" id="dica-formato" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="campo-negocio">Qual é o seu negócio? <span aria-hidden="true">*</span></label>
+            <input id="campo-negocio" name="negocio" type="text" placeholder="Ex.: barbearia, clínica, loja de roupas…" aria-describedby="erro-negocio" required>
+            <p class="campo-erro" id="erro-negocio" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="campo-mensagem">O que você imagina para o site?</label>
+            <textarea id="campo-mensagem" name="mensagem" rows="4" placeholder="Conte em poucas linhas: o que você vende, o que o site precisa ter…"></textarea>
+          </div>
+
+          <button class="btn btn-primario btn-grande btn-enviar" id="btn-enviar" type="submit">
+            Enviar e pedir orçamento <span class="btn-seta" aria-hidden="true">→</span>
+          </button>
+
+          <div class="form-resultado" id="form-resultado" role="status" aria-live="polite" hidden>
+            <p class="form-resultado-titulo" id="form-resultado-titulo"></p>
+            <label class="visualmente-oculto" for="form-mensagem-pronta">Mensagem montada para enviar</label>
+            <textarea class="form-mensagem-pronta" id="form-mensagem-pronta" rows="4" readonly hidden></textarea>
+            <button class="btn btn-secundario" id="btn-copiar" type="button" hidden>Copiar mensagem</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div class="rodape-marca">
+        <span class="wordmark">
+          <span class="wordmark-prumo" aria-hidden="true"><span class="wordmark-fio"></span><span class="wordmark-peso"></span></span>
+          <span class="wordmark-nome"><span data-site-name>PRUMO</span><span class="wordmark-reg" aria-hidden="true">®</span></span>
+        </span>
+        <p class="rodape-desc"><span data-site-name>PRUMO</span> — <span data-site-descriptor>estúdio de sites</span></p>
+        <p class="rodape-email" id="rodape-email" hidden></p>
+      </div>
+      <nav class="rodape-nav" aria-label="Seções do site (rodapé)">
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#processo">Processo</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato">Pedir orçamento</a>
+      </nav>
+    </div>
+    <div class="container rodape-base mono">
+      <span>© <span id="ano-atual">2026</span> <span data-site-name>PRUMO</span></span>
+      <span>feito à mão, sem template — inclusive este site.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+  <script src="assets/js/hero-slider.js"></script>
+  <script src="assets/js/form.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
