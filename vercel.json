@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/previas/clinica-estetica-premium/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1w39pKGllETcrJQRxS4F6lAiFB5-uQdkl"
+    }
+  ]
+}
