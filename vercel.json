@@ -199,6 +199,18 @@
     {
       "source": "/previas/valhalla-pizzas-artesanais/og.jpg",
       "destination": "https://drive.google.com/uc?export=download&id=1cHea1QUdOJPXhXV1Up8UTLw4c8uioq2c"
+    },
+    {
+      "source": "/previas/marina-cunha-arquitetura/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1WLDb5ChQn2Bk3YJAUM4bTHH09OABlKH6"
+    },
+    {
+      "source": "/previas/tenari-arquitetura/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1pBDx5UtMjYFDe3E73c46er0ool1oiPen"
+    },
+    {
+      "source": "/previas/m2-arquitetura-salvador/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1MogKbjZelx4gPhPVxokORzr0gN5RPG8S"
     }
   ]
 }
