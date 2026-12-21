@@ -1,8 +1,204 @@
 {
   "rewrites": [
     {
+      "source": "/previas/4beauty-salao-e-barbearia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1SwOLW8OIlmHyoHNmM-nq4F5uqyPpK1UX"
+    },
+    {
+      "source": "/previas/academia-champion/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1_SyrrR7knPaZGTRG2zqQwCm98d-ePVgx"
+    },
+    {
+      "source": "/previas/academia-enforma-fitness/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1Fc3LIL1C5kNcqb53qfwsc8FcXE2xhSgU"
+    },
+    {
+      "source": "/previas/advocacia-barreto-e-gomes/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1OSeWs6UoR-dM0VAhrFWstILW0FZq2EIg"
+    },
+    {
+      "source": "/previas/aldenia-corretora-de-imoveis/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1SE4ATxqrnRSCRH9Qf7edHqwagyfOhk7M"
+    },
+    {
+      "source": "/previas/ale-studio/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1iAsw627_5NU5DmeOU0ScCM7vn0aJcpPp"
+    },
+    {
+      "source": "/previas/autotech-oficina-mecanica/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1ayoHrU8VeZDTP2ZyKxccg-rvFgAvA47Q"
+    },
+    {
+      "source": "/previas/badoo-burger/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1baXUIW9AUsot0xEtWeklnOOG6qzxZUa8"
+    },
+    {
+      "source": "/previas/barbearia-do-rafa/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=18SATI1cwx_IC5I0bD5WlukxTgAIkMZsb"
+    },
+    {
+      "source": "/previas/barbearia-dr-navalha/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=15X8lzQf-CPtDpJZgdPtYaRiMrlTCbBt3"
+    },
+    {
+      "source": "/previas/barber-prime-pituba/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1RDGmv914jQ3qgxY0fsgynwPANrF5h-sU"
+    },
+    {
+      "source": "/previas/central-pet/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=12isdzffU6aRXY2vcO5IpxmtQvjsmQlA9"
+    },
+    {
+      "source": "/previas/clinica-bio-derme/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1EwZYSyz8jPdDNB9ejxK3i7TBSA6eD9mt"
+    },
+    {
+      "source": "/previas/clinica-central-prime/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1lt28hW0KhTcMX7HOGcoilKs3snS3qsuV"
+    },
+    {
+      "source": "/previas/clinica-estetica-belo-corpo/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1lH_jn58n4mEn362ijkPbXEfnNSBYd8ia"
+    },
+    {
+      "source": "/previas/clinica-estetica-edeilma-ferrer/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1NQlpD33Oa0DkHdA4lHv8ym3q3hpyRBRR"
+    },
+    {
       "source": "/previas/clinica-estetica-premium/og.jpg",
       "destination": "https://drive.google.com/uc?export=download&id=1w39pKGllETcrJQRxS4F6lAiFB5-uQdkl"
+    },
+    {
+      "source": "/previas/clinica-favi-fisioterapia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1RD6e7i5FqtiI-OddUHVc8GW0Br8HhD4Z"
+    },
+    {
+      "source": "/previas/clinica-larissa-assis-estetica/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1fvLeUjjVgQoNqSUmTR9BOMTJzjZIgFNA"
+    },
+    {
+      "source": "/previas/clinica-lotus-odontologia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1g1Y1tOfZvKWWlwoC2gr18H94DQg07xxI"
+    },
+    {
+      "source": "/previas/clinica-np-nathalia-pimenta/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1HNSMNl32BeMiT9WaNqX5i3NQIROrWH6e"
+    },
+    {
+      "source": "/previas/clinica-odontologica-gng/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=12c44Gnu8CvHRNrIC_x-fB7_v0VWW6hAA"
+    },
+    {
+      "source": "/previas/clinica-odontologica-mab/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1YtfR3-fODc1UEaUeldhTz7nzhlGrclTj"
+    },
+    {
+      "source": "/previas/clinica-veterinaria-sao-bernardo/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1Uq2rYPgfovXBH3UD_LpWdJ22JZPIKFl-"
+    },
+    {
+      "source": "/previas/core-studio-pilates/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1zrMbsactbpC0J8CdqoiUIjcq9-n6MUsI"
+    },
+    {
+      "source": "/previas/debora-trindade-harmonizacao/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1Ctew1jtHj8c0h5H7fnPFWR7W7Z1Bq3a3"
+    },
+    {
+      "source": "/previas/dompet/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1k--gxCtoZNc0QQX-a4nFUV-PhUYmRLFr"
+    },
+    {
+      "source": "/previas/erica-bretas-ortodontia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1UsDCqkxhky2E3QuvKv5j1Wn05txcvku6"
+    },
+    {
+      "source": "/previas/essence-clinica-odontologica/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=15TRqtK3pKpQ-AgjYnPqVOzaBqEUJiyl1"
+    },
+    {
+      "source": "/previas/indira-ayama-harmonizacao/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1JpJsIC302v1GJUiMxVUaejoDSnMkuRWd"
+    },
+    {
+      "source": "/previas/instituto-vinicius-magalhaes/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=14vESwW9I5beJeJYy95blT-XfG8ZYeP_x"
+    },
+    {
+      "source": "/previas/isadora-menezes-beauty/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1spGmU52vML168aJkN8JEbceK_daVuzhs"
+    },
+    {
+      "source": "/previas/js-racoes/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1MoHW71pWCYWbXWQxYhLSrOTdmLMtbJMB"
+    },
+    {
+      "source": "/previas/marias-gastro-bar/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1Du-SIoc1Z1XTbCOlEOLICEPXxjseepKZ"
+    },
+    {
+      "source": "/previas/mw-oficina-mecanica/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1ThR1uOET_p87jCEj2rJ2mOQ3hgD-zob3"
+    },
+    {
+      "source": "/previas/odonto-salvador/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1qK9gDSYg0P0FtbZgyDlyx5kSmuw7YTHB"
+    },
+    {
+      "source": "/previas/oficina-mecanica-garagem-82/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1-GWNRKcO6L5oI-YYwQkj6jgToDEnwsA4"
+    },
+    {
+      "source": "/previas/oh-my-pet/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=16CGJMop00dmgJO_o08KKbtC9VnviOY_1"
+    },
+    {
+      "source": "/previas/persona-salao-de-beleza-e-cursos/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=17ENnYgLVUI4FtIuH3k9gZdJbIf3ZA1wn"
+    },
+    {
+      "source": "/previas/pet-e-cia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1NSGAxT0UYL6WwGt-tSc3jd3HXT9meDAS"
+    },
+    {
+      "source": "/previas/pet-shop-4-pets-4-you/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1rEXOgTDoRQe5X_RiLYZ5hS70snkqELqk"
+    },
+    {
+      "source": "/previas/pizzaria-q-delicia-iapi/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1puw6a_C1xjl3Bip5EstgeKrr46fsna6-"
+    },
+    {
+      "source": "/previas/rainha-do-banco-de-couro/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1NbCveQQaaw83VFKU7pCeXi6Qf-fM_cbB"
+    },
+    {
+      "source": "/previas/salone/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1rv5SSXGEDbtGqRuOn3anVtcGpZv5mo_U"
+    },
+    {
+      "source": "/previas/sara-oliveira-harmonizacao/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1D7rsqn6v_Ej9ehjDkY9DfWNggTlAIMjl"
+    },
+    {
+      "source": "/previas/sette-restaurante/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1zMOcKSimIq-bc0HV6-VDphbeXwzzO3hE"
+    },
+    {
+      "source": "/previas/sou-mais-pilates-e-fisioterapia/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=18I2ufWsYWuXvYHBvQd1ZJ9CHTq0nwYws"
+    },
+    {
+      "source": "/previas/stop-cabula/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1f4ttnjJgqtvdr6PQxWzMOBeZOJ44Dtfk"
+    },
+    {
+      "source": "/previas/studio-samantha-mota/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=10LcUFrrt8wkC4vw62S9F8mEpx4ziaYR-"
+    },
+    {
+      "source": "/previas/valhalla-pizzas-artesanais/og.jpg",
+      "destination": "https://drive.google.com/uc?export=download&id=1cHea1QUdOJPXhXV1Up8UTLw4c8uioq2c"
     }
   ]
 }
