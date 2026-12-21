@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Marina Cunha — Arquitetura e Decoração em Salvador e Litoral (prévia)</title>
+<meta name="description" content="Prévia conceitual: arquitetura e decoração em Salvador e Litoral, com projetos recentes e solicitação de orçamento pelo WhatsApp num lugar só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#F6F1E9;--texto:#2B241C;--muted:#6B5D4F;--primaria:#8A5A33;--acento:#C49A6C;--cartao:#FFFDF8;--linha:#E3D6C4;--escuro:#241B12}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:Manrope,system-ui,sans-serif;line-height:1.65;overflow-x:clip}
+:focus-visible{outline:3px solid var(--primaria);outline-offset:3px}
+.banner{position:sticky;top:0;z-index:50;background:var(--escuro);color:#fff;text-align:center;padding:11px 16px;font-size:13.5px;font-weight:700;border-bottom:2px dashed var(--acento)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--linha)}
+.header-in{display:flex;align-items:center;gap:16px;min-height:76px;flex-wrap:wrap;padding-block:10px}
+.marca{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--texto);min-height:48px}
+.mono{font-family:Fraunces,Georgia,serif;border:1.5px solid var(--primaria);color:var(--primaria);padding:10px 12px;line-height:1;letter-spacing:.08em}
+.wordmark{font-family:Fraunces,Georgia,serif;font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1.15}
+.wordmark small{display:block;font-family:Manrope,sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--primaria)}
+nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--texto);text-decoration:none;font-weight:700;padding:12px;min-height:48px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--primaria);text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--primaria);color:#fff!important;text-decoration:none;font-weight:800;padding:14px 26px;min-height:52px;border-radius:999px;border:2px solid var(--primaria);transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{background:transparent;color:var(--primaria)!important}
+.btn.peq{min-height:48px;padding:10px 20px}
+.hero{padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--primaria)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(2.4rem,6vw,4.3rem);line-height:1.05;margin:16px 0 20px}
+h1 em{font-style:italic;color:var(--primaria)}
+.lead{font-size:1.13rem;color:var(--muted);max-width:34rem}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.nota{margin-top:16px;font-size:.92rem;color:var(--muted)}
+.nota a{color:var(--primaria);font-weight:800}
+.painel{aspect-ratio:4/5;border-radius:22px;background:linear-gradient(160deg,#EADCC6 0%,#D9BE97 45%,#A97B4F 100%);position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(43,36,28,.22)}
+.painel::before{content:"";position:absolute;inset:12% 14% auto;height:52%;border:2px solid rgba(255,253,248,.85);border-bottom:0;border-radius:999px 999px 0 0}
+.painel::after{content:"";position:absolute;left:14%;right:14%;bottom:150px;height:2px;background:rgba(255,253,248,.85);box-shadow:0 -54px 0 rgba(255,253,248,.5),0 -108px 0 rgba(255,253,248,.32)}
+.painel figcaption{position:absolute;left:20px;right:20px;bottom:20px;background:#241B12;color:#fff;padding:14px 18px;border-radius:14px;font-size:.95rem}
+section{padding:72px 0}
+section.alt{background:var(--cartao);border-block:1px solid var(--linha)}
+h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;margin:12px 0 14px}
+.sub{color:var(--muted);max-width:42rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--fundo);border:1px solid var(--linha);border-radius:18px;padding:30px}
+.alt .card{background:var(--fundo)}
+.card .num{font-family:Fraunces,serif;color:var(--acento);font-size:1.1rem}
+.card h3{font-family:Fraunces,Georgia,serif;font-size:1.35rem;margin:10px 0 8px}
+.card p{color:var(--muted)}
+.card a{color:var(--primaria);font-weight:800}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.passo{border-top:2px solid var(--acento);padding-top:18px}
+.passo b{font-family:Fraunces,serif;font-size:1.6rem;color:var(--primaria)}
+.passo h3{margin:6px 0}
+.passo p{color:var(--muted);font-size:.96rem}
+.final{background:var(--escuro);color:#F6F1E9;text-align:center}
+.final .sub{margin:0 auto;color:#D8C8B2}
+.final .ctas{justify-content:center}
+footer{padding:34px 0;background:var(--escuro);color:#CBB99E;border-top:1px solid #3A2D1E;font-size:.92rem}
+footer a{color:#fff}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:860px){.hero-grid,.grid,.grid2,.passos{grid-template-columns:1fr}.hero{padding:48px 0 56px}section{padding:52px 0}nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="banner">Prévia conceitual criada pela Prumo Studio — ainda não é o site oficial da Marina Cunha.</div>
+<header><div class="wrap header-in">
+<a class="marca" href="#topo" aria-label="Marina Cunha Arquitetura e Decoração"><span class="mono">MC</span><span class="wordmark">Marina Cunha<small>Arquitetura e Decoração</small></span></a>
+<nav aria-label="Seções">
+<a href="#projetos">Projetos</a><a href="#frentes">Frentes</a><a href="#processo">Processo</a>
+<a class="btn peq" href="https://wa.me/5571997270054" target="_blank" rel="noopener">Solicitar orçamento</a>
+</nav></div></header>
+
+<main id="topo">
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">Salvador e Litoral</p>
+<h1>Seu espaço, pensado <em>do projeto ao detalhe.</em></h1>
+<p class="lead">Arquitetura e decoração com portfólio vivo: os projetos recentes que você já acompanha no Instagram, reunidos num endereço só — e o orçamento a um toque, sem caçar link na bio.</p>
+<div class="ctas">
+<a class="btn" href="https://wa.me/5571997270054" target="_blank" rel="noopener">Solicitar orçamento no WhatsApp</a>
+<a class="btn sec" href="#projetos">Ver projetos recentes</a>
+</div>
+<p class="nota">Atendimento em Salvador e Litoral · <a href="https://instagram.com/marinacunha.arquitetura" target="_blank" rel="noopener">@marinacunha.arquitetura</a></p>
+</div>
+<figure class="painel" role="img" aria-label="Composição conceitual em tons quentes que remete a um arco arquitetônico">
+<figcaption>Portfólio, frentes de trabalho e contato — sem depender só do feed.</figcaption>
+</figure>
+</div></div>
+
+<section class="alt" id="projetos"><div class="wrap reveal">
+<p class="eyebrow">Projetos recentes</p>
+<h2>O que já está saindo do papel</h2>
+<p class="sub">Trabalhos divulgados recentemente no Instagram da Marina — aqui, eles ganham uma vitrine permanente, fácil de compartilhar com quem está decidindo contratar.</p>
+<div class="grid grid2">
+<article class="card"><span class="num">01</span><h3>Atelier Vanessa Schramm</h3>
+<p>Projeto comercial apresentado em uma sequência de posts e reels em dezembro de 2026, mostrando o espaço em mais de uma frente.</p>
+<p style="margin-top:14px"><a href="https://instagram.com/marinacunha.arquitetura" target="_blank" rel="noopener">Ver no Instagram →</a></p></article>
+<article class="card"><span class="num">02</span><h3>Clínica Palazzo</h3>
+<p>Projeto divulgado em dezembro de 2026 — outro exemplo de ambiente profissional pensado para receber bem quem entra.</p>
+<p style="margin-top:14px"><a href="https://instagram.com/marinacunha.arquitetura" target="_blank" rel="noopener">Ver no Instagram →</a></p></article>
+</div>
+</div></section>
+
+<section id="frentes"><div class="wrap reveal">
+<p class="eyebrow">Frentes de trabalho</p>
+<h2>Da ideia à entrega do ambiente</h2>
+<div class="grid">
+<article class="card"><span class="num">01</span><h3>Projeto de arquitetura</h3><p>Estudo do espaço, layout e desenho do ambiente antes de qualquer obra começar — decisão com clareza, não no improviso.</p></article>
+<article class="card"><span class="num">02</span><h3>Interiores e decoração</h3><p>Materiais, mobiliário, iluminação e composição: o acabamento que transforma um cômodo em um lugar com identidade.</p></article>
+<article class="card"><span class="num">03</span><h3>Ambientes comerciais</h3><p>Espaços de atendimento e venda que comunicam a marca de quem ocupa — como nos projetos recentes do portfólio.</p></article>
+</div>
+</div></section>
+
+<section class="alt" id="processo"><div class="wrap reveal">
+<p class="eyebrow">Como funciona</p>
+<h2>Um caminho simples para começar</h2>
+<div class="passos">
+<div class="passo"><b>1</b><h3>Conversa inicial</h3><p>Você conta o espaço e o que quer transformar, pelo WhatsApp.</p></div>
+<div class="passo"><b>2</b><h3>Orçamento</h3><p>A Marina avalia a demanda e retorna com a proposta de trabalho.</p></div>
+<div class="passo"><b>3</b><h3>Projeto</h3><p>Desenho e definições do ambiente, alinhados com você.</p></div>
+<div class="passo"><b>4</b><h3>Próximas etapas</h3><p>Escopo e acompanhamento a combinar com a Marina, conforme o seu projeto.</p></div>
+</div>
+</div></section>
+
+<section class="final"><div class="wrap reveal">
+<p class="eyebrow" style="color:var(--acento)">Vamos tirar do feed?</p>
+<h2>Seu próximo projeto pode começar aqui</h2>
+<p class="sub">Chame no WhatsApp, conte sobre o seu espaço em Salvador ou no Litoral e solicite um orçamento.</p>
+<div class="ctas">
+<a class="btn" href="https://wa.me/5571997270054" target="_blank" rel="noopener">Solicitar orçamento</a>
+<a class="btn sec" style="color:#fff!important;border-color:#fff" href="https://instagram.com/marinacunha.arquitetura" target="_blank" rel="noopener">Ver o Instagram</a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p><strong style="color:#fff">Marina Cunha — Arquitetura e Decoração</strong> · Salvador e Litoral · <a href="https://instagram.com/marinacunha.arquitetura" target="_blank" rel="noopener">@marinacunha.arquitetura</a> · <a href="https://wa.me/5571997270054" target="_blank" rel="noopener">(71) 99727-0054</a></p>
+<p style="margin-top:8px">Prévia conceitual da Prumo Studio, sem vínculo oficial. Conteúdo baseado apenas em informações públicas do perfil.</p>
+</div></footer>
+<script>
+if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'))}else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}
+</script>
+</body>
+</html>
