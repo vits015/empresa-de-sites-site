@@ -392,7 +392,7 @@
       <div class="container faq-grid">
         <div class="secao-cabecalho faq-cabecalho" data-reveal>
           <h2 class="secao-titulo" id="faq-titulo">Perguntas de quem nunca contratou um site</h2>
-          <p class="secao-intro">Não achou a sua? Pergunta no formulário aqui embaixo — a gente responde sem compromisso.</p>
+          <p class="secao-intro">Não achou a sua? Monte sua pergunta no formulário aqui embaixo e copie a mensagem pronta — sem compromisso.</p>
         </div>
 
         <div class="faq-lista" data-reveal>
@@ -445,10 +445,11 @@
       <div class="container contato-grid">
         <div class="contato-texto" data-reveal>
           <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
-          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Respondemos com os próximos passos e a proposta — sem compromisso.</p>
-          <!-- Retorno inbound só por e-mail/formulário (WhatsApp proibido nesta tarefa).
-               O e-mail exibido vem de config.js (email) via main.js quando o Vitor confirmar. -->
-          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página — respondemos por e-mail, sem compromisso</p>
+          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. O formulário monta sua mensagem de pedido de orçamento para você copiar — sem compromisso.</p>
+          <!-- Modo honesto: config.js sem formEndpoint/email confirmados.
+               O formulário NÃO envia nem captura dados; só monta a mensagem para copiar.
+               Só prometer envio/resposta por e-mail após o Vitor confirmar endpoint/e-mail. -->
+          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página para montar e copiar sua mensagem — ele ainda não envia nem captura seus dados</p>
           <p class="contato-email" id="contato-email" hidden></p>
         </div>
 
@@ -490,12 +491,12 @@
           </div>
 
           <button class="btn btn-primario btn-grande btn-enviar" id="btn-enviar" type="submit">
-            Enviar e pedir orçamento <span class="btn-seta" aria-hidden="true">→</span>
+            Montar mensagem de orçamento <span class="btn-seta" aria-hidden="true">→</span>
           </button>
 
           <div class="form-resultado" id="form-resultado" role="status" aria-live="polite" hidden>
             <p class="form-resultado-titulo" id="form-resultado-titulo"></p>
-            <label class="visualmente-oculto" for="form-mensagem-pronta">Mensagem montada para enviar</label>
+            <label class="visualmente-oculto" for="form-mensagem-pronta">Mensagem montada para copiar</label>
             <textarea class="form-mensagem-pronta" id="form-mensagem-pronta" rows="4" readonly hidden></textarea>
             <button class="btn btn-secundario" id="btn-copiar" type="button" hidden>Copiar mensagem</button>
           </div>

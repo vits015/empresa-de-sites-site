@@ -18,7 +18,7 @@
     if (!dados.nome || dados.nome.trim().length < 2)
       erros.nome = "Falta seu nome para a gente saber como te chamar.";
     if (!emailValido(dados.email))
-      erros.email = "Confira o e-mail — é por ele que a gente responde.";
+      erros.email = "Confira o e-mail — ele entra na mensagem montada para você copiar.";
     if (!dados.negocio || dados.negocio.trim().length < 2)
       erros.negocio = "Conta pra gente qual é o seu negócio.";
     return erros;
@@ -141,14 +141,14 @@
         mostrarResultado("Recebido! A gente responde no seu e-mail para continuar a conversa.", null);
         form.reset();
       }).catch(function () {
-        mostrarResultado("Não conseguimos enviar agora. Copie a mensagem e mande para o e-mail exibido nesta página:", mensagem);
+        mostrarResultado("Não conseguimos enviar agora e nada foi capturado. Copie a mensagem abaixo para guardar seu pedido:", mensagem);
       }).finally(function () {
         botao.disabled = false;
         botao.innerHTML = rotuloBotao;
       });
     } else {
       /* sem endpoint confirmado (decisão do Vitor pendente) — nada de sucesso fingido */
-      mostrarResultado("Mensagem pronta — copie e envie para o e-mail exibido nesta página para pedir seu orçamento:", mensagem);
+      mostrarResultado("Mensagem pronta — copie a mensagem abaixo. Este formulário ainda não envia nem captura seus dados: nada foi enviado.", mensagem);
     }
   });
 })();
