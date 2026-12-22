@@ -16,6 +16,6 @@ window.SITE = {
   name: "PRUMO", // PROVISÓRIO — aguardando aprovação do Vitor (opções na DESIGN-SPEC §2)
   descriptor: "estúdio de sites",
   whatsappNumber: "", // NÃO USAR: retorno por WhatsApp proibido (ordem do Vitor, tarefa #477). Manter vazio.
-  formEndpoint: "", // DECISÃO DO VITOR — destino do formulário (POST JSON). Opção A (FormSubmit): "https://formsubmit.co/ajax/<e-mail confirmado>". Opção B: URL de endpoint próprio que ele indicar. Vazio = formulário só monta a mensagem para copiar (não captura).
-  email: "" // DECISÃO DO VITOR — e-mail da Prumo a confirmar. Preenchido, aparece no contato e no rodapé (mailto). Não inventar endereço.
+  formEndpoint: "", // SEM endpoint ativado: FormSubmit exigiria confirmação/ativação externa do e-mail. Vazio = formulário só monta a mensagem para copiar (não envia nem captura); destino inbound é o e-mail abaixo (mailto).
+  email: "prumostudi015@gmail.com" // Aprovado pelo Vitor em 22/12/2026 (#107b) como destino de contato da página. Aparece no contato e no rodapé (mailto).
 };
