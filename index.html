@@ -108,6 +108,10 @@
             <a class="link-seta" href="#portfolio">Ver um site que já fizemos <span aria-hidden="true">↓</span></a>
           </div>
           <p class="hero-confianca mono hero-entra" style="--ordem:6">sem template pronto · você fala direto com quem faz · orçamento sem compromisso</p>
+          <p class="proposta-card hero-entra" style="--ordem:7">
+            <strong>Página única parecida com a prévia: R$ 250,00</strong>
+            <span>prazo de 3 dias úteis · uma rodada de ajuste · pagamento por Pix</span>
+          </p>
         </div>
 
         <div class="hero-peca hero-entra" style="--ordem:4">
@@ -264,7 +268,7 @@
         <noscript>
           <p class="portfolio-noscript">
             Nosso primeiro projeto publicado é o site da
-            <a href="https://site-yse.vercel.app" target="_blank" rel="noopener">TWR Corretora de Seguros ↗</a>
+            <a href="https://site-yse.vercel.app" target="_blank" rel="noopener">RBM Corretora de Seguros ↗</a>
             — corretor de seguros com atendimento online em todo o Brasil, formulário de cotação e botão de WhatsApp.
           </p>
         </noscript>
@@ -327,7 +331,7 @@
 
         <div class="tabela-wrap" data-reveal>
           <table class="solucoes-tabela">
-            <caption class="visualmente-oculto">Comparativo dos cinco formatos de site, sem preços: o orçamento é personalizado.</caption>
+            <caption class="visualmente-oculto">Comparativo dos cinco formatos de site. A página única parecida com a prévia custa R$ 250,00; os demais formatos têm orçamento personalizado.</caption>
             <thead>
               <tr>
                 <th scope="col">Formato</th>
@@ -379,7 +383,7 @@
             </tbody>
           </table>
         </div>
-        <p class="solucoes-aviso mono">valores sob medida: o orçamento depende do tamanho e das funções do seu projeto. peça o seu — sem compromisso.</p>
+        <p class="solucoes-aviso mono">página única parecida com a prévia: R$ 250,00, prazo de 3 dias úteis, uma rodada de ajuste, pagamento por Pix. outros formatos: valor sob medida, conforme tamanho e funções.</p>
       </div>
     </section>
 
@@ -397,7 +401,7 @@
               Quanto custa um site? <span class="faq-icone" aria-hidden="true">+</span>
             </button></h3>
             <div class="faq-resposta" id="faq-r1" role="region" aria-labelledby="faq-p1" hidden>
-              <div class="faq-resposta-inner"><p>Depende do formato e das funções. Por isso o orçamento é personalizado: você conta o que precisa, a gente devolve a proposta com valor fechado, sem surpresa depois. Pedir não custa nada.</p></div>
+              <div class="faq-resposta-inner"><p>A página única parecida com a prévia custa R$ 250,00, com prazo de 3 dias úteis, uma rodada de ajuste e pagamento por Pix. Outros formatos dependem do tamanho e das funções: você conta o que precisa e a gente devolve a proposta com valor fechado, sem surpresa depois. Pedir não custa nada.</p></div>
             </div>
           </div>
           <div class="faq-item">
@@ -442,14 +446,10 @@
         <div class="contato-texto" data-reveal>
           <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
           <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Respondemos com os próximos passos e a proposta — sem compromisso.</p>
-          <!-- href/label ajustados por main.js conforme config.js:
-               com WhatsApp confirmado abre wa.me; sem número, leva ao formulário (sem botão morto nem número falso). -->
-          <a class="btn btn-whatsapp btn-grande" id="btn-whatsapp" href="#formulario-orcamento">
-            <svg class="icone-whatsapp" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-2.99-.19-.31a8.06 8.06 0 0 1-1.24-4.31c0-4.47 3.64-8.11 8.11-8.11 4.47 0 8.11 3.64 8.11 8.11s-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.28.37-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.37 1 2.53.12.16 1.73 2.64 4.19 3.7.59.25 1.04.41 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.65-1.16.2-.57.2-1.05.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
-            <span id="btn-whatsapp-label">Chamar no WhatsApp</span>
-          </a>
-          <p class="contato-nota mono" id="contato-nota" hidden></p>
-          <p class="contato-divisor mono" aria-hidden="true">ou preencha aqui ↓</p>
+          <!-- Retorno inbound só por e-mail/formulário (WhatsApp proibido nesta tarefa).
+               O e-mail exibido vem de config.js (email) via main.js quando o Vitor confirmar. -->
+          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página — respondemos por e-mail, sem compromisso</p>
+          <p class="contato-email" id="contato-email" hidden></p>
         </div>
 
         <form class="formulario" id="formulario-orcamento" novalidate data-reveal>
@@ -460,9 +460,9 @@
           </div>
 
           <div class="campo">
-            <label for="campo-whatsapp">Seu WhatsApp <span aria-hidden="true">*</span></label>
-            <input id="campo-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(DDD) 9 9999-9999" aria-describedby="erro-whatsapp" required>
-            <p class="campo-erro" id="erro-whatsapp" hidden></p>
+            <label for="campo-email">Seu e-mail <span aria-hidden="true">*</span></label>
+            <input id="campo-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@exemplo.com.br" aria-describedby="erro-email" required>
+            <p class="campo-erro" id="erro-email" hidden></p>
           </div>
 
           <div class="campo">

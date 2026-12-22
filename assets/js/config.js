@@ -15,7 +15,7 @@
 window.SITE = {
   name: "PRUMO", // PROVISÓRIO — aguardando aprovação do Vitor (opções na DESIGN-SPEC §2)
   descriptor: "estúdio de sites",
-  whatsappNumber: "", // PROVISÓRIO — só dígitos com DDI+DDD, ex.: "5571999999999". NÃO inventar.
-  formEndpoint: "", // PROVISÓRIO — URL que recebe POST JSON do formulário. Vazio = modo copiar/WhatsApp.
-  email: "" // PROVISÓRIO — só aparece no rodapé quando preenchido.
+  whatsappNumber: "", // NÃO USAR: retorno por WhatsApp proibido (ordem do Vitor, tarefa #477). Manter vazio.
+  formEndpoint: "", // DECISÃO DO VITOR — destino do formulário (POST JSON). Opção A (FormSubmit): "https://formsubmit.co/ajax/<e-mail confirmado>". Opção B: URL de endpoint próprio que ele indicar. Vazio = formulário só monta a mensagem para copiar (não captura).
+  email: "" // DECISÃO DO VITOR — e-mail da Prumo a confirmar. Preenchido, aparece no contato e no rodapé (mailto). Não inventar endereço.
 };

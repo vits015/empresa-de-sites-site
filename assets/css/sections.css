@@ -62,6 +62,14 @@
   align-items: center; gap: var(--esp-2) var(--esp-3);
 }
 .hero-confianca { margin-top: var(--esp-3); color: var(--texto-2); }
+.proposta-card {
+  margin-top: var(--esp-3); max-width: 54ch;
+  border: 1.5px solid var(--texto); border-radius: var(--raio);
+  background: var(--superficie); padding: 14px 18px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.proposta-card strong { font-size: 1.12rem; font-weight: 780; }
+.proposta-card span { color: var(--texto-2); }
 
 /* entrada orquestrada do hero (só com JS; stagger total < 500ms) */
 html.js .hero-entra {
@@ -409,7 +417,8 @@ html.js .hero-entra {
   display: grid; grid-template-columns: 5fr 6fr;
   gap: clamp(36px, 6vw, 88px); align-items: start;
 }
-.contato-texto .btn-whatsapp { margin-top: var(--esp-4); }
+.contato-email { margin-top: var(--esp-3); }
+.contato-email a { color: var(--texto-claro); font-weight: 650; }
 .contato-nota { margin-top: var(--esp-2); color: var(--texto-claro-2); }
 .contato-divisor { margin-top: var(--esp-4); color: var(--texto-claro-2); }
 
@@ -445,6 +454,7 @@ html.js .hero-entra {
   .hero-peca { order: 5; max-width: 560px; width: 100%; margin-top: var(--esp-4); }
   .hero-ctas .link-seta { order: 6; margin-top: var(--esp-2); align-self: flex-start; }
   .hero-confianca { order: 7; }
+  .proposta-card { order: 8; }
   .projeto-visual, .projeto-invertido .projeto-visual { grid-column: 1 / 13; order: initial; }
   .projeto-info, .projeto-invertido .projeto-info { grid-column: 1 / 13; order: initial; }
   .faq-grid, .contato-grid { grid-template-columns: 1fr; }

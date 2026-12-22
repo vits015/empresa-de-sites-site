@@ -16,41 +16,15 @@
   if (ano) ano.textContent = String(new Date().getFullYear());
 
   if (cfg.email) {
-    var emailEl = document.getElementById("rodape-email");
-    if (emailEl) {
+    ["rodape-email", "contato-email"].forEach(function (id) {
+      var emailEl = document.getElementById(id);
+      if (!emailEl) return;
       var a = document.createElement("a");
       a.href = "mailto:" + cfg.email;
       a.textContent = cfg.email;
       emailEl.appendChild(a);
       emailEl.hidden = false;
-    }
-  }
-
-  var btnWhats = document.getElementById("btn-whatsapp");
-  var btnWhatsLabel = document.getElementById("btn-whatsapp-label");
-  var contatoNota = document.getElementById("contato-nota");
-  if (btnWhats) {
-    if (cfg.whatsappNumber) {
-      var numero = String(cfg.whatsappNumber).replace(/\D/g, "");
-      btnWhats.href = "https://wa.me/" + numero + "?text=" +
-        encodeURIComponent("Olá! Quero um orçamento de site para o meu negócio.");
-      btnWhats.target = "_blank";
-      btnWhats.rel = "noopener";
-    } else {
-      /* sem número confirmado: nada de número falso nem botão morto —
-         o botão leva ao formulário e diz isso com honestidade */
-      btnWhats.href = "#formulario-orcamento";
-      if (btnWhatsLabel) btnWhatsLabel.textContent = "Preencher o formulário";
-      /* revisão cruzada: sem ícone de WhatsApp num botão que não abre WhatsApp,
-         e nota voltada ao visitante (sem confissão de placeholder; "ao lado"
-         também estava errado no mobile, onde o formulário fica abaixo) */
-      var iconeWhats = btnWhats.querySelector(".icone-whatsapp");
-      if (iconeWhats) iconeWhats.style.display = "none";
-      if (contatoNota) {
-        contatoNota.textContent = "preencha o formulário nesta página — ele monta sua mensagem pronta para enviar";
-        contatoNota.hidden = false;
-      }
-    }
+    });
   }
 
   /* ---------- header: borda ao rolar ---------- */
