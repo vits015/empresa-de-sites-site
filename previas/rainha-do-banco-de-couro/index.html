@@ -178,9 +178,9 @@ document.querySelectorAll('.swatch').forEach(b=>b.addEventListener('click',()=>{
  document.querySelectorAll('.leather').forEach(p=>p.style.fill=b.dataset.fill);
  render(`Amostra ${state.color} aplicada no banco.`);
 }));
-document.querySelectorAll('[data-intent]').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.chip[data-intent]').forEach(b=>b.addEventListener('click',()=>{
  state.intent=b.dataset.intent;state.label=b.dataset.label;
- document.querySelectorAll('[data-intent]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ document.querySelectorAll('.chip[data-intent]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
  render(state.intent==='assento'?'Só o assento em destaque — o encosto sai de cena.':state.intent==='orcamento'?'Orçamento primeiro, decisão depois.':'Banco completo, do encosto ao assento.');
 }));
 render('Banco marrom no amostrário — toque numa cor para trocar.');
