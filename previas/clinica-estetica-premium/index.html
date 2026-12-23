@@ -1,168 +1,138 @@
-<!DOCTYPE html>
-<!-- prumo-motion-v1 · prévia refeita #863 · clinica-estetica-premium -->
-<html lang="pt-BR" data-motion="prumo-motion-v1"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta name="prumo-motion" content="prumo-motion-v1">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- prumo-motion-v2 -->
+<meta name="prumo-motion" content="prumo-motion-v2">
 <title>Clínica Estética Premium — prévia conceitual de site</title>
-<meta name="description" content="Prévia conceitual de Clínica Estética Premium (Estética e harmonização) em Salvador/BA. Não é o site oficial do negócio.">
-<style>:root{--accent:#211D1A;--accent-soft:color-mix(in srgb,#211D1A 45%,#fff);--ink:#1D1712;--bg:#FFFDF8;--card:#fff;
---tint:color-mix(in srgb,#211D1A 10%,#FFFDF8);--line:color-mix(in srgb,#211D1A 26%,#E8DFD2);
---hero-bg:#171310;--hero-ink:#F8F3EC;--pattern:radial-gradient(560px 380px at 88% 0%,color-mix(in srgb,#211D1A 34%,transparent),transparent 65%),radial-gradient(420px 320px at 4% 100%,color-mix(in srgb,#211D1A 22%,transparent),transparent 65%);--radius:24px;
---display:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+<meta name="description" content="Prévia conceitual de site de Clínica Estética Premium, feita pela Prumo Studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#F4F2EE;--ink:#1C1A17;--accent:#211D1A;--on-accent:#F4F2EE;--line:#D8D2C8;--panel:#FFFFFF;--radius:12px;--display:'Archivo',system-ui,sans-serif;--ui:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.banner{background:var(--ink);color:var(--bg);text-align:center;padding:9px 16px;font-size:13px;letter-spacing:.02em}
+.banner b{font-weight:700}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.navlinks{display:flex;gap:22px;font-size:15px}.navlinks a{text-decoration:none;opacity:.82}.navlinks a:hover{opacity:1;color:var(--accent)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--radius);background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;border:1px solid var(--accent);transition:transform .18s ease-out,opacity .18s}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:scale(.98)}
+.cta.small{min-height:44px;padding:9px 16px;font-size:15px}
+.hero{padding:56px 0 44px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-family:var(--display);font-size:clamp(2.9rem,6vw,5.2rem);line-height:1.0;letter-spacing:-.03em;margin:0 0 20px;font-weight:700}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{font-size:19px;max-width:34em;margin:0 0 26px;opacity:.88}
+.addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;margin-top:18px;opacity:.75}
+.sim{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.sim h2{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.sim p.lead{margin:0 0 18px;opacity:.82;font-size:15.5px}
+.label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin:18px 0 9px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:46px;padding:10px 17px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;transition:background .18s,color .18s,transform .18s}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.msg{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.msg .label{margin-top:0}
+.msgtext{font-size:16.5px;margin:0 0 16px}
+.feedback{font-weight:700;color:var(--accent);min-height:1.4em;margin:12px 0 0}
+.micro{font-size:13.5px;opacity:.68;margin-top:10px}
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+section.block h2{font-family:var(--display);font-size:clamp(2rem,3.6vw,2.9rem);letter-spacing:-.025em;line-height:1.05;margin:0 0 22px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:64px 1fr 1.4fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.row .n{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--accent);font-weight:700}
+.row h3{margin:0;font-size:18px}.row p{margin:0;opacity:.85}
+.final{padding:56px 0 64px;border-top:1px solid var(--line);text-align:left}
+.final h2{font-family:var(--display);font-size:clamp(2.2rem,4.5vw,3.6rem);letter-spacing:-.03em;line-height:1.02;margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;opacity:.72;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.maplink{font-weight:700;color:var(--accent)}
+.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease-out,transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding-top:38px}.navlinks{display:none}.row{grid-template-columns:44px 1fr}.row p{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;overflow-x:hidden;padding-bottom:84px}
-a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.banner{background:#141A21;color:#fff;text-align:center;font-size:.92rem;padding:.65rem 1rem;position:sticky;top:0;z-index:60}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header.site{position:sticky;top:44px;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.wordmark{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px}
-nav a:hover{background:var(--tint)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.5rem;border-radius:999px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border:2px solid var(--accent);transition:transform .18s ease-out,box-shadow .18s ease-out;cursor:pointer;font-size:1rem}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--line)}
-.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink)}
-.hero:before{content:"";position:absolute;inset:0;background:var(--pattern);opacity:.5;pointer-events:none}
-.hero:after{content:attr(data-word);position:absolute;right:-.05em;bottom:-.32em;font-family:var(--display);font-size:clamp(7rem,17vw,15rem);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 38%,transparent);opacity:.55;pointer-events:none;white-space:nowrap}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 24px 84px;max-width:1180px;margin:0 auto}
-.hero.flip .hero-in{grid-template-columns:.95fr 1.05fr}.hero.flip .hero-copy{order:2}
-.place{font-weight:700;color:var(--accent-soft);margin:0 0 18px;font-size:1rem}
-h1{font-family:var(--display);font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;font-weight:800}
-h1 em{font-style:normal;color:var(--accent-soft);box-shadow:inset 0 -.28em 0 var(--tint)}
-.sub{font-size:1.18rem;max-width:34rem;margin:0 0 30px;opacity:.92}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.fact{border:1px solid var(--line);border-radius:18px;padding:.45rem .9rem;font-size:.92rem;font-weight:600;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.4}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.entra{animation:rise .55s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
-/* painel simulação */
-.panel{background:var(--card);color:var(--ink);border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.16);padding:26px;position:relative}
-.panel h2{font-size:1.45rem;margin:0 0 6px;font-family:var(--display);line-height:1.2}
-.panel .hint{margin:0 0 18px;opacity:.8;font-size:.98rem}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.tab{min-height:48px;padding:.6rem 1.05rem;border-radius:999px;border:2px solid var(--line);background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);transition:all .18s ease-out}
-.tab:hover{border-color:var(--accent);transform:translateY(-1px)}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
-.stage{border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--radius) - 6px);padding:20px;background:var(--tint);min-height:150px}
-.stage .big{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.15;margin:0 0 8px}
-.stage p{margin:0 0 14px}
-.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.96rem}
-.msg b{color:var(--accent)}
-.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
-.bar i{display:block;height:100%;width:25%;background:var(--accent);border-radius:99px;transition:width .35s cubic-bezier(.22,1,.36,1)}
-.pause{margin-top:16px;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
-.pause:hover{border-color:var(--accent)}
-.shape-arch .panel{border-radius:160px 160px 24px 24px;padding:68px 46px 30px}
-.shape-ticket .panel{background-image:radial-gradient(circle at 0 50%,transparent 14px,var(--card) 15px),radial-gradient(circle at 100% 50%,transparent 14px,var(--card) 15px)}
-.shape-blueprint .panel{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px}
-.shape-paw .stage{background-image:radial-gradient(circle 7px at 92% 18%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent),radial-gradient(circle 5px at 86% 30%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent),radial-gradient(circle 5px at 97% 32%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent)}
-.shape-yarn .stage{background-image:repeating-radial-gradient(circle at 92% 20%,transparent 0 9px,color-mix(in srgb,var(--accent) 30%,transparent) 9px 11px)}
-.shape-gauge .bar i{background:repeating-linear-gradient(90deg,var(--accent) 0 14px,color-mix(in srgb,var(--accent) 60%,#fff) 14px 18px)}
-.shape-bars .stage{background-image:repeating-linear-gradient(90deg,transparent 0 34px,color-mix(in srgb,var(--accent) 14%,transparent) 34px 48px)}
-/* marquee */
-.marquee{overflow:hidden;background:var(--accent);color:#fff;padding:14px 0}
-.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite;font-family:var(--display);font-weight:700;font-size:1.15rem;white-space:nowrap}
-.marquee:hover .marquee-track,body.paused .marquee-track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:84px 0}section.alt{background:var(--tint)}section.dark{background:#16130F;color:#F7F2EA}
-section.dark a{color:#fff}h2.sec{font-family:var(--display);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.015em}
-.lead{font-size:1.12rem;max-width:42rem;margin:0 0 36px;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s ease-out,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card .num{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent)}
-.card h3{margin:.4rem 0 .5rem;font-size:1.25rem}.card p{margin:0;opacity:.88}
-section.dark .card{background:#221D16;border-color:#3A332A;color:#F7F2EA}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
-.step{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
-.step b{font-family:var(--display);font-size:2.4rem;color:var(--accent);display:block}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:1.08rem;list-style:none}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--accent);transition:transform .2s}
-details[open ] summary:after{transform:rotate(45deg)}
-details p{margin:0 0 18px;max-width:44rem;opacity:.9}
-.final{text-align:left}.final .btn{font-size:1.1rem;padding:1rem 2rem}
-footer{padding:44px 0 30px;border-top:1px solid var(--line);font-size:.98rem}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
-.sticky-cta a{display:flex;justify-content:center;align-items:center;min-height:56px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.reveal{transition:opacity .5s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}
-.js .reveal{opacity:.25;transform:translateY(16px)}.js .reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.facts{display:none}.hero-in,.hero.flip .hero-in{grid-template-columns:1fr;padding:30px 20px 48px;gap:26px}.sub{font-size:1.05rem;margin-bottom:20px}h1{margin-bottom:14px}.place{margin-bottom:10px}.hero.flip .hero-copy{order:0}
-h1{font-size:2.55rem}section{padding:60px 0}.sticky-cta{display:block}header.site{top:66px}nav{display:none}.shape-arch .panel{border-radius:110px 110px 24px 24px;padding:56px 30px 26px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
-</style></head>
-<body class="shape-arch"><!-- prumo-motion-v1 -->
-<div class="banner">Prévia conceitual criada para demonstração — não é o site oficial de Clínica Estética Premium.</div>
-<header class="site"><div class="wrap header-in">
-<a class="wordmark" href="#topo">Clínica Estética Premium</a>
-<nav aria-label="Principal"><a href="#interacao">Qual cuidado combina com você?</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
-<a class="btn" href="https://wa.me/5571991657357?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp</a></div></header>
-<main id="topo">
-<section class="hero" style="padding:0" data-word="Estética"><div class="hero-in">
-<div class="hero-copy">
-<p class="place entra">Clínica Estética Premium · Salvador/BA</p>
-<h1 class="entra d1">Estética com procedimento, endereço e agendamento.</h1>
-<p class="sub entra d2">Quem pesquisa antes de agendar encontra tudo aqui — e chama direto no WhatsApp.</p>
-<div class="cta-row entra d3"><a class="btn" href="https://wa.me/5571991657357?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a>
-<a class="btn ghost" href="#interacao" style="color:inherit!important;border-color:currentColor">Testar a interação ↓</a></div>
-<div class="facts entra d4"><span class="fact">R. Silveira Martins, 215, CEP 41150-000, Salvador/BA</span></div>
+.poster{padding:64px 0 48px}
+.poster h1{font-size:clamp(3.2rem,11.5vw,6.5rem);font-weight:800;letter-spacing:-.04em;line-height:.96;text-transform:none}
+.poster h1 em{font-style:normal;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em}
+.line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.line>span{display:block;animation:maskUp .7s cubic-bezier(.22,1,.36,1) both}
+.line:nth-child(2)>span{animation-delay:.12s}.line:nth-child(3)>span{animation-delay:.24s}
+@keyframes maskUp{from{transform:translateY(110%)}to{transform:none}}
+.band{margin-bottom:8px}
+.band .feedback{font-family:var(--display);font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink);min-height:2.4em}
+@media(max-width:860px){.poster{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){.line>span{transform:none}}
+</style>
+</head>
+<body>
+<div class="banner">Prévia conceitual de site — feita pela <b>Prumo Studio</b></div>
+
+<div class="wrap">
+<nav><a class="brand" href="#topo">Clínica Estética Premium</a><div class="navlinks"><a href="#sim">Por onde começar</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></div><a class="cta small cta-wa" href="https://wa.me/5571991657357" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></nav>
+<header class="poster" id="topo">
+<h1><span class="line"><span>Estética</span></span><span class="line"><span><em>Premium</em>,</span></span><span class="line"><span>em Salvador.</span></span></h1>
+<p class="sub rise d2">R. Silveira Martins, 215. Sem enfeite: escolha por onde quer começar e a conversa abre com a mensagem pronta.</p>
+<a class="cta cta-wa rise d3" href="https://wa.me/5571991657357" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+<p class="addr rise d3">R. Silveira Martins, 215, CEP 41150-000, Salvador/BA<br>WhatsApp (71) 99165-7357</p>
+</header>
+<div class="sim band reveal" id="sim">
+<h2>Por onde começar?</h2>
+<p class="lead">Toque numa intenção — a faixa responde e monta a sua mensagem.</p>
+<p class="label">O que você procura</p>
+<div class="chips">
+<button class="chip" data-group="intencao" data-val="uma avaliação" data-frase="Avaliação primeiro: você entende o que faz sentido para você antes de qualquer decisão." aria-pressed="true">Avaliação</button>
+<button class="chip" data-group="intencao" data-val="conhecer os procedimentos" data-frase="Conhecer antes de decidir: pergunte o que a clínica oferece e tire suas dúvidas." aria-pressed="false">Conhecer procedimentos</button>
+<button class="chip" data-group="intencao" data-val="agendar um horário" data-frase="Direto ao ponto: diga o período e combine o horário na conversa." aria-pressed="false">Agendar</button>
 </div>
-<div class="panel entra d2" id="interacao" aria-label="Quiz &#x27;qual cuidado combina com você&#x27; (sem promessa médica)">
-<h2>Qual cuidado combina com você?</h2><p class="hint">Toque numa opção — o painel muda na hora e a mensagem fica pronta. Roda sozinho; pause quando quiser.</p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-title="Atendimento direto" data-desc="Toque no botão e fale direto com Clínica Estética Premium — a conversa abre com mensagem pronta." data-msg="Olá! Vim pela prévia do site de Clínica Estética Premium e quero mais informações.">Quero agendar</button><button class="tab" role="tab" aria-selected="false" data-title="A confirmar com o negócio" data-desc="Serviços, itens e valores reais entram aqui após confirmação — nenhum preço é inventado nesta prévia." data-msg="Olá! Pode me passar os serviços e valores?">Serviços e valores</button><button class="tab" role="tab" aria-selected="false" data-title="Localização" data-desc="R. Silveira Martins, 215, CEP 41150-000, Salvador/BA" data-msg="Olá! Pode me passar o endereço e o horário de funcionamento?">Como chegar</button></div>
-<div class="stage" aria-live="polite"><p class="big" id="stage-big"></p><p id="stage-txt"></p>
-<div class="msg" id="stage-msg"></div><div class="bar" aria-hidden="true"><i id="stage-bar"></i></div></div>
-<button class="pause" id="pause" type="button">Pausar animação</button>
-</div></div></section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Clínica Estética Premium ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span></div></div>
-<section id="servicos"><div class="wrap">
-<h2 class="sec reveal">O que Clínica Estética Premium oferece</h2>
-<p class="lead reveal">Itens e categorias confirmados com a casa entram aqui — nenhum item nem preço é inventado nesta prévia.</p>
-<div class="grid"><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Serviços a confirmar</h3><p>Informação real entra aqui após confirmação com o negócio — nada inventado nesta prévia.</p></article><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Preço e horário a confirmar</h3><p>Informação real entra aqui após confirmação com o negócio — nada inventado nesta prévia.</p></article><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Atendimento direto</h3><p>Atendimento direto em Salvador/BA. Detalhes confirmados direto com Clínica Estética Premium.</p></article></div></div></section>
-<section class="dark" id="como"><div class="wrap">
-<h2 class="sec reveal">Três passos até falar direto</h2>
-<p class="lead reveal">Sem formulário complicado e sem intermediário: o caminho é o contato oficial de Clínica Estética Premium.</p>
-<div class="steps">
-<div class="step reveal"><b>01</b><h3>Toque no botão</h3><p>A conversa abre já com uma mensagem pronta — é só enviar.</p></div>
-<div class="step reveal"><b>02</b><h3>Conte o que procura</h3><p>Diga o que você precisa e tire suas dúvidas direto com a equipe.</p></div>
-<div class="step reveal"><b>03</b><h3>Combine direto</h3><p>Horário, valores e próximos passos são combinados na conversa.</p></div>
-</div></div></section>
-<section class="alt" id="contato"><div class="wrap">
-<h2 class="sec reveal">Onde fica, como falar</h2><p><strong>Endereço:</strong> R. Silveira Martins, 215, CEP 41150-000, Salvador/BA</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Silveira%20Martins%2C%20215%2C%20CEP%2041150-000%2C%20Salvador/BA">Ver no mapa →</a></p>
-<p style="margin-top:28px"><a class="btn" href="https://wa.me/5571991657357?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></p></div></section>
-<section><div class="wrap">
-<h2 class="sec reveal">Antes de chamar</h2>
-<details><summary>O que aparece nesta prévia?</summary><p>Uma demonstração de como o site de Clínica Estética Premium pode apresentar serviços, localização e contato. Não é o site oficial.</p></details>
-<details><summary>Como falo com Clínica Estética Premium?</summary><p>Pelo botão desta página, que aponta para o canal oficial informado na prévia original.</p></details>
-<details><summary>E preço e horário?</summary><p>Preço e horário são confirmados direto com o negócio — nada é inventado aqui.</p></details>
+<p class="label">Prefere qual período?</p>
+<div class="chips">
+<button class="chip" data-group="periodo" data-val="de manhã" aria-pressed="false">Manhã</button>
+<button class="chip" data-group="periodo" data-val="à tarde" aria-pressed="true">Tarde</button>
+<button class="chip" data-group="periodo" data-val="à noite" aria-pressed="false">Noite</button>
+</div>
+<p class="feedback" id="feedback" aria-live="polite">Avaliação primeiro: você entende o que faz sentido para você antes de qualquer decisão.</p>
+<div class="msg"><p class="label">Mensagem pronta</p>
+<p class="msgtext" id="mensagem"></p>
+<a class="cta cta-wa" href="https://wa.me/5571991657357" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+<p class="micro">Procedimentos e horários são confirmados na conversa — nada é prometido aqui.</p></div>
+</div>
+<section class="block reveal" id="como"><h2>Começo sem rodeio</h2>
+<div class="rows">
+<div class="row"><span class="n">01</span><h3>Escolha a intenção</h3><p>Avaliação, conhecer procedimentos ou agendar.</p></div>
+<div class="row"><span class="n">02</span><h3>Envie a mensagem</h3><p>Ela já vai montada com intenção e período.</p></div>
+<div class="row"><span class="n">03</span><h3>Confirme na conversa</h3><p>Procedimento, dia e horário direto com a Premium.</p></div>
 </div></section>
-<section class="dark final"><div class="wrap">
-<h2 class="sec reveal">Pronto para falar com Clínica Estética Premium?</h2>
-<p class="lead reveal">Um toque e a conversa começa, com a mensagem já pronta.</p>
-<a class="btn" href="https://wa.me/5571991657357?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></div></section>
-</main>
-<footer><div class="wrap"><span><strong>Clínica Estética Premium</strong> · Salvador/BA</span>
-<span>Prévia conceitual Prumo Studio — não é o site oficial.</span></div></footer>
-<div class="sticky-cta"><a href="https://wa.me/5571991657357?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></div>
+<section class="block reveal" id="contato"><h2>Onde fica a Premium</h2>
+<p class="addr" style="font-size:15px;opacity:1">R. Silveira Martins, 215, CEP 41150-000, Salvador/BA<br>WhatsApp (71) 99165-7357</p>
+<p><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Silveira%20Martins%2C%20215%2C%20CEP%2041150-000%2C%20Salvador/BA" target="_blank" rel="noopener">Ver no mapa →</a></p>
+</section>
+<div class="final reveal"><h2>Premium é começar<br>sem rodeio.</h2>
+<p class="msgtext" id="mensagem-final"></p>
+<a class="cta cta-wa" href="https://wa.me/5571991657357" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
+<footer><span>Clínica Estética Premium · Salvador/BA</span><span>Prévia conceitual — não é o site oficial.</span></footer>
+</div>
+
 <script>
-const PRUMO_MOTION="prumo-motion-v1";document.documentElement.classList.add('js');
-const tabs=[...document.querySelectorAll('.tab')],big=document.getElementById('stage-big'),
-txt=document.getElementById('stage-txt'),msg=document.getElementById('stage-msg'),bar=document.getElementById('stage-bar');
-let cur=0,timer=null,paused=false;
-function show(i){cur=(i+tabs.length)%tabs.length;tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===cur?'true':'false'));
- const t=tabs[cur];big.textContent=t.dataset.title;txt.textContent=t.dataset.desc;
- msg.innerHTML='Mensagem pronta: <b>'+t.dataset.msg+'</b>';bar.style.width=((cur+1)/tabs.length*100)+'%';
- big.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});}
-function loop(){clearInterval(timer);if(!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
- timer=setInterval(()=>show(cur+1),3000);}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);paused=true;document.body.classList.add('paused');
- document.getElementById('pause').textContent='Retomar animação';loop();}));
-document.getElementById('pause').addEventListener('click',e=>{paused=!paused;
- document.body.classList.toggle('paused',paused);e.target.textContent=paused?'Retomar animação':'Pausar animação';loop();});
-show(0);loop();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+function pick(group,btn){document.querySelectorAll('[data-group="'+group+'"]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
+</script>
+<script>
+let intencao='uma avaliação',periodo='à tarde';
+function atualiza(){
+ const msg='Olá! Vim pela prévia do site. Quero '+intencao+', de preferência '+periodo+'. Como funciona?';
+ document.getElementById('mensagem').textContent='“'+msg+'”';
+ document.getElementById('mensagem-final').textContent='“'+msg+'”';
+ document.querySelectorAll('.cta-wa').forEach(a=>a.href='https://wa.me/5571991657357?text='+encodeURIComponent(msg));
+}
+document.querySelectorAll('[data-group="intencao"]').forEach(b=>b.addEventListener('click',()=>{
+ pick('intencao',b);intencao=b.dataset.val;
+ document.getElementById('feedback').textContent=b.dataset.frase;atualiza();
+}));
+document.querySelectorAll('[data-group="periodo"]').forEach(b=>b.addEventListener('click',()=>{pick('periodo',b);periodo=b.dataset.val;atualiza()}));
+atualiza();
+</script>
+</body></html>
