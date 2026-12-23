@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vanessa Novaes · Crochê moderno — prévia conceitual Prumo Studio</title>
+<meta name="description" content="A beleza do seu crochê está na sua essência, não na perfeição! Prévia conceitual criada pela Prumo Studio — não é o site oficial da Vanessa.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#FFF7EA;--creme-2:#FBEED3;--marrom:#3B2416;--marrom-suave:#6B4A2F;--girassol:#F2A900;--girassol-claro:#FFC93C;--terracota:#C4552B;--folha:#5C7A3A;--linha:#E8D5B5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--creme);color:var(--marrom);font-size:16px;line-height:1.625;padding-bottom:84px}
+a:focus-visible{outline:2px solid var(--terracota);outline-offset:3px;border-radius:999px}
+.banner{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--marrom);color:var(--creme);font-size:13px;font-weight:700;text-align:center;padding:10px 16px;line-height:1.4}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{margin-top:44px;border-bottom:2px dashed var(--linha)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h2{font-family:Fraunces,serif;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+.brand p{font-size:12px;color:var(--marrom-suave);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--girassol);color:var(--marrom);box-shadow:0 10px 24px rgba(242,169,0,.35)}
+.btn-outline{border:2px solid var(--marrom);color:var(--marrom);background:transparent}
+.btn-compact{min-height:48px;padding:10px 20px;font-size:14px;flex:none}
+section{padding:64px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota);margin-bottom:18px}
+.hero{position:relative;overflow:hidden;padding-top:48px}
+.hero::before{content:"";position:absolute;width:560px;height:560px;right:-220px;top:-160px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 26px,rgba(107,74,47,.07) 26px 28px);pointer-events:none}
+.hero-grid{display:grid;gap:40px;position:relative}
+h1{font-family:Fraunces,serif;font-size:40px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+h1 em{color:var(--terracota)}
+.sub{margin:20px 0 28px;color:var(--marrom-suave);font-size:18px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none}
+.chips li{background:var(--creme-2);border:1.5px dashed var(--linha);color:var(--marrom);font-weight:800;font-size:13px;padding:8px 16px;border-radius:999px}
+.chips li::before{content:"● ";color:var(--folha);font-size:9px;vertical-align:2px}
+.arch{position:relative;background:var(--creme-2);border-radius:999px 999px 24px 24px;border:2px dashed var(--linha);min-height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.arch .ring{position:absolute;width:320px;height:320px;border:2px dashed rgba(196,85,43,.4);border-radius:50%}
+.arch svg.big{width:min(72%,300px);height:auto;position:relative;transition:transform .6s}
+.arch:hover svg.big{transform:rotate(6deg)}
+.seal{position:absolute;bottom:34px;right:22px;transform:rotate(-4deg);background:var(--creme);border:2px dashed var(--terracota);border-radius:14px;padding:8px 16px;font-family:Caveat,cursive;font-size:24px;color:var(--terracota)}
+.manifesto{background:var(--marrom);color:var(--creme);text-align:center}
+.manifesto .eyebrow{color:var(--girassol-claro)}
+.manifesto blockquote{font-family:Fraunces,serif;font-size:26px;line-height:1.35;max-width:22em;margin:0 auto;font-weight:600}
+.manifesto .sign{font-family:Caveat,cursive;font-size:28px;color:var(--girassol-claro);margin-top:26px}
+.mini{display:block;margin:0 auto 20px}
+h2.title{font-family:Fraunces,serif;font-size:30px;line-height:1.2;letter-spacing:-.01em;text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--marrom-suave);max-width:36em;margin:0 auto 40px}
+.cards{display:grid;gap:24px}
+.card{background:#FFFDF7;border:2px dashed var(--linha);border-radius:24px;padding:36px 28px;box-shadow:0 12px 32px rgba(59,36,22,.10);text-align:left}
+.card h3{font-family:Fraunces,serif;font-size:24px;margin:16px 0 10px}
+.card p{color:var(--marrom-suave);margin-bottom:24px}
+.dots{height:10px;background-image:radial-gradient(circle,var(--terracota) 2.5px,transparent 3px);background-size:22px 10px;background-repeat:repeat-x;opacity:.45}
+.faixa{background:var(--creme-2);text-align:center;padding:0}
+.faixa .in{padding:56px 20px}
+.faixa .big{font-family:Fraunces,serif;font-size:28px;font-weight:700}
+.faixa p{color:var(--marrom-suave);margin-top:10px}
+.final{background:linear-gradient(180deg,var(--creme-2),#FFE9B8);text-align:center;position:relative;overflow:hidden}
+.final h2{font-family:Fraunces,serif;font-size:34px;letter-spacing:-.01em}
+.final p{color:var(--marrom-suave);margin:14px auto 30px;max-width:30em}
+.final .ctas{justify-content:center;position:relative;z-index:2}
+.final svg.cut{position:absolute;right:-90px;bottom:-110px;width:300px;opacity:.5}
+footer{background:var(--marrom);color:var(--creme);font-size:14px;text-align:center;padding:44px 20px 40px}
+footer .name{font-family:Fraunces,serif;font-size:18px;margin-bottom:14px}
+footer a{color:var(--girassol-claro);font-weight:800;text-decoration:none;margin:0 10px}
+footer .previa{margin-top:22px;padding-top:20px;border-top:1px dashed rgba(255,247,234,.35);font-weight:700}
+.mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,247,234,.92);backdrop-filter:blur(10px);border-top:2px dashed var(--linha)}
+.mobilebar .btn{flex:1;min-height:52px;padding:12px 8px}
+.reveal{animation:rise .5s ease both}
+.reveal:nth-child(2){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(min-width:768px){
+ body{padding-bottom:0}
+ .wrap{padding:0 40px}
+ section{padding:96px 0}
+ h1{font-size:64px}
+ .hero-grid{grid-template-columns:55fr 45fr;align-items:center}
+ .cards{grid-template-columns:1fr 1fr}
+ .mobilebar{display:none}
+ .manifesto blockquote{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<!-- prumo-motion-v1:head -->
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* prumo-motion-v1 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
+html.js .prumo-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+html.js .prumo-reveal.in{opacity:1;transform:none}
+html.js .prumo-reveal.d1{transition-delay:.08s}html.js .prumo-reveal.d2{transition-delay:.16s}html.js .prumo-reveal.d3{transition-delay:.24s}
+@keyframes prumo-hero-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:prumo-hero-in .55s ease both}
+html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-delay:.16s}
+.btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn{transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.btn:active,.btn-secundario:active,.flutuante:active,.prumo-chip:active,.prumo-opt:active{transform:scale(.97)}
+@media(hover:hover){.prumo-chip:hover,.prumo-opt:hover{transform:translateY(-1px)}}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+.prumo-sec{padding:72px 0}
+.prumo-sec .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.prumo-kicker{margin:0 0 10px;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento,var(--primaria,#7C4A2D))}
+.prumo-sec h2{margin:0 0 12px}
+.prumo-lead{margin:0 0 26px;max-width:42em}
+.prumo-card{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:22px;padding:28px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
+.prumo-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.prumo-chip{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--primaria,#7C4A2D);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.prumo-chip[aria-pressed="true"]{background:var(--primaria,#7C4A2D);color:var(--btn-fg,#fff)}
+.prumo-count{margin:0;font-weight:700}
+.prumo-progress{height:8px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin:0 0 20px}
+.prumo-progress i{display:block;height:100%;width:33%;background:var(--primaria,#7C4A2D);border-radius:99px;transition:width .28s ease}
+.prumo-q{font-weight:700;font-size:1.12rem;margin:0 0 16px}
+.prumo-opts{display:grid;gap:10px;margin:0 0 18px}
+.prumo-opt{min-height:52px;text-align:left;padding:13px 18px;border-radius:14px;border:2px solid rgba(0,0,0,.22);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.prumo-opt[aria-pressed="true"]{border-color:var(--primaria,#7C4A2D);background:rgba(0,0,0,.05)}
+.prumo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prumo-back{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid rgba(0,0,0,.25);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.prumo-msg{width:100%;min-height:96px;border-radius:14px;border:1.5px solid rgba(0,0,0,.25);padding:14px;font:inherit;margin:0 0 16px;background:var(--fundo,#fff);color:inherit}
+.prumo-faq{display:grid;gap:12px}
+.prumo-faq-item{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:16px;overflow:hidden}
+.prumo-faq-item h3{margin:0}
+.faq-btn{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.faq-btn .caret{flex:none;transition:transform .2s ease}
+.faq-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.faq-panel{padding:0 20px 18px}
+.faq-panel p{margin:0}
+.prumo-chip:focus-visible,.prumo-opt:focus-visible,.faq-btn:focus-visible,.prumo-back:focus-visible{outline:3px solid var(--acento,var(--primaria,#7C4A2D));outline-offset:3px}
+@media(max-width:860px){
+  .prumo-sec{padding:54px 0}
+  .prumo-card{padding:22px 18px}
+  .flutuante{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease}
+  .flutuante.show{opacity:1;pointer-events:auto;transform:none}
+}
+/* CTA criado pelo injetor (#832): base completa p/ paginas sem .flutuante original,
+   senao nasce static/inline no fim do body, invisivel pos-hero no mobile */
+.flutuante.prumo-criado{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:52px;padding:14px 22px;border-radius:999px;background:var(--primaria,var(--prancha,var(--marrom,#7C4A2D)));color:var(--btn-fg,#fff);font:inherit;font-weight:700;font-size:1rem;line-height:1;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
+.flutuante.prumo-criado.show{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.flutuante.prumo-criado:focus-visible{outline:3px solid var(--acento,var(--primaria,#7C4A2D));outline-offset:3px}
+/* pagina com barra fixa inferior propria (.mobilebar): CTA empilha acima, sem cobrir os botoes dela */
+body:has(.mobilebar) .flutuante.prumo-criado{bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(min-width:861px){.flutuante.prumo-criado{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .prumo-reveal{opacity:1;transform:none;transition:none}
+  html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:none}
+  .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn,.faq-btn .caret,.prumo-progress i{transition:none!important}
+  .flutuante{transform:none}
+}
+</style>
+<!-- /prumo-motion-v1:head -->
+</head>
+<body>
+<div class="banner">Prévia conceitual criada pela Prumo Studio — não é o site oficial da Vanessa.</div>
+
+<header><div class="wrap header-in">
+  <div class="brand">
+    <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><g fill="#FFC93C"><ellipse cx="50" cy="18" rx="10" ry="18"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(45 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(90 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(135 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(180 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(225 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(270 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#3B2416"/><g fill="#FBEED3"><circle cx="44" cy="45" r="2"/><circle cx="54" cy="44" r="2"/><circle cx="49" cy="53" r="2"/><circle cx="58" cy="53" r="2"/><circle cx="42" cy="55" r="2"/></g></svg>
+    <div><h2>Vanessa Novaes</h2><p>Crochê moderno · @vanessacrocheteira</p></div>
+  </div>
+  <a class="btn btn-outline btn-compact" href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Encomendar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div class="reveal">
+    <p class="eyebrow">Crochê moderno · Encomendas e ensino</p>
+    <h1>A beleza do seu crochê está na sua <em>essência</em>, não na perfeição!</h1>
+    <p class="sub">Sou a Vanessa Novaes (@vanessacrocheteira). Vem aprender a fazer crochê comigo — ou faça sua encomenda. Da Bahia para todo o Brasil.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Faça sua encomenda</a>
+      <a class="btn btn-outline" href="https://youtube.com/@vanessacrocheteira?si=8zdz1ihunYqtSs5S" target="_blank" rel="noopener">Aprender no YouTube</a>
+    </div>
+    <ul class="chips"><li>2.443 seguidores</li><li>275 posts</li><li>BA p/ todo Brasil</li></ul>
+  </div>
+  <div class="arch reveal" aria-hidden="true">
+    <div class="ring"></div>
+    <svg class="big" viewBox="0 0 200 230"><path d="M100 150 C100 190 96 210 88 226" stroke="#5C7A3A" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M98 196 C70 178 48 182 34 200 C58 214 84 212 98 196Z" fill="#5C7A3A"/><g fill="#FFC93C" stroke="#F2A900" stroke-width="2"><ellipse cx="100" cy="34" rx="17" ry="34"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(30 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(60 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(90 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(120 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(150 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(180 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(210 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(240 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(270 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(300 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(330 100 100)"/></g><circle cx="100" cy="100" r="36" fill="#3B2416"/><g fill="#FBEED3"><circle cx="86" cy="88" r="3.4"/><circle cx="102" cy="84" r="3.4"/><circle cx="116" cy="92" r="3.4"/><circle cx="90" cy="104" r="3.4"/><circle cx="108" cy="106" r="3.4"/><circle cx="98" cy="118" r="3.4"/><circle cx="118" cy="110" r="3.4"/><circle cx="82" cy="112" r="3.4"/></g></svg>
+    <span class="seal">feito à mão, com essência</span>
+  </div>
+</div></section>
+
+<section class="manifesto"><div class="wrap">
+  <svg class="mini" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><g fill="#FFC93C"><ellipse cx="50" cy="18" rx="10" ry="18"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(45 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(90 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(135 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(180 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(225 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(270 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(315 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#FFF7EA"/></svg>
+  <p class="eyebrow">A essência</p>
+  <blockquote>🌻A beleza do seu crochê está na sua essência, não na perfeição! 🌻Vem aprender a fazer crochê comigo! 🌻BA p/ todo Brasil 🌻Faça sua encomenda aqui⬇️</blockquote>
+  <p class="sign">— Vanessa Novaes, @vanessacrocheteira</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow" style="text-align:center">Por onde você quer começar?</p>
+  <h2 class="title">Dois caminhos, uma essência</h2>
+  <p class="lead">Encomende uma peça de crochê moderno ou aprenda a fazer crochê com a Vanessa.</p>
+  <div class="cards">
+    <article class="card">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><g fill="#FFC93C"><ellipse cx="50" cy="18" rx="10" ry="18"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(60 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(120 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(180 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(240 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#3B2416"/></svg>
+      <h3>Quero encomendar</h3>
+      <p>Crochê moderno feito sob encomenda. Toque abaixo para falar com a Vanessa e fazer sua encomenda.</p>
+      <a class="btn btn-primary" href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Faça sua encomenda</a>
+    </article>
+    <article class="card">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><g fill="#FFC93C"><ellipse cx="50" cy="18" rx="10" ry="18"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(60 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(120 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(180 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(240 50 50)"/><ellipse cx="50" cy="18" rx="10" ry="18" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="17" fill="#5C7A3A"/></svg>
+      <h3>Quero aprender</h3>
+      <p>Vem aprender a fazer crochê comigo! Acompanhe os conteúdos no canal da Vanessa no YouTube.</p>
+      <a class="btn btn-outline" href="https://youtube.com/@vanessacrocheteira?si=8zdz1ihunYqtSs5S" target="_blank" rel="noopener">Ver o canal no YouTube</a>
+    </article>
+  </div>
+</div></section>
+
+<section class="faixa">
+  <div class="dots" aria-hidden="true"></div>
+  <div class="in">
+    <p class="big">🌻 BA p/ todo Brasil</p>
+    <p>Encomendas e ensino de crochê moderno, da Bahia para todo o Brasil.</p>
+  </div>
+  <div class="dots" aria-hidden="true"></div>
+</section>
+
+<section class="final"><div class="wrap">
+  <h2>Pronta para começar?</h2>
+  <p>Faça sua encomenda ou vem aprender a fazer crochê comigo.</p>
+  <div class="ctas">
+    <a class="btn btn-primary" href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Faça sua encomenda</a>
+    <a class="btn btn-outline" href="https://youtube.com/@vanessacrocheteira?si=8zdz1ihunYqtSs5S" target="_blank" rel="noopener">Aprender no YouTube</a>
+  </div>
+  <svg class="cut" viewBox="0 0 200 200" aria-hidden="true"><g fill="#FFC93C"><ellipse cx="100" cy="34" rx="17" ry="34"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(45 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(90 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(135 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(180 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(225 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(270 100 100)"/><ellipse cx="100" cy="34" rx="17" ry="34" transform="rotate(315 100 100)"/></g><circle cx="100" cy="100" r="36" fill="#3B2416"/></svg>
+</div></section>
+<!-- prumo-motion-v1:interacao -->
+<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
+<!-- /prumo-motion-v1:interacao -->
+<!-- prumo-motion-v1:faq -->
+<section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
+<p class="prumo-kicker">Dúvidas frequentes</p>
+<h2 id="prumo-faq-titulo">Antes de chamar</h2>
+<div class="prumo-faq">
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: Quero encomendar, Quero aprender. Detalhes, disponibilidade e condições são confirmados direto com Vanessa Novaes.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Vanessa Novaes? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (canal a confirmar). A conversa é direto com o negócio, sem intermediário.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Endereço e área de atendimento a confirmar com o negócio.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
+</div></div></section><!-- /prumo-motion-v1:faq -->
+</main>
+
+<footer>
+  <p class="name">Vanessa Novaes · Crochê moderno · @vanessacrocheteira</p>
+  <p><a href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Encomendas</a>·<a href="https://youtube.com/@vanessacrocheteira?si=8zdz1ihunYqtSs5S" target="_blank" rel="noopener">YouTube</a></p>
+  <p class="previa">Prévia conceitual criada pela Prumo Studio. Não é o site oficial da Vanessa.</p>
+</footer>
+
+<nav class="mobilebar" aria-label="Ações rápidas">
+  <a class="btn btn-primary" href="https://linktr.ee/Vannovaes" target="_blank" rel="noopener">Encomendar</a>
+  <a class="btn btn-outline" href="https://youtube.com/@vanessacrocheteira?si=8zdz1ihunYqtSs5S" target="_blank" rel="noopener">YouTube</a>
+</nav>
+<!-- prumo-motion-v1:script -->
+<script>
+/* prumo-motion-v1 */
+(function(){
+"use strict";
+var CFG = {"mode": "quiz", "options": ["Quero encomendar", "Quero aprender", "Outro / ainda não sei"], "sectionIds": [], "channels": [], "waNumber": "", "instaHref": "", "telHref": "", "ctaHref": "#prumo-interacao", "ctaLabel": "Começar"};
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
+var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
+var seen = [];
+targets.forEach(function(el,i){
+  if(el.closest(".hero") || el.classList.contains("prumo-reveal")) return;
+  el.classList.add("prumo-reveal");
+  if(i%4===1)el.classList.add("d1"); else if(i%4===2)el.classList.add("d2"); else if(i%4===3)el.classList.add("d3");
+  seen.push(el);
+});
+function revealIn(el){ el.classList.add("in","on","visivel"); }
+if(reduced || !("IntersectionObserver" in window)){ seen.forEach(revealIn); }
+else{
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ revealIn(e.target); io.unobserve(e.target); } }); },{threshold:0,rootMargin:"0px 0px -4% 0px"});
+  seen.forEach(function(el){ io.observe(el); });
+  /* elementos ja existentes com .reveal (marina/tenari/m2) tambem ganham o estado final */
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+}
+/* FAQ acessivel: paineis visiveis sem JS; com JS, primeiro aberto e demais fechados */
+document.querySelectorAll(".faq-btn").forEach(function(btn,idx){
+  var panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if(!panel) return;
+  var open = idx===0;
+  btn.setAttribute("aria-expanded", open?"true":"false");
+  panel.hidden = !open;
+  btn.addEventListener("click",function(){
+    var willOpen = btn.getAttribute("aria-expanded")!=="true";
+    document.querySelectorAll(".faq-btn").forEach(function(b){
+      b.setAttribute("aria-expanded","false");
+      var p=document.getElementById(b.getAttribute("aria-controls")); if(p)p.hidden=true;
+    });
+    if(willOpen){ btn.setAttribute("aria-expanded","true"); panel.hidden=false; }
+  });
+});
+/* CTA fixo mobile pos-hero */
+var cta = document.querySelector(".flutuante");
+if(!cta && CFG.ctaHref){
+  cta = document.createElement("a");
+  cta.className = "flutuante prumo-criado";
+  cta.href = CFG.ctaHref; cta.textContent = CFG.ctaLabel || "Falar agora";
+  cta.setAttribute("aria-label", {"WhatsApp":"Falar pelo WhatsApp","Instagram":"Abrir o Instagram","Ligar":"Ligar agora","Começar":"Começar: montar sua mensagem"}[CFG.ctaLabel] || CFG.ctaLabel || "Falar agora");
+  if(/^https?:/.test(CFG.ctaHref)){ cta.target="_blank"; cta.rel="noopener"; }
+  document.body.appendChild(cta);
+}
+var hero = document.querySelector(".hero") || document.querySelector("main section");
+if(cta && hero && "IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ es.forEach(function(e){ cta.classList.toggle("show", !e.isIntersecting); }); },{threshold:.05}).observe(hero);
+} else if(cta){ cta.classList.add("show"); }
+/* Interacao-assinatura */
+var box = document.getElementById("prumo-interacao-box");
+var sec = document.getElementById("prumo-interacao");
+if(!box || !sec) return;
+sec.hidden = false;
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+if(CFG.mode === "filter"){
+  var section = null;
+  CFG.sectionIds.forEach(function(id){ if(!section) section = document.getElementById(id); });
+  var items = [];
+  if(section){
+    section.querySelectorAll("h3").forEach(function(h){
+      var item = h.closest("li,article") || h.parentElement;
+      if(item && items.indexOf(item)===-1){ item.setAttribute("data-prumo-item",""); item.setAttribute("data-prumo-label", h.textContent.split(/\s+[\u2014\u2013-]\s+/)[0].trim()); items.push(item); }
+    });
+  }
+  var chipsWrap = document.createElement("div"); chipsWrap.className="prumo-chips"; chipsWrap.setAttribute("role","group"); chipsWrap.setAttribute("aria-label","Filtrar itens desta prévia");
+  var count = document.createElement("p"); count.className="prumo-count"; count.setAttribute("data-prumo-count",""); count.setAttribute("aria-live","polite");
+  function applyFilter(label){
+    var visible = 0;
+    items.forEach(function(item){
+      var show = label==="Todos" || norm(item.getAttribute("data-prumo-label"))===norm(label);
+      item.hidden = !show;
+      if(show){ visible++; revealIn(item); }
+    });
+    count.textContent = visible + " de " + items.length + (label==="Todos" ? " itens" : " itens em \u201C"+label+"\u201D");
+    chipsWrap.querySelectorAll("[data-prumo-filter]").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-prumo-filter")===label ? "true":"false"); });
+  }
+  ["Todos"].concat(CFG.options).forEach(function(label){
+    var b=document.createElement("button"); b.type="button"; b.className="prumo-chip";
+    b.setAttribute("data-prumo-filter",label); b.setAttribute("aria-pressed", label==="Todos"?"true":"false");
+    b.textContent=label;
+    b.addEventListener("click",function(){ applyFilter(label); });
+    chipsWrap.appendChild(b);
+  });
+  box.appendChild(chipsWrap); box.appendChild(count);
+  applyFilter("Todos");
+} else {
+  /* Quiz curto de pedido/orcamento: monta a mensagem, nao envia nada sozinho */
+  var channels = CFG.channels.length ? CFG.channels : ["Copiar a mensagem"];
+  var steps = [
+    {q:"O que você procura?", opts:CFG.options},
+    {q:"Para quando?", opts:["Hoje","Esta semana","Só estou pesquisando"]},
+    {q:"Como prefere falar?", opts:channels}
+  ];
+  var answers = [], step = 0;
+  function render(){
+    box.innerHTML = "";
+    var bar=document.createElement("div"); bar.className="prumo-progress"; bar.setAttribute("aria-hidden","true");
+    var fill=document.createElement("i"); fill.style.width = Math.round((step+1)/(steps.length+1)*100)+"%"; bar.appendChild(fill); box.appendChild(bar);
+    if(step < steps.length){
+      var q=document.createElement("p"); q.className="prumo-q"; q.textContent = "Passo "+(step+1)+" de "+steps.length+" — "+steps[step].q; box.appendChild(q);
+      var opts=document.createElement("div"); opts.className="prumo-opts";
+      steps[step].opts.forEach(function(label){
+        var b=document.createElement("button"); b.type="button"; b.className="prumo-opt";
+        b.setAttribute("data-prumo-quiz-opt",label); b.setAttribute("aria-pressed", answers[step]===label?"true":"false");
+        b.textContent=label;
+        b.addEventListener("click",function(){ answers[step]=label; step++; render(); });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      if(step>0){
+        var back=document.createElement("button"); back.type="button"; back.className="prumo-back"; back.textContent="Voltar";
+        back.addEventListener("click",function(){ step--; render(); }); box.appendChild(back);
+      }
+    } else {
+      var msg = "Olá! Vim pela prévia do site. Procuro: "+answers[0]+". Para: "+answers[1].toLowerCase()+". Pode me passar mais informações?";
+      var q2=document.createElement("p"); q2.className="prumo-q"; q2.textContent="Sua mensagem está pronta"; box.appendChild(q2);
+      var ta=document.createElement("textarea"); ta.className="prumo-msg"; ta.readOnly=true; ta.value=msg; ta.setAttribute("data-prumo-quiz-msg",""); box.appendChild(ta);
+      var row=document.createElement("div"); row.className="prumo-row";
+      if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
+        var send=document.createElement("a"); send.className="btn"; send.target="_blank"; send.rel="noopener";
+        send.href="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent(msg);
+        send.textContent="Enviar pelo WhatsApp"; row.appendChild(send);
+      } else if(CFG.instaHref && answers[2].indexOf("Instagram")!==-1){
+        var ig=document.createElement("a"); ig.className="btn"; ig.target="_blank"; ig.rel="noopener"; ig.href=CFG.instaHref;
+        ig.textContent="Abrir o Instagram"; row.appendChild(ig);
+      } else if(CFG.telHref && answers[2].indexOf("Telefone")!==-1){
+        var tel=document.createElement("a"); tel.className="btn"; tel.href=CFG.telHref; tel.textContent="Ligar agora"; row.appendChild(tel);
+      }
+      var copy=document.createElement("button"); copy.type="button"; copy.className="prumo-back"; copy.textContent="Copiar mensagem";
+      copy.addEventListener("click",function(){
+        ta.select();
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg); }
+        copy.textContent="Copiado";
+      });
+      row.appendChild(copy);
+      var again=document.createElement("button"); again.type="button"; again.className="prumo-back"; again.textContent="Refazer";
+      again.addEventListener("click",function(){ answers=[]; step=0; render(); }); row.appendChild(again);
+      box.appendChild(row);
+    }
+  }
+  render();
+}
+})();
+</script>
+<!-- /prumo-motion-v1:script -->
+</body>
+</html>

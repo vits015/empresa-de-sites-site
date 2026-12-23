@@ -119,6 +119,65 @@ box-shadow:0 10px 28px rgba(0,0,0,.32);text-decoration:none}
  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
+<!-- prumo-motion-v1:head -->
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* prumo-motion-v1 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
+html.js .prumo-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+html.js .prumo-reveal.in{opacity:1;transform:none}
+html.js .prumo-reveal.d1{transition-delay:.08s}html.js .prumo-reveal.d2{transition-delay:.16s}html.js .prumo-reveal.d3{transition-delay:.24s}
+@keyframes prumo-hero-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:prumo-hero-in .55s ease both}
+html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-delay:.16s}
+.btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn{transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.btn:active,.btn-secundario:active,.flutuante:active,.prumo-chip:active,.prumo-opt:active{transform:scale(.97)}
+@media(hover:hover){.prumo-chip:hover,.prumo-opt:hover{transform:translateY(-1px)}}
+[hidden]{display:none!important}
+img{max-width:100%;height:auto}
+.prumo-sec{padding:72px 0}
+.prumo-sec .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+.prumo-kicker{margin:0 0 10px;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento,var(--primaria,#7C4A2D))}
+.prumo-sec h2{margin:0 0 12px}
+.prumo-lead{margin:0 0 26px;max-width:42em}
+.prumo-card{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:22px;padding:28px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
+.prumo-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.prumo-chip{min-height:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--primaria,#7C4A2D);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.prumo-chip[aria-pressed="true"]{background:var(--primaria,#7C4A2D);color:var(--btn-fg,#fff)}
+.prumo-count{margin:0;font-weight:700}
+.prumo-progress{height:8px;border-radius:99px;background:rgba(0,0,0,.12);overflow:hidden;margin:0 0 20px}
+.prumo-progress i{display:block;height:100%;width:33%;background:var(--primaria,#7C4A2D);border-radius:99px;transition:width .28s ease}
+.prumo-q{font-weight:700;font-size:1.12rem;margin:0 0 16px}
+.prumo-opts{display:grid;gap:10px;margin:0 0 18px}
+.prumo-opt{min-height:52px;text-align:left;padding:13px 18px;border-radius:14px;border:2px solid rgba(0,0,0,.22);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.prumo-opt[aria-pressed="true"]{border-color:var(--primaria,#7C4A2D);background:rgba(0,0,0,.05)}
+.prumo-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prumo-back{min-height:48px;padding:10px 18px;border-radius:999px;border:2px solid rgba(0,0,0,.25);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.prumo-msg{width:100%;min-height:96px;border-radius:14px;border:1.5px solid rgba(0,0,0,.25);padding:14px;font:inherit;margin:0 0 16px;background:var(--fundo,#fff);color:inherit}
+.prumo-faq{display:grid;gap:12px}
+.prumo-faq-item{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:16px;overflow:hidden}
+.prumo-faq-item h3{margin:0}
+.faq-btn{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.faq-btn .caret{flex:none;transition:transform .2s ease}
+.faq-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.faq-panel{padding:0 20px 18px}
+.faq-panel p{margin:0}
+.prumo-chip:focus-visible,.prumo-opt:focus-visible,.faq-btn:focus-visible,.prumo-back:focus-visible{outline:3px solid var(--acento,var(--primaria,#7C4A2D));outline-offset:3px}
+@media(max-width:860px){
+  .prumo-sec{padding:54px 0}
+  .prumo-card{padding:22px 18px}
+  .flutuante{opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s ease,transform .25s ease}
+  .flutuante.show{opacity:1;pointer-events:auto;transform:none}
+}
+@media(min-width:861px){.flutuante.prumo-criado{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js .prumo-reveal{opacity:1;transform:none;transition:none}
+  html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:none}
+  .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn,.faq-btn .caret,.prumo-progress i{transition:none!important}
+  .flutuante{transform:none}
+}
+</style>
+<!-- /prumo-motion-v1:head -->
 </head>
 <body>
 <p class="banner" role="note"><svg class="banner-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Prévia conceitual criada para demonstração — não é o site oficial do negócio.</span></p>
@@ -170,6 +229,19 @@ box-shadow:0 10px 28px rgba(0,0,0,.32);text-decoration:none}
 <a class="btn" href="https://wa.me/5571983617242?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Pedir pelo WhatsApp</a>
 </div>
 </div></section>
+<!-- prumo-motion-v1:interacao -->
+<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
+<!-- /prumo-motion-v1:interacao -->
+<!-- prumo-motion-v1:faq -->
+<section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
+<p class="prumo-kicker">Dúvidas frequentes</p>
+<h2 id="prumo-faq-titulo">Antes de chamar</h2>
+<div class="prumo-faq">
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com Dompet.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Dompet? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>R. Adelaíde Guimarães, 02, CEP 40260-080 Salvador/BA</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
+</div></div></section><!-- /prumo-motion-v1:faq -->
 </main>
 <footer class="site"><div class="wrap">
 <p class="banner-fim" role="note">Prévia conceitual criada para demonstração — não é o site oficial do negócio.</p>
@@ -177,5 +249,155 @@ box-shadow:0 10px 28px rgba(0,0,0,.32);text-decoration:none}
 </div></footer>
 <a class="flutuante" href="https://wa.me/5571983617242?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp (demonstração)"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 
+<!-- prumo-motion-v1:script -->
+<script>
+/* prumo-motion-v1 */
+(function(){
+"use strict";
+var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571983617242", "instaHref": "https://instagram.com/dompet.pet", "telHref": "", "ctaHref": "https://wa.me/5571983617242?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20fazer%20um%20pedido.", "ctaLabel": "WhatsApp"};
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
+var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
+var seen = [];
+targets.forEach(function(el,i){
+  if(el.closest(".hero") || el.classList.contains("prumo-reveal")) return;
+  el.classList.add("prumo-reveal");
+  if(i%4===1)el.classList.add("d1"); else if(i%4===2)el.classList.add("d2"); else if(i%4===3)el.classList.add("d3");
+  seen.push(el);
+});
+function revealIn(el){ el.classList.add("in","on","visivel"); }
+if(reduced || !("IntersectionObserver" in window)){ seen.forEach(revealIn); }
+else{
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ revealIn(e.target); io.unobserve(e.target); } }); },{threshold:0,rootMargin:"0px 0px -4% 0px"});
+  seen.forEach(function(el){ io.observe(el); });
+  /* elementos ja existentes com .reveal (marina/tenari/m2) tambem ganham o estado final */
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+}
+/* FAQ acessivel: paineis visiveis sem JS; com JS, primeiro aberto e demais fechados */
+document.querySelectorAll(".faq-btn").forEach(function(btn,idx){
+  var panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if(!panel) return;
+  var open = idx===0;
+  btn.setAttribute("aria-expanded", open?"true":"false");
+  panel.hidden = !open;
+  btn.addEventListener("click",function(){
+    var willOpen = btn.getAttribute("aria-expanded")!=="true";
+    document.querySelectorAll(".faq-btn").forEach(function(b){
+      b.setAttribute("aria-expanded","false");
+      var p=document.getElementById(b.getAttribute("aria-controls")); if(p)p.hidden=true;
+    });
+    if(willOpen){ btn.setAttribute("aria-expanded","true"); panel.hidden=false; }
+  });
+});
+/* CTA fixo mobile pos-hero */
+var cta = document.querySelector(".flutuante");
+if(!cta && CFG.ctaHref){
+  cta = document.createElement("a");
+  cta.className = "flutuante prumo-criado";
+  cta.href = CFG.ctaHref; cta.textContent = CFG.ctaLabel || "Falar agora";
+  if(/^https?:/.test(CFG.ctaHref)){ cta.target="_blank"; cta.rel="noopener"; }
+  document.body.appendChild(cta);
+}
+var hero = document.querySelector(".hero") || document.querySelector("main section");
+if(cta && hero && "IntersectionObserver" in window){
+  new IntersectionObserver(function(es){ es.forEach(function(e){ cta.classList.toggle("show", !e.isIntersecting); }); },{threshold:.05}).observe(hero);
+} else if(cta){ cta.classList.add("show"); }
+/* Interacao-assinatura */
+var box = document.getElementById("prumo-interacao-box");
+var sec = document.getElementById("prumo-interacao");
+if(!box || !sec) return;
+sec.hidden = false;
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+if(CFG.mode === "filter"){
+  var section = null;
+  CFG.sectionIds.forEach(function(id){ if(!section) section = document.getElementById(id); });
+  var items = [];
+  if(section){
+    section.querySelectorAll("h3").forEach(function(h){
+      var item = h.closest("li,article") || h.parentElement;
+      if(item && items.indexOf(item)===-1){ item.setAttribute("data-prumo-item",""); item.setAttribute("data-prumo-label", h.textContent.split(/\s+[\u2014\u2013-]\s+/)[0].trim()); items.push(item); }
+    });
+  }
+  var chipsWrap = document.createElement("div"); chipsWrap.className="prumo-chips"; chipsWrap.setAttribute("role","group"); chipsWrap.setAttribute("aria-label","Filtrar itens desta prévia");
+  var count = document.createElement("p"); count.className="prumo-count"; count.setAttribute("data-prumo-count",""); count.setAttribute("aria-live","polite");
+  function applyFilter(label){
+    var visible = 0;
+    items.forEach(function(item){
+      var show = label==="Todos" || norm(item.getAttribute("data-prumo-label"))===norm(label);
+      item.hidden = !show;
+      if(show){ visible++; revealIn(item); }
+    });
+    count.textContent = visible + " de " + items.length + (label==="Todos" ? " itens" : " itens em \u201C"+label+"\u201D");
+    chipsWrap.querySelectorAll("[data-prumo-filter]").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-prumo-filter")===label ? "true":"false"); });
+  }
+  ["Todos"].concat(CFG.options).forEach(function(label){
+    var b=document.createElement("button"); b.type="button"; b.className="prumo-chip";
+    b.setAttribute("data-prumo-filter",label); b.setAttribute("aria-pressed", label==="Todos"?"true":"false");
+    b.textContent=label;
+    b.addEventListener("click",function(){ applyFilter(label); });
+    chipsWrap.appendChild(b);
+  });
+  box.appendChild(chipsWrap); box.appendChild(count);
+  applyFilter("Todos");
+} else {
+  /* Quiz curto de pedido/orcamento: monta a mensagem, nao envia nada sozinho */
+  var channels = CFG.channels.length ? CFG.channels : ["Copiar a mensagem"];
+  var steps = [
+    {q:"O que você procura?", opts:CFG.options},
+    {q:"Para quando?", opts:["Hoje","Esta semana","Só estou pesquisando"]},
+    {q:"Como prefere falar?", opts:channels}
+  ];
+  var answers = [], step = 0;
+  function render(){
+    box.innerHTML = "";
+    var bar=document.createElement("div"); bar.className="prumo-progress"; bar.setAttribute("aria-hidden","true");
+    var fill=document.createElement("i"); fill.style.width = Math.round((step+1)/(steps.length+1)*100)+"%"; bar.appendChild(fill); box.appendChild(bar);
+    if(step < steps.length){
+      var q=document.createElement("p"); q.className="prumo-q"; q.textContent = "Passo "+(step+1)+" de "+steps.length+" — "+steps[step].q; box.appendChild(q);
+      var opts=document.createElement("div"); opts.className="prumo-opts";
+      steps[step].opts.forEach(function(label){
+        var b=document.createElement("button"); b.type="button"; b.className="prumo-opt";
+        b.setAttribute("data-prumo-quiz-opt",label); b.setAttribute("aria-pressed", answers[step]===label?"true":"false");
+        b.textContent=label;
+        b.addEventListener("click",function(){ answers[step]=label; step++; render(); });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts);
+      if(step>0){
+        var back=document.createElement("button"); back.type="button"; back.className="prumo-back"; back.textContent="Voltar";
+        back.addEventListener("click",function(){ step--; render(); }); box.appendChild(back);
+      }
+    } else {
+      var msg = "Olá! Vim pela prévia do site. Procuro: "+answers[0]+". Para: "+answers[1].toLowerCase()+". Pode me passar mais informações?";
+      var q2=document.createElement("p"); q2.className="prumo-q"; q2.textContent="Sua mensagem está pronta"; box.appendChild(q2);
+      var ta=document.createElement("textarea"); ta.className="prumo-msg"; ta.readOnly=true; ta.value=msg; ta.setAttribute("data-prumo-quiz-msg",""); box.appendChild(ta);
+      var row=document.createElement("div"); row.className="prumo-row";
+      if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
+        var send=document.createElement("a"); send.className="btn"; send.target="_blank"; send.rel="noopener";
+        send.href="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent(msg);
+        send.textContent="Enviar pelo WhatsApp"; row.appendChild(send);
+      } else if(CFG.instaHref && answers[2].indexOf("Instagram")!==-1){
+        var ig=document.createElement("a"); ig.className="btn"; ig.target="_blank"; ig.rel="noopener"; ig.href=CFG.instaHref;
+        ig.textContent="Abrir o Instagram"; row.appendChild(ig);
+      } else if(CFG.telHref && answers[2].indexOf("Telefone")!==-1){
+        var tel=document.createElement("a"); tel.className="btn"; tel.href=CFG.telHref; tel.textContent="Ligar agora"; row.appendChild(tel);
+      }
+      var copy=document.createElement("button"); copy.type="button"; copy.className="prumo-back"; copy.textContent="Copiar mensagem";
+      copy.addEventListener("click",function(){
+        ta.select();
+        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg); }
+        copy.textContent="Copiado";
+      });
+      row.appendChild(copy);
+      var again=document.createElement("button"); again.type="button"; again.className="prumo-back"; again.textContent="Refazer";
+      again.addEventListener("click",function(){ answers=[]; step=0; render(); }); row.appendChild(again);
+      box.appendChild(row);
+    }
+  }
+  render();
+}
+})();
+</script>
+<!-- /prumo-motion-v1:script -->
 </body>
 </html>
