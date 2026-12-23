@@ -13,7 +13,7 @@
   <meta property="og:title" content="PRUMO — estúdio de sites sob medida, sem template">
   <meta property="og:description" content="Seu negócio merece um site que parece tão bom quanto ele é. Sites modernos e personalizados para empresários e pequenos negócios.">
   <!-- og:image relativo: trocar por URL absoluta quando o domínio definitivo existir. -->
-  <!-- og:image removida na publicacao: imagem binaria nao sobe pelo conector; repor depois -->
+  <meta property="og:image" content="assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -445,11 +445,12 @@
       <div class="container contato-grid">
         <div class="contato-texto" data-reveal>
           <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
-          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. O formulário monta sua mensagem de pedido de orçamento para você copiar — sem compromisso.</p>
-          <!-- Modo honesto: config.js sem formEndpoint/email confirmados.
-               O formulário NÃO envia nem captura dados; só monta a mensagem para copiar.
-               Só prometer envio/resposta por e-mail após o Vitor confirmar endpoint/e-mail. -->
-          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página para montar e copiar sua mensagem — ele ainda não envia nem captura seus dados</p>
+          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. O formulário monta sua mensagem de pedido de orçamento para você enviar por e-mail ou copiar — sem compromisso.</p>
+          <!-- Modo honesto: config.js sem formEndpoint (e-mail prumostudi015@gmail.com aprovado #107b).
+               O formulário NÃO envia nem captura dados; monta a mensagem e o botão
+               'Enviar por e-mail' abre o e-mail do visitante pré-preenchido (ele confirma).
+               Só prometer captura/resposta automática após endpoint ativado e testado. -->
+          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página para montar sua mensagem — ele ainda não envia nem captura seus dados; o botão abre seu e-mail com a mensagem pronta e você confirma o envio</p>
           <p class="contato-email" id="contato-email" hidden></p>
         </div>
 
@@ -498,6 +499,7 @@
             <p class="form-resultado-titulo" id="form-resultado-titulo"></p>
             <label class="visualmente-oculto" for="form-mensagem-pronta">Mensagem montada para copiar</label>
             <textarea class="form-mensagem-pronta" id="form-mensagem-pronta" rows="4" readonly hidden></textarea>
+            <a class="btn btn-primario" id="btn-email" href="#" hidden>Enviar por e-mail →</a>
             <button class="btn btn-secundario" id="btn-copiar" type="button" hidden>Copiar mensagem</button>
           </div>
         </form>

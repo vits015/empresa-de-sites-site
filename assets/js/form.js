@@ -2,7 +2,7 @@
    Destino conforme config.js:
    - formEndpoint preenchido → POST JSON; sucesso só se o envio confirmar.
      Retorno ao visitante é por e-mail (campo-email). WhatsApp NÃO é canal
-     de retorno (ordem do Vitor, tarefa #477) — sem link de WhatsApp aqui.
+     de retorno (ordem do Vitor, tarefa #477) — sem wa.me aqui.
    - formEndpoint vazio (hoje, aguardando decisão do Vitor) → mostra a
      mensagem pronta + botão copiar. Nunca exibe "recebido" sem envio real. */
 (function () {
@@ -37,10 +37,17 @@
     return msg;
   }
 
+  function montarMailto(destino, mensagem) {
+    if (!emailValido(destino) || !mensagem) return "";
+    return "mailto:" + destino.trim() +
+      "?subject=" + encodeURIComponent("Pedido de orçamento — site PRUMO") +
+      "&body=" + encodeURIComponent(mensagem);
+  }
+
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       emailValido: emailValido, validar: validar,
-      montarMensagem: montarMensagem
+      montarMensagem: montarMensagem, montarMailto: montarMailto
     };
     return;
   }
@@ -61,6 +68,7 @@
   var resultadoTitulo = document.getElementById("form-resultado-titulo");
   var mensagemPronta = document.getElementById("form-mensagem-pronta");
   var btnCopiar = document.getElementById("btn-copiar");
+  var btnEmail = document.getElementById("btn-email");
   var rotuloBotao = botao.innerHTML;
 
   function mostrarErro(campo, texto) {
@@ -79,9 +87,17 @@
       mensagemPronta.hidden = false;
       btnCopiar.hidden = false;
       btnCopiar.textContent = "Copiar mensagem";
+      var mailto = montarMailto(cfg.email, mensagem);
+      if (btnEmail && mailto) {
+        btnEmail.href = mailto;
+        btnEmail.hidden = false;
+      } else if (btnEmail) {
+        btnEmail.hidden = true;
+      }
     } else {
       mensagemPronta.hidden = true;
       btnCopiar.hidden = true;
+      if (btnEmail) btnEmail.hidden = true;
     }
     resultado.hidden = false;
     resultado.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -148,7 +164,7 @@
       });
     } else {
       /* sem endpoint confirmado (decisão do Vitor pendente) — nada de sucesso fingido */
-      mostrarResultado("Mensagem pronta — copie a mensagem abaixo. Este formulário ainda não envia nem captura seus dados: nada foi enviado.", mensagem);
+      mostrarResultado("Mensagem pronta — toque em \u201cEnviar por e-mail\u201d para abrir seu e-mail com a mensagem pronta (você confirma o envio), ou copie a mensagem abaixo. Este formulário ainda não envia nem captura seus dados: nada foi enviado ainda.", mensagem);
     }
   });
 })();
