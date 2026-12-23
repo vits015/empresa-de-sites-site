@@ -1,168 +1,553 @@
 <!DOCTYPE html>
-<!-- prumo-motion-v1 · prévia refeita #863 · debora-trindade-harmonizacao -->
-<html lang="pt-BR" data-motion="prumo-motion-v1"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><meta name="prumo-motion" content="prumo-motion-v1">
-<title>Débora Trindade — prévia conceitual de site</title>
-<meta name="description" content="Prévia conceitual de Débora Trindade (Estética e harmonização) em Salvador/BA. Não é o site oficial do negócio.">
-<style>:root{--accent:#2F5D3A;--accent-soft:color-mix(in srgb,#2F5D3A 45%,#fff);--ink:#1D1712;--bg:#FFFDF8;--card:#fff;
---tint:color-mix(in srgb,#2F5D3A 10%,#FFFDF8);--line:color-mix(in srgb,#2F5D3A 26%,#E8DFD2);
---hero-bg:#171310;--hero-ink:#F8F3EC;--pattern:radial-gradient(560px 380px at 88% 0%,color-mix(in srgb,#2F5D3A 34%,transparent),transparent 65%),radial-gradient(420px 320px at 4% 100%,color-mix(in srgb,#2F5D3A 22%,transparent),transparent 65%);--radius:24px;
---display:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+<!-- prumo-motion-v2 · prévia elevada #891 Lote 1 · debora-trindade-harmonizacao -->
+<html lang="pt-BR" data-motion="prumo-motion-v2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="prumo-motion" content="prumo-motion-v2">
+<title>Débora Trindade — Harmonização facial em Salvador/BA</title>
+<meta name="description" content="Prévia conceitual de site de Débora Trindade, harmonização facial em Salvador/BA. Não é o site oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16130F;
+  --bg-soft:#1C1813;
+  --ink:#F3EDE3;
+  --ink-soft:rgba(243,237,227,.78);
+  --ink-faint:rgba(243,237,227,.58);
+  --accent:#7FA98C;
+  --accent-ink:#16130F;
+  --line:rgba(243,237,227,.16);
+  --line-strong:rgba(243,237,227,.28);
+  --radius:18px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
 
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6;overflow-x:hidden;padding-bottom:84px}
-a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.banner{background:#141A21;color:#fff;text-align:center;font-size:.92rem;padding:.65rem 1rem;position:sticky;top:0;z-index:60}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header.site{position:sticky;top:44px;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.header-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.wordmark{font-family:var(--display);font-size:1.35rem;font-weight:700;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px}
-nav a:hover{background:var(--tint)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:.8rem 1.5rem;border-radius:999px;background:var(--accent);color:#fff!important;text-decoration:none;font-weight:700;border:2px solid var(--accent);transition:transform .18s ease-out,box-shadow .18s ease-out;cursor:pointer;font-size:1rem}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+/* banner conceitual */
+.banner{
+  text-align:center;font-size:.85rem;letter-spacing:.02em;
+  color:var(--ink-soft);padding:.55rem 1rem;
+  border-bottom:1px solid var(--line);
+}
+.banner strong{color:var(--ink);font-weight:600}
+
+/* nav */
+header.site{position:sticky;top:0;z-index:50;background:rgba(22,19,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.wordmark{color:var(--ink);text-decoration:none;font-weight:700;font-size:1.08rem;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center;gap:.6rem}
+.wordmark .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.wordmark small{display:block;font-weight:500;font-size:.78rem;color:var(--ink-faint);letter-spacing:.04em;line-height:1.2}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a.plain{color:var(--ink-soft);text-decoration:none;font-weight:500;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;transition:color .2s ease-out,background .2s ease-out}
+.nav-links a.plain:hover{color:var(--ink);background:rgba(243,237,227,.06)}
+
+/* CTA */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  min-height:54px;padding:.85rem 1.7rem;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font-weight:700;font-size:1rem;line-height:1.2;border:1px solid var(--accent);
+  box-shadow:0 1px 2px rgba(0,0,0,.35);
+  transition:transform .2s var(--ease),background .2s ease-out;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.btn:hover{transform:translateY(-2px);background:#8FB79C}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink)!important;border-color:var(--line)}
-.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink)}
-.hero:before{content:"";position:absolute;inset:0;background:var(--pattern);opacity:.5;pointer-events:none}
-.hero:after{content:attr(data-word);position:absolute;right:-.05em;bottom:-.32em;font-family:var(--display);font-size:clamp(7rem,17vw,15rem);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 38%,transparent);opacity:.55;pointer-events:none;white-space:nowrap}
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 24px 84px;max-width:1180px;margin:0 auto}
-.hero.flip .hero-in{grid-template-columns:.95fr 1.05fr}.hero.flip .hero-copy{order:2}
-.place{font-weight:700;color:var(--accent-soft);margin:0 0 18px;font-size:1rem}
-h1{font-family:var(--display);font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 22px;font-weight:800}
-h1 em{font-style:normal;color:var(--accent-soft);box-shadow:inset 0 -.28em 0 var(--tint)}
-.sub{font-size:1.18rem;max-width:34rem;margin:0 0 30px;opacity:.92}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
-.fact{border:1px solid var(--line);border-radius:18px;padding:.45rem .9rem;font-size:.92rem;font-weight:600;background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--ink);max-width:100%;white-space:normal;overflow-wrap:break-word;line-height:1.4}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.entra{animation:rise .55s cubic-bezier(.22,1,.36,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
-/* painel simulação */
-.panel{background:var(--card);color:var(--ink);border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.16);padding:26px;position:relative}
-.panel h2{font-size:1.45rem;margin:0 0 6px;font-family:var(--display);line-height:1.2}
-.panel .hint{margin:0 0 18px;opacity:.8;font-size:.98rem}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.tab{min-height:48px;padding:.6rem 1.05rem;border-radius:999px;border:2px solid var(--line);background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink);transition:all .18s ease-out}
-.tab:hover{border-color:var(--accent);transform:translateY(-1px)}
-.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
-.stage{border:1.5px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:calc(var(--radius) - 6px);padding:20px;background:var(--tint);min-height:150px}
-.stage .big{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.15;margin:0 0 8px}
-.stage p{margin:0 0 14px}
-.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.96rem}
-.msg b{color:var(--accent)}
-.bar{height:10px;background:#fff;border-radius:99px;overflow:hidden;margin:14px 0 6px;border:1px solid var(--line)}
-.bar i{display:block;height:100%;width:25%;background:var(--accent);border-radius:99px;transition:width .35s cubic-bezier(.22,1,.36,1)}
-.pause{margin-top:16px;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:transparent;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}
-.pause:hover{border-color:var(--accent)}
-.shape-arch .panel{border-radius:160px 160px 24px 24px;padding:68px 46px 30px}
-.shape-ticket .panel{background-image:radial-gradient(circle at 0 50%,transparent 14px,var(--card) 15px),radial-gradient(circle at 100% 50%,transparent 14px,var(--card) 15px)}
-.shape-blueprint .panel{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px}
-.shape-paw .stage{background-image:radial-gradient(circle 7px at 92% 18%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent),radial-gradient(circle 5px at 86% 30%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent),radial-gradient(circle 5px at 97% 32%,color-mix(in srgb,var(--accent) 35%,transparent) 98%,transparent)}
-.shape-yarn .stage{background-image:repeating-radial-gradient(circle at 92% 20%,transparent 0 9px,color-mix(in srgb,var(--accent) 30%,transparent) 9px 11px)}
-.shape-gauge .bar i{background:repeating-linear-gradient(90deg,var(--accent) 0 14px,color-mix(in srgb,var(--accent) 60%,#fff) 14px 18px)}
-.shape-bars .stage{background-image:repeating-linear-gradient(90deg,transparent 0 34px,color-mix(in srgb,var(--accent) 14%,transparent) 34px 48px)}
-/* marquee */
-.marquee{overflow:hidden;background:var(--accent);color:#fff;padding:14px 0}
-.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:slide 26s linear infinite;font-family:var(--display);font-weight:700;font-size:1.15rem;white-space:nowrap}
-.marquee:hover .marquee-track,body.paused .marquee-track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:84px 0}section.alt{background:var(--tint)}section.dark{background:#16130F;color:#F7F2EA}
-section.dark a{color:#fff}h2.sec{font-family:var(--display);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.015em}
-.lead{font-size:1.12rem;max-width:42rem;margin:0 0 36px;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s ease-out,border-color .2s}
-.card:hover{transform:translateY(-4px);border-color:var(--accent)}
-.card .num{font-family:var(--display);font-size:2rem;font-weight:800;color:var(--accent)}
-.card h3{margin:.4rem 0 .5rem;font-size:1.25rem}.card p{margin:0;opacity:.88}
-section.dark .card{background:#221D16;border-color:#3A332A;color:#F7F2EA}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
-.step{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
-.step b{font-family:var(--display);font-size:2.4rem;color:var(--accent);display:block}
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{min-height:52px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:1.08rem;list-style:none}
-summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font-size:1.5rem;color:var(--accent);transition:transform .2s}
-details[open ] summary:after{transform:rotate(45deg)}
-details p{margin:0 0 18px;max-width:44rem;opacity:.9}
-.final{text-align:left}.final .btn{font-size:1.1rem;padding:1rem 2rem}
-footer{padding:44px 0 30px;border-top:1px solid var(--line);font-size:.98rem}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none}
-.sticky-cta a{display:flex;justify-content:center;align-items:center;min-height:56px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.28)}
-.reveal{transition:opacity .5s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}
-.js .reveal{opacity:.25;transform:translateY(16px)}.js .reveal.in{opacity:1;transform:none}
-@media(max-width:820px){.facts{display:none}.hero-in,.hero.flip .hero-in{grid-template-columns:1fr;padding:30px 20px 48px;gap:26px}.sub{font-size:1.05rem;margin-bottom:20px}h1{margin-bottom:14px}.place{margin-bottom:10px}.hero.flip .hero-copy{order:0}
-h1{font-size:2.55rem}section{padding:60px 0}.sticky-cta{display:block}header.site{top:66px}nav{display:none}.shape-arch .panel{border-radius:110px 110px 24px 24px;padding:56px 30px 26px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none}}
-</style></head>
-<body class="shape-arch"><!-- prumo-motion-v1 -->
-<div class="banner">Prévia conceitual criada para demonstração — não é o site oficial de Débora Trindade.</div>
-<header class="site"><div class="wrap header-in">
-<a class="wordmark" href="#topo">Débora Trindade</a>
-<nav aria-label="Principal"><a href="#interacao">Qual cuidado combina com você?</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
-<a class="btn" href="https://wa.me/5571981827408?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp</a></div></header>
+.btn.small{min-height:48px;padding:.65rem 1.35rem;font-size:.95rem}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+
+/* hero */
+.hero{padding:76px 0 88px}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;column-gap:64px;row-gap:44px;
+  grid-template-areas:"copy visual" "sim visual";align-items:start;
+}
+.hero-copy{grid-area:copy;padding-top:12px}
+.hero-visual{grid-area:visual}
+.sim{grid-area:sim}
+h1{
+  font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:clamp(2.9rem,6vw,5.2rem);line-height:1.02;letter-spacing:-.03em;
+  margin:0 0 26px;max-width:11ch;
+}
+h1 em{font-style:italic;color:var(--accent)}
+h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordIn .5s var(--ease) forwards}
+@keyframes wordIn{to{opacity:1;transform:none}}
+.sub{font-size:1.14rem;line-height:1.65;color:var(--ink-soft);max-width:32rem;margin:0 0 34px}
+.fade-up{opacity:0;transform:translateY(14px);animation:wordIn .55s var(--ease) forwards}
+.d-sub{animation-delay:.18s}.d-cta{animation-delay:.3s}.d-sim{animation-delay:.42s}
+.cta-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ig-link{color:var(--ink-soft);text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;gap:.45rem;transition:color .2s ease-out}
+.ig-link:hover{color:var(--accent)}
+.ig-link .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem}
+
+/* contorno facial */
+.face-frame{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--bg-soft);box-shadow:0 1px 2px rgba(0,0,0,.3);
+  padding:34px 30px 22px;
+}
+.face-frame svg{display:block;width:100%;max-width:384px;height:auto;margin:0 auto}
+.face-caption{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:18px;padding-top:14px;
+  font-size:.88rem;color:var(--ink-faint);
+}
+.face-caption .state{color:var(--accent);font-weight:600}
+.face-path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#face-outline{stroke:var(--ink);stroke-width:1.6}
+.face-inner{stroke:var(--accent);stroke-width:1.3;opacity:.85}
+.face-feature{stroke:var(--ink-soft);stroke-width:1.3}
+.draw{stroke-dasharray:100;stroke-dashoffset:100;animation:drawIn 1.7s var(--ease) .15s forwards}
+.draw.late{animation-delay:.55s;animation-duration:1.3s}
+.draw.later{animation-delay:.85s;animation-duration:1.1s}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+
+/* simulação */
+.sim{
+  border-top:1px solid var(--line-strong);padding-top:30px;max-width:34rem;
+}
+.sim h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.sim .hint{margin:0 0 26px;color:var(--ink-soft);font-size:1rem}
+.field-label{display:block;font-weight:600;font-size:.95rem;margin:0 0 6px}
+.slider-row{display:flex;align-items:center;gap:16px}
+.slider-end{font-size:.88rem;color:var(--ink-faint);white-space:nowrap;transition:color .2s ease-out}
+.slider-end.active{color:var(--accent);font-weight:600}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:0;
+  height:44px;background:transparent;cursor:pointer;margin:0;
+  -webkit-tap-highlight-color:transparent;touch-action:pan-y;
+}
+input[type="range"]::-webkit-slider-runnable-track{height:2px;background:var(--line-strong);border-radius:2px}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);margin-top:-13px;
+  box-shadow:0 1px 2px rgba(0,0,0,.4);transition:transform .15s var(--ease),background .15s ease-out;
+}
+input[type="range"]:active::-webkit-slider-thumb{transform:scale(1.15);background:var(--accent)}
+input[type="range"]::-moz-range-track{height:2px;background:var(--line-strong);border-radius:2px}
+input[type="range"]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:var(--bg);
+  border:2px solid var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.4);
+}
+input[type="range"]:active::-moz-range-thumb{background:var(--accent)}
+.slider-value{font-size:.95rem;color:var(--ink-soft);margin:2px 0 28px}
+.slider-value strong{color:var(--accent);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.chip{
+  min-height:48px;padding:.65rem 1.2rem;border-radius:999px;
+  border:1px solid var(--line-strong);background:transparent;color:var(--ink);
+  font:inherit;font-size:.98rem;font-weight:500;cursor:pointer;
+  transition:background .18s ease-out,border-color .18s ease-out,transform .18s var(--ease),color .18s ease-out;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.chip:hover{border-color:var(--accent)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.feedback{font-size:1.05rem;line-height:1.6;margin:0 0 18px;min-height:3.2em}
+.msg-preview{
+  border:1px solid var(--line);border-left:2px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:16px 20px;background:var(--bg-soft);margin:0 0 8px;
+}
+.msg-preview .tag{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:6px;font-weight:600}
+.msg-preview p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-soft)}
+.msg-preview p strong{color:var(--ink);font-weight:600}
+
+/* blocos */
+section.block{padding:88px 0;border-top:1px solid var(--line)}
+h2.sec{font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.12;letter-spacing:-.025em;font-weight:700;margin:0 0 18px;max-width:20ch}
+.lead{color:var(--ink-soft);font-size:1.1rem;max-width:40rem;margin:0 0 48px}
+.steps{border-top:1px solid var(--line)}
+.step{
+  display:grid;grid-template-columns:72px 1fr 1.4fr;gap:28px;align-items:baseline;
+  padding:30px 0;border-bottom:1px solid var(--line);
+}
+.step .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95rem;color:var(--accent)}
+.step h3{margin:0;font-size:1.25rem;letter-spacing:-.01em}
+.step p{margin:0;color:var(--ink-soft)}
+.note{margin:28px 0 0;color:var(--ink-faint);font-size:.95rem;max-width:40rem}
+
+.faq{border-top:1px solid var(--line);max-width:52rem}
+details{border-bottom:1px solid var(--line)}
+summary{
+  min-height:56px;display:flex;align-items:center;gap:16px;cursor:pointer;
+  font-weight:600;font-size:1.08rem;list-style:none;padding:10px 0;
+  -webkit-tap-highlight-color:transparent;
+}
+summary::-webkit-details-marker{display:none}
+summary .plus{margin-left:auto;color:var(--accent);font-size:1.4rem;font-weight:400;line-height:1;transition:transform .25s var(--ease);flex:none}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:var(--ink-soft);max-width:44rem}
+
+/* final */
+.final{padding:104px 0 96px;border-top:1px solid var(--line)}
+.final h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 20px;max-width:16ch}
+.final h2 em{font-style:italic;color:var(--accent)}
+.final .lead{margin-bottom:38px}
+.final-cta{opacity:1}
+.js .final-cta{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js .final-cta.in{opacity:1;transform:none}
+.local-line{margin:34px 0 0;color:var(--ink-faint);font-size:.98rem}
+.local-line .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;color:var(--ink-soft)}
+
+footer{border-top:1px solid var(--line);padding:36px 0 44px}
+.footer-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-faint);font-size:.94rem}
+.footer-in strong{color:var(--ink-soft);font-weight:600}
+.footer-in a{color:var(--ink-soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.footer-in a:hover{color:var(--accent)}
+
+/* mobile */
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  .nav-links a.plain{display:none}
+  .hero{padding:48px 0 64px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "visual" "sim";row-gap:40px}
+  .hero-copy{padding-top:0}
+  h1{font-size:clamp(2.75rem,13vw,3.6rem);max-width:none}
+  .face-frame{padding:24px 18px 18px}
+  .face-frame svg{max-width:300px}
+  .sim{max-width:none}
+  section.block{padding:64px 0}
+  .step{grid-template-columns:48px 1fr;gap:8px 18px}
+  .step p{grid-column:2}
+  .final{padding:72px 0 72px}
+  .btn{width:auto}
+  .cta-row .btn{flex:1 1 auto}
+  .final .btn{width:100%}
+  .header-in{min-height:64px}
+  .wordmark small{display:none}
+  .wordmark{font-size:.92rem;white-space:nowrap;gap:.45rem}
+  .header-in{gap:12px}
+  .btn.small{padding:.55rem .85rem;font-size:.82rem;white-space:nowrap;min-height:46px}
+  .banner{font-size:.78rem;padding:.5rem .6rem}
+  .face-caption .state{white-space:nowrap}
+  .face-caption{font-size:.82rem;flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .w,.fade-up{opacity:1;transform:none}
+  .draw{stroke-dasharray:none;stroke-dashoffset:0}
+  .js .final-cta{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!-- prumo-motion-v2 -->
+<div class="banner"><strong>Prévia conceitual de site</strong> — feita pela Prumo Studio</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="wordmark" href="#topo"><span class="dot" aria-hidden="true"></span><span>Débora Trindade<small>Harmonização facial · Salvador/BA</small></span></a>
+    <nav class="nav-links" aria-label="Principal">
+      <a class="plain" href="#primeira-conversa">Primeira conversa</a>
+      <a class="plain" href="#perguntas">Perguntas</a>
+      <a class="btn small" href="https://wa.me/5571981827408">Agendar pelo WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
 <main id="topo">
-<section class="hero flip" style="padding:0" data-word="Estética"><div class="hero-in">
-<div class="hero-copy">
-<p class="place entra">Débora Trindade · Salvador/BA</p>
-<h1 class="entra d1">Harmonização facial em Salvador, com agendamento direto pelo WhatsApp.</h1>
-<p class="sub entra d2">Apresentação, frentes de atuação e contato — para pesquisar com calma antes de chamar.</p>
-<div class="cta-row entra d3"><a class="btn" href="https://wa.me/5571981827408?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a>
-<a class="btn ghost" href="#interacao" style="color:inherit!important;border-color:currentColor">Testar a interação ↓</a></div>
-<div class="facts entra d4"><span class="fact">@dra.deboratrindade</span></div>
-</div>
-<div class="panel entra d2" id="interacao" aria-label="Quiz &#x27;qual cuidado combina com você&#x27; (sem promessa médica)">
-<h2>Qual cuidado combina com você?</h2><p class="hint">Toque numa opção — o painel muda na hora e a mensagem fica pronta. Roda sozinho; pause quando quiser.</p>
-<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-title="Atendimento direto" data-desc="Toque no botão e fale direto com Débora Trindade — a conversa abre com mensagem pronta." data-msg="Olá! Vim pela prévia do site de Débora Trindade e quero mais informações.">Quero agendar</button><button class="tab" role="tab" aria-selected="false" data-title="A confirmar com o negócio" data-desc="Serviços, itens e valores reais entram aqui após confirmação — nenhum preço é inventado nesta prévia." data-msg="Olá! Pode me passar os serviços e valores?">Serviços e valores</button><button class="tab" role="tab" aria-selected="false" data-title="Localização" data-desc="Endereço a confirmar com o negócio — pergunte direto no contato oficial." data-msg="Olá! Pode me passar o endereço e o horário de funcionamento?">Como chegar</button></div>
-<div class="stage" aria-live="polite"><p class="big" id="stage-big"></p><p id="stage-txt"></p>
-<div class="msg" id="stage-msg"></div><div class="bar" aria-hidden="true"><i id="stage-bar"></i></div></div>
-<button class="pause" id="pause" type="button">Pausar animação</button>
-</div></div></section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span><span>Débora Trindade ✦</span><span>Estética e harmonização ✦</span><span>Salvador/BA ✦</span><span>Atendimento direto ✦</span></div></div>
-<section id="servicos"><div class="wrap">
-<h2 class="sec reveal">O que Débora Trindade oferece</h2>
-<p class="lead reveal">Itens e categorias confirmados com a casa entram aqui — nenhum item nem preço é inventado nesta prévia.</p>
-<div class="grid"><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Serviços a confirmar</h3><p>Informação real entra aqui após confirmação com o negócio — nada inventado nesta prévia.</p></article><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Preço e horário a confirmar</h3><p>Informação real entra aqui após confirmação com o negócio — nada inventado nesta prévia.</p></article><article class="card reveal"><span class="num" aria-hidden="true">✦</span><h3>Atendimento direto</h3><p>Atendimento direto em Salvador/BA. Detalhes confirmados direto com Débora Trindade.</p></article></div></div></section>
-<section class="dark" id="como"><div class="wrap">
-<h2 class="sec reveal">Três passos até falar direto</h2>
-<p class="lead reveal">Sem formulário complicado e sem intermediário: o caminho é o contato oficial de Débora Trindade.</p>
-<div class="steps">
-<div class="step reveal"><b>01</b><h3>Toque no botão</h3><p>A conversa abre já com uma mensagem pronta — é só enviar.</p></div>
-<div class="step reveal"><b>02</b><h3>Conte o que procura</h3><p>Diga o que você precisa e tire suas dúvidas direto com a equipe.</p></div>
-<div class="step reveal"><b>03</b><h3>Combine direto</h3><p>Horário, valores e próximos passos são combinados na conversa.</p></div>
-</div></div></section>
-<section class="alt" id="contato"><div class="wrap">
-<h2 class="sec reveal">Onde fica, como falar</h2><p><strong>Instagram:</strong> <a href="https://instagram.com/dra.deboratrindade">@dra.deboratrindade</a></p>
-<p style="margin-top:28px"><a class="btn" href="https://wa.me/5571981827408?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></p></div></section>
-<section><div class="wrap">
-<h2 class="sec reveal">Antes de chamar</h2>
-<details><summary>O que aparece nesta prévia?</summary><p>Uma demonstração de como o site de Débora Trindade pode apresentar serviços, localização e contato. Não é o site oficial.</p></details>
-<details><summary>Como falo com Débora Trindade?</summary><p>Pelo botão desta página, que aponta para o canal oficial informado na prévia original.</p></details>
-<details><summary>E preço e horário?</summary><p>Preço e horário são confirmados direto com o negócio — nada é inventado aqui.</p></details>
-</div></section>
-<section class="dark final"><div class="wrap">
-<h2 class="sec reveal">Pronto para falar com Débora Trindade?</h2>
-<p class="lead reveal">Um toque e a conversa começa, com a mensagem já pronta.</p>
-<a class="btn" href="https://wa.me/5571981827408?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></div></section>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="h1">Harmonização <em>facial</em> em Salvador, no seu ritmo.</h1>
+        <p class="sub fade-up d-sub">Débora Trindade atende em Salvador/BA. Antes da primeira conversa, diga como você imagina o resultado — e chegue com a pergunta certa, sem pressa de decidir nada.</p>
+        <div class="cta-row fade-up d-cta">
+          <a class="btn" id="cta-hero" href="https://wa.me/5571981827408">Agendar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+          <a class="ig-link" href="https://instagram.com/dra.deboratrindade" target="_blank" rel="noopener">Instagram <span class="mono">@dra.deboratrindade</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <figure class="face-frame" style="margin:0">
+          <svg id="face-svg" viewBox="0 0 360 460" role="img" aria-label="Contorno facial desenhado em linha fina, que muda conforme a preferência de resultado escolhida">
+            <path id="face-outline" class="face-path draw" pathLength="100"
+              d="M180,38 C255,38 293,104 289,185 C285,267 239,375 180,390 C121,375 75,267 71,185 C67,104 105,38 180,38"/>
+            <path id="cheek-left" class="face-path face-inner draw late" pathLength="100"
+              d="M88,208 C114,234 126,266 124,302"/>
+            <path id="cheek-right" class="face-path face-inner draw late" pathLength="100"
+              d="M272,208 C246,234 234,266 236,302"/>
+            <path id="jaw-line" class="face-path face-inner draw later" pathLength="100"
+              d="M112,322 C138,356 222,356 248,322"/>
+            <path class="face-path face-feature draw late" pathLength="100" d="M104,158 C122,148 146,148 160,156"/>
+            <path class="face-path face-feature draw late" pathLength="100" d="M200,156 C214,148 238,148 256,158"/>
+            <path class="face-path face-feature draw later" pathLength="100" d="M108,184 C124,194 144,194 158,184"/>
+            <path class="face-path face-feature draw later" pathLength="100" d="M202,184 C216,194 236,194 252,184"/>
+            <path class="face-path face-feature draw later" pathLength="100" d="M180,196 C176,224 172,244 168,258 C176,266 188,266 194,258"/>
+            <path id="lips" class="face-path face-feature draw later" pathLength="100"
+              d="M148,306 C164,296 176,302 180,306 C184,302 196,296 212,306 C198,320 162,320 148,306"/>
+          </svg>
+          <figcaption class="face-caption">
+            <span>Contorno desenhado — sem foto, sem promessa.</span>
+            <span class="state" id="face-state">Traço suave</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="sim fade-up d-sim" aria-label="Simulação: seu resultado, do seu jeito">
+        <h2>Seu resultado, do seu jeito</h2>
+        <p class="hint">Mova o controle e veja o contorno responder. Depois escolha o que você quer entender primeiro — a mensagem do botão se monta sozinha.</p>
+
+        <label class="field-label" for="pref">Como você imagina o resultado?</label>
+        <div class="slider-row">
+          <span class="slider-end" id="end-natural">Mais natural</span>
+          <input type="range" id="pref" min="0" max="100" value="30" step="1"
+                 aria-describedby="pref-value">
+          <span class="slider-end" id="end-marcado">Mais marcado</span>
+        </div>
+        <p class="slider-value" id="pref-value">Sua preferência: <strong id="pref-word">natural, com leveza</strong></p>
+
+        <span class="field-label" id="tema-label">O que você quer entender primeiro?</span>
+        <div class="chips" role="group" aria-labelledby="tema-label">
+          <button type="button" class="chip" aria-pressed="true"
+                  data-tema="como funciona" data-tema-label="Como funciona">Como funciona</button>
+          <button type="button" class="chip" aria-pressed="false"
+                  data-tema="se é para mim" data-tema-label="Se é para mim">Se é para mim</button>
+          <button type="button" class="chip" aria-pressed="false"
+                  data-tema="como agendar uma avaliação" data-tema-label="Agendar uma avaliação">Agendar uma avaliação</button>
+        </div>
+
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+
+        <div class="msg-preview">
+          <span class="tag">Mensagem pronta no botão</span>
+          <p id="msg-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="primeira-conversa">
+    <div class="wrap">
+      <h2 class="sec">A primeira conversa, sem pressa</h2>
+      <p class="lead">Nada aqui promete procedimento nem resultado. O caminho é simples: você pergunta, entende e só então decide se faz sentido para você.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Você conta o que procura</h3>
+          <p>Do seu jeito, com as suas palavras — inclusive a preferência que você marcou aqui em cima.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>Você tira suas dúvidas</h3>
+          <p>Como funciona, se é para o seu caso, o que esperar. Pergunta nenhuma é boba nessa etapa.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Você decide com calma</h3>
+          <p>Sem compromisso na primeira conversa. Se fizer sentido, o próximo passo é combinado direto com a Débora.</p>
+        </div>
+      </div>
+      <p class="note">Procedimentos, valores e disponibilidade são confirmados na conversa — esta prévia não inventa nenhum deles.</p>
+    </div>
+  </section>
+
+  <section class="block" id="perguntas">
+    <div class="wrap">
+      <h2 class="sec">Perguntas de quem está pensando</h2>
+      <p class="lead">As dúvidas mais comuns de quem ainda está só pesquisando — respondidas sem rodeio.</p>
+      <div class="faq">
+        <details>
+          <summary>Preciso saber qual procedimento eu quero?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Não. Você pode chegar só com a vontade de entender. A primeira conversa serve justamente para isso: contar o que incomoda ou o que você imagina, e ouvir o que faz sentido no seu caso.</p>
+        </details>
+        <details>
+          <summary>O resultado precisa ficar marcado?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Não precisa. A preferência é sua — mais natural ou mais marcado — e é exatamente isso que você sinaliza na mensagem pronta desta página. O que é possível no seu caso, a Débora explica na conversa.</p>
+        </details>
+        <details>
+          <summary>Onde é o atendimento?<span class="plus" aria-hidden="true">+</span></summary>
+          <p>Atendimento em Salvador/BA, endereço confirmado na conversa. Ao chamar no WhatsApp, você recebe o local exato e combina o melhor momento.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="agendar">
+    <div class="wrap">
+      <h2>Comece pela <em>conversa</em>, não pela decisão.</h2>
+      <p class="lead">Um toque e a conversa abre com a sua preferência já escrita. Você revisa, envia e pergunta o que quiser.</p>
+      <div class="final-cta" id="final-cta">
+        <a class="btn" id="cta-final" href="https://wa.me/5571981827408">Agendar pelo WhatsApp <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <p class="local-line">Débora Trindade · atendimento em Salvador/BA, endereço confirmado na conversa · Instagram <a href="https://instagram.com/dra.deboratrindade" target="_blank" rel="noopener"><span class="mono">@dra.deboratrindade</span></a></p>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><span><strong>Débora Trindade</strong> · Salvador/BA</span>
-<span>Prévia conceitual Prumo Studio — não é o site oficial.</span></div></footer>
-<div class="sticky-cta"><a href="https://wa.me/5571981827408?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.">Agendar pelo WhatsApp →</a></div>
+
+<footer>
+  <div class="wrap footer-in">
+    <span><strong>Débora Trindade</strong> · Harmonização facial · Salvador/BA</span>
+    <a href="https://instagram.com/dra.deboratrindade" target="_blank" rel="noopener">@dra.deboratrindade</a>
+    <span>Prévia conceitual feita pela Prumo Studio — não é o site oficial.</span>
+  </div>
+</footer>
+
 <script>
-const PRUMO_MOTION="prumo-motion-v1";document.documentElement.classList.add('js');
-const tabs=[...document.querySelectorAll('.tab')],big=document.getElementById('stage-big'),
-txt=document.getElementById('stage-txt'),msg=document.getElementById('stage-msg'),bar=document.getElementById('stage-bar');
-let cur=0,timer=null,paused=false;
-function show(i){cur=(i+tabs.length)%tabs.length;tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===cur?'true':'false'));
- const t=tabs[cur];big.textContent=t.dataset.title;txt.textContent=t.dataset.desc;
- msg.innerHTML='Mensagem pronta: <b>'+t.dataset.msg+'</b>';bar.style.width=((cur+1)/tabs.length*100)+'%';
- big.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});}
-function loop(){clearInterval(timer);if(!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
- timer=setInterval(()=>show(cur+1),3000);}
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{show(i);paused=true;document.body.classList.add('paused');
- document.getElementById('pause').textContent='Retomar animação';loop();}));
-document.getElementById('pause').addEventListener('click',e=>{paused=!paused;
- document.body.classList.toggle('paused',paused);e.target.textContent=paused?'Retomar animação':'Pausar animação';loop();});
-show(0);loop();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-</script></body></html>
+(function(){
+  "use strict";
+  var PRUMO_MOTION = "prumo-motion-v2";
+  document.documentElement.classList.add("js");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* H1 palavra por palavra (curto, uma vez) */
+  var h1 = document.getElementById("h1");
+  if (h1 && !reduced) {
+    var nodes = Array.prototype.slice.call(h1.childNodes);
+    h1.innerHTML = "";
+    var idx = 0;
+    nodes.forEach(function(node){
+      var isEm = node.nodeType === 1;
+      var words = node.textContent.split(/\s+/).filter(Boolean);
+      words.forEach(function(word){
+        var span = document.createElement("span");
+        span.className = "w";
+        span.style.animationDelay = (idx * 0.07) + "s";
+        if (isEm) { var em = document.createElement("em"); em.textContent = word; span.appendChild(em); }
+        else { span.textContent = word; }
+        h1.appendChild(span);
+        h1.appendChild(document.createTextNode(" "));
+        idx++;
+      });
+    });
+  }
+
+  /* Contorno: dois estados (natural / marcado), interpolados pelo slider */
+  var SHAPES = {
+    "face-outline": {
+      natural: [180,40, 250,40, 290,106, 286,186, 282,268, 224,382, 180,390, 136,382, 78,268, 74,186, 70,106, 110,40, 180,40],
+      marcado: [180,32, 266,32, 302,100, 296,182, 291,264, 236,386, 180,398, 124,386, 69,264, 64,182, 58,100, 94,32, 180,32],
+      tpl: "M{a},{b} C{c},{d} {e},{f} {g},{h} C{i},{j} {k},{l} {m},{n} C{o},{p} {q},{r} {s},{t} C{u},{v} {w},{x} {y},{z}"
+    },
+    "cheek-left": {
+      natural: [94,212, 116,236, 126,266, 125,300],
+      marcado: [82,204, 114,230, 134,262, 131,308],
+      tpl: "M{a},{b} C{c},{d} {e},{f} {g},{h}"
+    },
+    "cheek-right": {
+      natural: [266,212, 244,236, 234,266, 235,300],
+      marcado: [278,204, 246,230, 226,262, 229,308],
+      tpl: "M{a},{b} C{c},{d} {e},{f} {g},{h}"
+    },
+    "jaw-line": {
+      natural: [118,318, 142,348, 218,348, 242,318],
+      marcado: [104,326, 136,364, 224,364, 256,326],
+      tpl: "M{a},{b} C{c},{d} {e},{f} {g},{h}"
+    },
+    "lips": {
+      natural: [152,304, 166,296, 176,301, 180,304, 184,301, 194,296, 208,304, 196,316, 164,316, 152,304],
+      marcado: [144,308, 162,295, 176,303, 180,307, 184,303, 198,295, 216,308, 200,324, 160,324, 144,308],
+      tpl: "M{a},{b} C{c},{d} {e},{f} {g},{h} C{i},{j} {k},{l} {m},{n} C{o},{p} {q},{r} {s},{t}"
+    }
+  };
+  var KEYS = "abcdefghijklmnopqrstuvwxyz".split("");
+  function renderShape(id, t){
+    var s = SHAPES[id], el = document.getElementById(id);
+    if (!el) return;
+    var d = s.tpl;
+    for (var i = 0; i < s.natural.length; i++){
+      var v = s.natural[i] + (s.marcado[i] - s.natural[i]) * t;
+      d = d.replace("{" + KEYS[i] + "}", v.toFixed(1));
+    }
+    el.setAttribute("d", d);
+  }
+
+  var slider = document.getElementById("pref");
+  var prefWord = document.getElementById("pref-word");
+  var feedback = document.getElementById("feedback");
+  var msgText = document.getElementById("msg-text");
+  var faceState = document.getElementById("face-state");
+  var endNatural = document.getElementById("end-natural");
+  var endMarcado = document.getElementById("end-marcado");
+  var outline = document.getElementById("face-outline");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var ctaHero = document.getElementById("cta-hero");
+  var ctaFinal = document.getElementById("cta-final");
+  var tema = "como funciona";
+
+  function zone(v){ return v < 34 ? 0 : (v > 66 ? 2 : 1); }
+  var ZONE_WORD = ["natural, com leveza", "equilibrado, entre natural e marcado", "marcado, com presença"];
+  var ZONE_FACE = ["Traço suave", "Traço equilibrado", "Traço firme"];
+  var ZONE_FEEDBACK = [
+    "Traço suave, presença discreta. Você quer entender antes de decidir qualquer coisa — e é assim que a conversa começa.",
+    "Nem discreto demais, nem marcado demais: um meio-termo pensado para o seu rosto. A conversa confirma o que faz sentido para você.",
+    "Traço firme, contorno definido. Você sabe o efeito que procura — agora é entender como ele se aplica ao seu caso."
+  ];
+  var TEMA_FEEDBACK = {
+    "como funciona": "Primeiro passo: entender como funciona.",
+    "se é para mim": "Primeiro passo: descobrir se é para você.",
+    "como agendar uma avaliação": "Primeiro passo: agendar uma avaliação."
+  };
+
+  function update(){
+    var v = Number(slider.value), t = v / 100, z = zone(v);
+    Object.keys(SHAPES).forEach(function(id){ renderShape(id, t); });
+    /* traço: suave e fino no natural, firme e presente no marcado */
+    outline.style.strokeWidth = (1.15 + t * 1.35).toFixed(2);
+    outline.style.opacity = (0.78 + t * 0.22).toFixed(2);
+    document.querySelectorAll(".face-inner").forEach(function(p){
+      p.style.strokeWidth = (0.95 + t * 0.85).toFixed(2);
+      p.style.opacity = (0.55 + t * 0.45).toFixed(2);
+    });
+    prefWord.textContent = ZONE_WORD[z];
+    faceState.textContent = ZONE_FACE[z];
+    endNatural.classList.toggle("active", z === 0);
+    endMarcado.classList.toggle("active", z === 2);
+    slider.setAttribute("aria-valuetext", "Mais natural a mais marcado: " + ZONE_WORD[z]);
+    feedback.textContent = ZONE_FEEDBACK[z] + " " + (TEMA_FEEDBACK[tema] || "");
+    var msg = "Olá! Vim pela prévia do site. Quero entender " + tema +
+              ". Prefiro um resultado " + (v < 50 ? "natural" : "marcado") +
+              ". Como funciona a primeira conversa?";
+    msgText.innerHTML = "";
+    var strong = document.createElement("strong");
+    strong.textContent = msg;
+    msgText.appendChild(strong);
+    var href = "https://wa.me/5571981827408?text=" + encodeURIComponent(msg);
+    ctaHero.href = href;
+    ctaFinal.href = href;
+  }
+
+  slider.addEventListener("input", update);
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      tema = chip.getAttribute("data-tema");
+      update();
+    });
+  });
+  update();
+
+  /* Só o CTA final sobe no scroll — o resto é quieto */
+  var finalCta = document.getElementById("final-cta");
+  if (finalCta && "IntersectionObserver" in window && !reduced) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ finalCta.classList.add("in"); io.disconnect(); }
+      });
+    }, { threshold: 0.35 });
+    io.observe(finalCta);
+  } else if (finalCta) {
+    finalCta.classList.add("in");
+  }
+})();
+</script>
+</body>
+</html>
