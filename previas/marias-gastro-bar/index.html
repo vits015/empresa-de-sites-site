@@ -241,6 +241,92 @@ html.js .prumo-reveal{transform:translateY(30px) scale(.985);transition:opacity 
 }
 </style>
 <!-- /prumo-motion-v2:head -->
+
+<!-- prumo-motion-v3:head -->
+<style>
+/* prumo-motion-v3 (#989): corrige QA #985 — motion perceptível, cardápio com consequência, FAQ SVG, nav opaca, serif sem bold sintético, vãos menores */
+/* 5. DM Serif Display só tem peso 400: 700 gera bold sintético pesado/duplicado */
+h1,h2,.wordmark,.ed-num,.passo .num{font-weight:400!important;letter-spacing:0}
+.menu-item h3{font-family:var(--fonte-texto);font-weight:700;font-size:1.05rem;line-height:1.35}
+.contato h2,.prumo-sec h2{font-weight:400!important}
+/* 6. vãos beige menores + textura leve nas seções */
+section.bloco{padding:46px 0}
+.prumo-sec{padding:48px 0}
+.hero{padding:36px 0 46px}
+footer.site{padding:28px 0 96px}
+section.bloco.alt{background:radial-gradient(720px 300px at 12% 0%,color-mix(in srgb,var(--primaria) 9%,transparent),transparent 65%),radial-gradient(640px 280px at 92% 100%,color-mix(in srgb,var(--acento) 10%,transparent),transparent 65%),var(--superficie)}
+.ilustra-legenda{margin-top:12px;font-size:.86rem;font-weight:600;opacity:.78;text-align:center}
+/* 4. nav sticky opaca com blur e sombra (pills e faixa inteira) */
+header.site{background:color-mix(in srgb,var(--fundo) 96%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 8px 24px rgba(43,33,24,.10)}
+.quicknav{background:color-mix(in srgb,var(--fundo) 94%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 14px 30px rgba(43,33,24,.16);border-bottom:1px solid var(--linha);padding:12px 18px}
+.quicknav a{background:var(--fundo);box-shadow:0 4px 14px rgba(43,33,24,.10)}
+.quicknav a.ativo{background:var(--primaria);color:#fff}
+/* 3. FAQ: ícone SVG + gira p/ × quando aberto */
+.faq-btn .caret{display:inline-flex;flex:none;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--primaria);color:var(--primaria);transition:transform .3s cubic-bezier(.22,1,.36,1),background .25s ease,color .25s ease}
+.faq-btn[aria-expanded="true"] .caret{transform:rotate(45deg);background:var(--primaria);color:#fff}
+.prumo-faq-item{transition:transform .25s ease,box-shadow .25s ease}
+.prumo-faq-item:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(43,33,24,.10)}
+/* 1. motion perceptível: blobs grandes no hero, marquee maior, parallax, magnético, steam */
+.hero{overflow:clip}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);z-index:0}
+.hero::before{width:460px;height:460px;left:-150px;top:-190px;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--primaria) 34%,transparent),transparent 68%);animation:v3-blob 11s ease-in-out infinite alternate}
+.hero::after{width:420px;height:420px;right:-130px;bottom:-210px;background:radial-gradient(circle at 40% 40%,color-mix(in srgb,var(--acento) 32%,transparent),transparent 68%);animation:v3-blob 13s ease-in-out infinite alternate-reverse}
+.hero .wrap{position:relative;z-index:1}
+@keyframes v3-blob{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,44px) scale(1.16)}}
+@keyframes v3-steam{0%{opacity:0;transform:translateY(8px)}35%{opacity:.85}100%{opacity:0;transform:translateY(-16px)}}
+.hero-visual{box-shadow:0 26px 54px rgba(43,33,24,.16)}
+.hero-badge{font-size:.94rem}
+.marquee{padding:17px 0;box-shadow:0 14px 30px rgba(127,29,45,.28)}
+.marquee span{font-size:1.06rem}
+.marquee-track{animation-duration:17s}
+h2{position:relative}
+section.bloco h2::after,.prumo-sec h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,var(--primaria),var(--acento));transform-origin:left;animation:v3-bar 2.8s ease-in-out infinite alternate}
+.contato h2::after{margin-left:auto;margin-right:auto;background:#fff}
+@keyframes v3-bar{from{transform:scaleX(.55)}to{transform:scaleX(1.25)}}
+.passo .num{display:inline-block;animation:v3-bob 3.4s ease-in-out infinite}
+.passo:nth-child(2) .num{animation-delay:-1.1s}.passo:nth-child(3) .num{animation-delay:-2.2s}
+@keyframes v3-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.mapa svg g{transform-box:fill-box;transform-origin:center bottom;animation:v3-pin 2.6s ease-in-out infinite}
+@keyframes v3-pin{0%,100%{transform:translate(233px,128px)}50%{transform:translate(233px,116px)}}
+.btn{will-change:transform}
+.menu-item{transition:transform .28s cubic-bezier(.22,1,.36,1),background .25s ease,box-shadow .28s ease}
+.menu-item:hover{transform:translateX(10px) scale(1.012);box-shadow:0 14px 30px rgba(43,33,24,.12)}
+.menu-item.sel{background:color-mix(in srgb,var(--primaria) 12%,var(--fundo));box-shadow:0 16px 34px rgba(127,29,45,.18)}
+.menu-item .tag{transition:background .25s ease,color .25s ease,transform .25s ease}
+.menu-item.sel .tag{background:var(--primaria);color:#fff;transform:scale(1.06)}
+/* 2. resumo do cardápio com consequência */
+.menu-intro{max-width:44em;margin-bottom:8px}
+.menu-resumo{max-width:760px;margin-top:24px;background:var(--fundo);border:2px solid var(--primaria);border-radius:22px;padding:22px;box-shadow:0 18px 38px rgba(43,33,24,.12)}
+.menu-resumo-kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;color:var(--primaria);margin-bottom:6px}
+.menu-resumo .menu-status{margin:0 0 14px;color:var(--texto)}
+.menu-msg-label{display:block;font-weight:700;font-size:.9rem;margin-bottom:7px}
+.menu-msg{width:100%;border:1.5px solid var(--linha);border-radius:14px;padding:13px 15px;font:inherit;background:color-mix(in srgb,var(--fundo) 92%,var(--primaria) 8%);color:var(--texto);resize:vertical}
+.menu-resumo-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;align-items:center}
+.menu-copy{min-height:48px;padding:11px 20px;border-radius:999px;border:2px solid var(--primaria);background:transparent;color:var(--primaria);font:inherit;font-weight:700;cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease}
+.menu-copy:hover{background:var(--primaria);color:#fff;transform:translateY(-2px)}
+.menu-copy:active{transform:scale(.97)}
+.menu-continuar{min-height:48px;display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;background:var(--acento);color:#fff;font-weight:700;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.menu-continuar:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,93,58,.32)}
+@keyframes v3-flash{0%{box-shadow:0 0 0 0 rgba(127,29,45,.45)}100%{box-shadow:0 0 0 18px rgba(127,29,45,0)}}
+.menu-resumo.flash{animation:v3-flash .65s ease-out}
+@media(max-width:760px){
+  .quicknav{padding:10px 14px}
+  .hero::before{width:320px;height:320px}
+  .hero::after{width:300px;height:300px}
+  .menu-resumo{padding:18px 16px}
+  .menu-copy,.menu-continuar{width:100%;justify-content:center}
+  .marquee span{font-size:.98rem}
+}
+
+html{scroll-padding-top:208px}
+.hero-visual{padding-bottom:46px}
+.tag{white-space:nowrap;flex:none}
+@media(max-width:760px){html{scroll-padding-top:212px}.menu-item{gap:10px}.menu-item .pontos{display:none}.menu-item .tag{font-size:.7rem;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero::after,.passo .num,.mapa svg g,section.bloco h2::after,.prumo-sec h2::after,.menu-resumo.flash{animation:none!important}
+}
+</style>
+<!-- /prumo-motion-v3:head -->
 </head>
 <body>
 <div id="prumo-progress" aria-hidden="true"></div>
@@ -261,17 +347,32 @@ html.js .prumo-reveal{transform:translateY(30px) scale(.985);transition:opacity 
 <p class="sub">Quem pesquisa onde comer antes de sair de casa encontra cardápio, localização no shopping e WhatsApp direto.</p>
 <div class="ctas">
 <a class="btn" href="https://wa.me/5571981388362?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Falar no WhatsApp</a>
-<a class="btn secundario" href="#servicos">Ver o cardápio ↓</a>
+<a class="btn secundario" href="#servicos">Ver o cardápio</a>
 </div>
 </div>
-<div class="hero-visual" data-tilt><span class="hero-badge b1">Shopping Piedade</span><span class="hero-badge b2">Cardápio a confirmar com a casa</span><svg viewBox="0 0 466 300" role="img" aria-label="Prato visto de cima ilustrativo" class="hero-svg"><path d="M300 66 q84 20 92 84 q6 58-52 92 l-40-176Z" fill="var(--acento)" opacity=".18"/><circle cx="208" cy="150" r="118" fill="none" stroke="var(--primaria)" stroke-width="7"/><circle cx="208" cy="150" r="88" fill="none" stroke="var(--primaria)" stroke-width="2.5" opacity=".7"/><circle cx="208" cy="150" r="52" fill="var(--acento)" opacity=".12"/><circle cx="208" cy="150" r="52" fill="none" stroke="var(--acento)" stroke-width="3"/><path d="M384 78 V222" stroke="var(--texto)" stroke-width="3.5" stroke-linecap="round" opacity=".65"/><ellipse cx="384" cy="62" rx="11" ry="17" fill="none" stroke="var(--texto)" stroke-width="3.5" opacity=".65"/></svg></div>
+<div class="hero-visual" data-tilt><span class="hero-badge b1">Shopping Piedade</span><span class="hero-badge b2">Cardápio a confirmar com a casa</span><svg viewBox="0 0 466 300" role="img" aria-label="Prato visto de cima ilustrativo" class="hero-svg"><path d="M300 66 q84 20 92 84 q6 58-52 92 l-40-176Z" fill="var(--acento)" opacity=".18"/><circle cx="208" cy="150" r="118" fill="none" stroke="var(--primaria)" stroke-width="7"/><circle cx="208" cy="150" r="88" fill="none" stroke="var(--primaria)" stroke-width="2.5" opacity=".7"/><circle cx="208" cy="150" r="52" fill="var(--acento)" opacity=".12"/><circle cx="208" cy="150" r="52" fill="none" stroke="var(--acento)" stroke-width="3"/><path d="M384 78 V222" stroke="var(--texto)" stroke-width="3.5" stroke-linecap="round" opacity=".65"/><ellipse cx="384" cy="62" rx="11" ry="17" fill="none" stroke="var(--texto)" stroke-width="3.5" opacity=".65"/></svg><p class="ilustra-legenda">Ilustração conceitual. Fotos reais do prato e do salão entram com autorização da casa.</p></div>
 </div></section>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Maria&#x27;s Gastro Bar ✦ Shopping Piedade ✦ Salvador/BA ✦ Cardápio e contato num lugar só ✦ </span><span>Maria&#x27;s Gastro Bar ✦ Shopping Piedade ✦ Salvador/BA ✦ Cardápio e contato num lugar só ✦ </span><span>Maria&#x27;s Gastro Bar ✦ Shopping Piedade ✦ Salvador/BA ✦ Cardápio e contato num lugar só ✦ </span><span>Maria&#x27;s Gastro Bar ✦ Shopping Piedade ✦ Salvador/BA ✦ Cardápio e contato num lugar só ✦ </span></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Maria&#x27;s Gastro Bar • Shopping Piedade • Salvador/BA • Cardápio e contato num lugar só • </span><span>Maria&#x27;s Gastro Bar • Shopping Piedade • Salvador/BA • Cardápio e contato num lugar só • </span><span>Maria&#x27;s Gastro Bar • Shopping Piedade • Salvador/BA • Cardápio e contato num lugar só • </span><span>Maria&#x27;s Gastro Bar • Shopping Piedade • Salvador/BA • Cardápio e contato num lugar só • </span></div></div>
 <nav class="quicknav" aria-label="Navegação rápida da prévia"><a href="#servicos" data-spy="servicos">Cardápio</a><a href="#prumo-interacao" data-spy="prumo-interacao">Monte seu pedido</a><a href="#como-funciona" data-spy="como-funciona">Como funciona</a><a href="#localizacao" data-spy="localizacao">Localização</a><a href="#prumo-faq" data-spy="prumo-faq">Dúvidas</a></nav>
 <section class="bloco alt" id="servicos"><div class="wrap">
 <h2>Cardápio</h2>
 <p class="lead-sec">O cardápio entra aqui, confirmado com a casa — nenhum item nem preço é inventado nesta prévia.</p>
-<div class="menu-lista"><div class="menu-item" tabindex="0" role="button" aria-pressed="false"><div><h3>Cardápio a confirmar com a casa</h3><p>Itens reais entram com a palavra da casa.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div><div class="menu-item" tabindex="0" role="button" aria-pressed="false"><div><h3>Cardápio a confirmar com a casa</h3><p>Itens reais entram com a palavra da casa.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div><div class="menu-item" tabindex="0" role="button" aria-pressed="false"><div><h3>Cardápio a confirmar com a casa</h3><p>Itens reais entram com a palavra da casa.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div></div><p class="menu-status" aria-live="polite">Toque num item para ver como o cardápio confirmado vai aparecer aqui.</p>
+<p class="menu-intro">Escolha o que você quer perguntar. A escolha monta seu resumo e entra na mensagem pronta abaixo — itens, preços e horários seguem <strong>a confirmar com a casa</strong>.</p>
+<div class="menu-lista" role="group" aria-label="O que você quer perguntar à casa">
+<div class="menu-item" tabindex="0" role="button" aria-pressed="false" data-intent="Pedir o cardápio do dia" data-intent-msg="pode me passar o cardápio do dia?"><div><h3>Pedir o cardápio do dia</h3><p>A casa confirma os itens e preços do dia na conversa.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div>
+<div class="menu-item" tabindex="0" role="button" aria-pressed="false" data-intent="Saber o que está disponível hoje" data-intent-msg="o que está disponível hoje?"><div><h3>Saber o que está disponível hoje</h3><p>Disponibilidade só a casa confirma, no dia.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div>
+<div class="menu-item" tabindex="0" role="button" aria-pressed="false" data-intent="Tirar uma dúvida antes de ir" data-intent-msg="tenho uma dúvida antes de ir, pode me ajudar?"><div><h3>Tirar uma dúvida antes de ir</h3><p>Horário e qualquer detalhe: direto com a casa.</p></div><span class="pontos" aria-hidden="true"></span><span class="tag">a confirmar</span></div>
+</div>
+<div class="menu-resumo" id="menu-resumo" aria-live="polite">
+<p class="menu-resumo-kicker">Seu resumo</p>
+<p class="menu-status">Nada escolhido ainda. Toque numa opção acima e ela entra aqui e na mensagem pronta.</p>
+<label class="menu-msg-label" for="menu-msg">Mensagem que vai para a casa</label>
+<textarea class="menu-msg" id="menu-msg" readonly rows="3">Olá! Vim pela prévia do site e quero mais informações.</textarea>
+<div class="menu-resumo-acoes">
+<button type="button" class="menu-copy" id="menu-copy">Copiar mensagem</button>
+<a class="menu-continuar" href="#prumo-interacao">Continuar: montar meu pedido em 3 passos</a>
+</div>
+</div>
 </div></section>
 
 <!-- prumo-motion-v1:interacao -->
@@ -288,7 +389,7 @@ html.js .prumo-reveal{transform:translateY(30px) scale(.985);transition:opacity 
 <p class="endereco">Shopping Piedade, praça de alimentação, Rua Conselheiro Junqueira Ayres, 165 - L4<br>Salvador/BA</p>
 <a class="btn secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Shopping%20Piedade%2C%20pra%C3%A7a%20de%20alimenta%C3%A7%C3%A3o%2C%20Rua%20Conselheiro%20Junqueira%20Ayres%2C%20165%20-%20L4%2C%20Salvador/BA"><svg viewBox="0 0 24 24" aria-hidden="true" class="pin-ico"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg> Ver no mapa</a>
 </div>
-<div class="mapa"><svg viewBox="0 0 466 260" role="img" aria-label="Mapa estilizado ilustrativo da localização"><path d="M40 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M98 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M156 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M214 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M272 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M330 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M388 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M446 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 40 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 94 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 148 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 202 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 256 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 200 C140 160 300 120 456 60" stroke="var(--acento)" stroke-width="5" fill="none" opacity=".65"/><g transform="translate(233 128)"><path d="M0 34 C-20 10-25-3-25-15 a25 25 0 1 1 50 0 C25-3 20 10 0 34Z" fill="var(--primaria)"/><circle cy="-15" r="10" fill="var(--fundo)"/></g></svg></div>
+<div class="mapa"><svg viewBox="0 0 466 260" role="img" aria-label="Mapa estilizado ilustrativo da localização"><path d="M40 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M98 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M156 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M214 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M272 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M330 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M388 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M446 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 40 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 94 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 148 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 202 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 256 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 200 C140 160 300 120 456 60" stroke="var(--acento)" stroke-width="5" fill="none" opacity=".65"/><g transform="translate(233 128)"><path d="M0 34 C-20 10-25-3-25-15 a25 25 0 1 1 50 0 C25-3 20 10 0 34Z" fill="var(--primaria)"/><circle cy="-15" r="10" fill="var(--fundo)"/></g></svg><p class="ilustra-legenda">Mapa ilustrativo. Toque em “Ver no mapa” para a rota real.</p></div>
 </div></section>
 <section class="bloco" id="contato"><div class="wrap">
 <div class="contato">
@@ -303,10 +404,10 @@ html.js .prumo-reveal{transform:translateY(30px) scale(.985);transition:opacity 
 <p class="prumo-kicker">Dúvidas frequentes</p>
 <h2 id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negócio. Detalhes, disponibilidade e condições são confirmados direto com Maria&#x27;s Gastro Bar.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Maria&#x27;s Gastro Bar? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Shopping Piedade, praça de alimentação, Rua Conselheiro Junqueira Ayres, 165 - L4 Salvador/BA</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negócio. Detalhes, disponibilidade e condições são confirmados direto com Maria&#x27;s Gastro Bar.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Maria&#x27;s Gastro Bar? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Shopping Piedade, praça de alimentação, Rua Conselheiro Junqueira Ayres, 165 - L4 Salvador/BA</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
 </div></div></section><!-- /prumo-motion-v1:faq -->
 </main>
 <footer class="site"><div class="wrap">
@@ -523,5 +624,86 @@ if(tilt && !reduced && matchMedia("(hover:hover) and (pointer:fine)").matches){
 })();
 </script>
 <!-- /prumo-motion-v2:script -->
+
+<!-- prumo-motion-v3:script -->
+<script>
+/* prumo-motion-v3 (#989): cardápio alimenta resumo+quiz+mensagem; parallax; CTA magnético */
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var chosen = null;
+var status = document.querySelector(".menu-resumo .menu-status");
+var msgBox = document.getElementById("menu-msg");
+var resumo = document.getElementById("menu-resumo");
+function buildMsg(){
+  if(!chosen) return "Olá! Vim pela prévia do site e quero mais informações.";
+  return "Olá! Vim pela prévia do site. Quero: " + chosen.intent.toLowerCase() + " — " + chosen.msg + " (Itens, preços e horários a confirmar com a casa.)";
+}
+function applyChoice(item){
+  document.querySelectorAll(".menu-item").forEach(function(i){i.classList.remove("sel");i.setAttribute("aria-pressed","false");});
+  item.classList.add("sel"); item.setAttribute("aria-pressed","true");
+  chosen = {intent:item.getAttribute("data-intent"), msg:item.getAttribute("data-intent-msg")};
+  window.__mariasIntent = chosen;
+  if(status) status.innerHTML = "Você escolheu: <strong></strong>. Isso já entrou na mensagem abaixo e vai junto no passo final do quiz. Nada foi enviado.";
+  if(status) status.querySelector("strong").textContent = chosen.intent;
+  if(msgBox) msgBox.value = buildMsg();
+  if(resumo && !reduced){ resumo.classList.remove("flash"); void resumo.offsetWidth; resumo.classList.add("flash"); }
+  patchQuizFinal();
+}
+document.querySelectorAll(".menu-item[data-intent]").forEach(function(item){
+  item.addEventListener("click", function(){ applyChoice(item); });
+  item.addEventListener("keydown", function(ev){ if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();applyChoice(item);} });
+});
+var copyBtn = document.getElementById("menu-copy");
+if(copyBtn) copyBtn.addEventListener("click", function(){
+  if(msgBox){ msgBox.select(); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(msgBox.value); }
+  copyBtn.textContent = "Mensagem copiada";
+  setTimeout(function(){ copyBtn.textContent = "Copiar mensagem"; }, 2200);
+});
+/* consequência no quiz: mensagem final e link de envio incorporam a escolha do cardápio */
+function patchQuizFinal(){
+  var ta = document.querySelector("[data-prumo-quiz-msg]");
+  if(!ta || !chosen) return;
+  if(ta.value.indexOf(chosen.intent) === -1){
+    ta.value = ta.value.replace(/\s*$/, "") + " Também quero: " + chosen.intent.toLowerCase() + " — " + chosen.msg;
+  }
+  var box = document.getElementById("prumo-interacao-box");
+  if(box) box.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+    a.href = "https://wa.me/5571981388362?text=" + encodeURIComponent(ta.value);
+  });
+}
+var quizBox = document.getElementById("prumo-interacao-box");
+if(quizBox && "MutationObserver" in window){
+  new MutationObserver(function(){ patchQuizFinal(); }).observe(quizBox, {childList:true, subtree:true});
+}
+/* parallax leve no hero (scroll) + badges em velocidades distintas */
+var visual = document.querySelector(".hero-visual");
+var badges = document.querySelectorAll(".hero-badge");
+if(!reduced){
+  var ticking = false;
+  addEventListener("scroll", function(){
+    if(ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var y = Math.min(scrollY, 700);
+      if(visual && !visual.matches(":hover")) visual.style.translate = "0 " + (y*0.045) + "px";
+      badges.forEach(function(b,i){ b.style.translate = "0 " + (y*(i? -0.03:0.06)) + "px"; });
+      ticking = false;
+    });
+  }, {passive:true});
+}
+/* CTA magnético (ponteiro fino) */
+if(!reduced && matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".hero .btn, .contato .btn").forEach(function(btn){
+    btn.addEventListener("pointermove", function(ev){
+      var r = btn.getBoundingClientRect();
+      var x = ev.clientX-(r.left+r.width/2), y = ev.clientY-(r.top+r.height/2);
+      btn.style.transform = "translate("+(x*0.14)+"px,"+(y*0.22-2)+"px)";
+    });
+    btn.addEventListener("pointerleave", function(){ btn.style.transform=""; });
+  });
+}
+})();
+</script>
+<!-- /prumo-motion-v3:script -->
 </body>
 </html>
