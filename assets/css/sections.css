@@ -421,6 +421,11 @@ html.js .hero-entra {
 .contato-email a { color: var(--texto-claro); font-weight: 650; }
 .contato-nota { margin-top: var(--esp-2); color: var(--texto-claro-2); }
 .contato-divisor { margin-top: var(--esp-4); color: var(--texto-claro-2); }
+.form-resultado .btn[hidden] { display: none; } /* .btn usa inline-flex e venceria o [hidden] */
+.btn-direct { margin-top: var(--esp-2); background: var(--papel); color: var(--tinta); border-color: var(--papel); }
+.btn-direct-handle { font-family: var(--fonte-mono); font-size: .85em; font-weight: 500; }
+@media (hover: hover) and (pointer: fine) { .btn-direct:hover { background: var(--branco); border-color: var(--branco); } .btn-direct:hover .btn-seta { transform: translateX(4px); } }
+@media (max-width: 1024px) { .btn-direct { width: 100%; } }
 
 /* ---------- rodapé ---------- */
 .rodape { background: var(--fundo); padding-block: var(--esp-5) var(--esp-3); }

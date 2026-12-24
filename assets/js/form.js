@@ -1,10 +1,13 @@
 /* form.js — formulário de orçamento com estados honestos (DESIGN-SPEC §9.7).
    Destino conforme config.js:
-   - formEndpoint preenchido → POST JSON; sucesso só se o envio confirmar.
-     Retorno ao visitante é por e-mail (campo-email). WhatsApp NÃO é canal
-     de retorno (ordem do Vitor, tarefa #477) — sem wa.me aqui.
-   - formEndpoint vazio (hoje, aguardando decisão do Vitor) → mostra a
-     mensagem pronta + botão copiar. Nunca exibe "recebido" sem envio real. */
+   - formEndpoint preenchido (FormSubmit AJAX, #1218) → POST JSON; sucesso
+     SÓ se o JSON responder success=true/"true". HTTP 200 sozinho NÃO é
+     sucesso: sem ativação do e-mail, o FormSubmit responde 200 com
+     success=false e nada é entregue — nesse caso cai no fallback honesto
+     (mensagem pronta + mailto/copiar), nunca "recebido" fingido.
+     Retorno ao visitante é por e-mail (campo-email/_replyto) ou direct
+     @prumostudi0. WhatsApp NÃO é canal de retorno (#477) — sem wa.me aqui.
+   - formEndpoint vazio → mensagem pronta + copiar/mailto. */
 (function () {
   "use strict";
 
@@ -37,6 +40,21 @@
     return msg;
   }
 
+  function montarPayload(dados, mensagem) {
+    return {
+      nome: dados.nome.trim(), email: dados.email.trim(),
+      tipo: dados.tipo, negocio: dados.negocio.trim(),
+      mensagem: (dados.mensagem || "").trim(), texto: mensagem,
+      _subject: "Pedido de orçamento — site PRUMO",
+      _replyto: dados.email.trim()
+    };
+  }
+
+  function envioConfirmado(resposta) {
+    return !!resposta &&
+      (resposta.success === true || resposta.success === "true");
+  }
+
   function montarMailto(destino, mensagem) {
     if (!emailValido(destino) || !mensagem) return "";
     return "mailto:" + destino.trim() +
@@ -47,7 +65,8 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = {
       emailValido: emailValido, validar: validar,
-      montarMensagem: montarMensagem, montarMailto: montarMailto
+      montarMensagem: montarMensagem, montarMailto: montarMailto,
+      montarPayload: montarPayload, envioConfirmado: envioConfirmado
     };
     return;
   }
@@ -146,18 +165,16 @@
       fetch(cfg.formEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          nome: dados.nome.trim(), email: dados.email.trim(),
-          tipo: dados.tipo, negocio: dados.negocio.trim(),
-          mensagem: dados.mensagem.trim(), texto: mensagem,
-          _subject: "Pedido de orçamento — site PRUMO"
-        })
+        body: JSON.stringify(montarPayload(dados, mensagem))
       }).then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }).then(function (resposta) {
+        if (!envioConfirmado(resposta)) throw new Error("envio não confirmado");
         mostrarResultado("Recebido! A gente responde no seu e-mail para continuar a conversa.", null);
         form.reset();
       }).catch(function () {
-        mostrarResultado("Não conseguimos enviar agora e nada foi capturado. Copie a mensagem abaixo para guardar seu pedido:", mensagem);
+        mostrarResultado("Não conseguimos confirmar o envio agora e nada foi capturado. Toque em \u201cEnviar por e-mail\u201d, copie a mensagem abaixo ou chame no direct @prumostudi0:", mensagem);
       }).finally(function () {
         botao.disabled = false;
         botao.innerHTML = rotuloBotao;

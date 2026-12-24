@@ -445,13 +445,18 @@
       <div class="container contato-grid">
         <div class="contato-texto" data-reveal>
           <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
-          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. O formulário monta sua mensagem de pedido de orçamento para você enviar por e-mail ou copiar — sem compromisso.</p>
-          <!-- Modo honesto: config.js sem formEndpoint (e-mail prumostudi015@gmail.com aprovado #107b).
-               O formulário NÃO envia nem captura dados; monta a mensagem e o botão
-               'Enviar por e-mail' abre o e-mail do visitante pré-preenchido (ele confirma).
-               Só prometer captura/resposta automática após endpoint ativado e testado. -->
-          <p class="contato-nota mono" id="contato-nota">preencha o formulário nesta página para montar sua mensagem — ele ainda não envia nem captura seus dados; o botão abre seu e-mail com a mensagem pronta e você confirma o envio</p>
+          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Envie o pedido de orçamento pelo formulário — sem compromisso — ou chame direto no Instagram.</p>
+          <!-- #1218 staging: formEndpoint FormSubmit preparado, ativação pendente do
+               Vitor (clique 'Activate Form' em prumostudi015@gmail.com). NÃO publicar
+               prometendo captura antes de ativar + testar envio real interno aprovado.
+               form.js só mostra 'Recebido' com success=true; sem confirmação, fallback
+               honesto mailto/copiar. -->
+          <p class="contato-nota mono" id="contato-nota">resposta no seu e-mail ou no direct — sem WhatsApp</p>
           <p class="contato-email" id="contato-email" hidden></p>
+          <p class="contato-divisor mono">prefere conversar antes de preencher?</p>
+          <a class="btn btn-direct" href="https://ig.me/m/prumostudi0" target="_blank" rel="noopener noreferrer" aria-label="Chamar no direct do Instagram da Prumo Studio (@prumostudi0), abre em nova aba">
+            Chamar no direct <span class="btn-direct-handle">@prumostudi0</span> <span class="btn-seta" aria-hidden="true">→</span>
+          </a>
         </div>
 
         <form class="formulario" id="formulario-orcamento" novalidate data-reveal>
@@ -492,7 +497,7 @@
           </div>
 
           <button class="btn btn-primario btn-grande btn-enviar" id="btn-enviar" type="submit">
-            Montar mensagem de orçamento <span class="btn-seta" aria-hidden="true">→</span>
+            Enviar pedido de orçamento <span class="btn-seta" aria-hidden="true">→</span>
           </button>
 
           <div class="form-resultado" id="form-resultado" role="status" aria-live="polite" hidden>
