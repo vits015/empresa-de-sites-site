@@ -168,8 +168,81 @@ img{max-width:100%;height:auto}
 }
 </style>
 <!-- /prumo-motion-v1:head -->
+<!-- prumo-motion-v2:head -->
+<style>
+/* prumo-motion-v2 Essence (#1209): motion forte + simulação no hero, sem eyebrow de seção */
+#prumo-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;background:linear-gradient(90deg,var(--primaria),var(--acento));border-radius:0 99px 99px 0}
+html:not(.js) #prumo-progress{display:none}
+.hero{overflow:clip}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.hero::before{width:460px;height:460px;left:-150px;top:-190px;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--primaria) 32%,transparent),transparent 68%);animation:v2-blob 11s ease-in-out infinite alternate}
+.hero::after{width:420px;height:420px;right:-130px;bottom:-210px;background:radial-gradient(circle at 40% 40%,color-mix(in srgb,var(--acento) 30%,transparent),transparent 68%);animation:v2-blob 13s ease-in-out infinite alternate-reverse}
+.hero .wrap{position:relative;z-index:1}
+@keyframes v2-blob{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,44px) scale(1.16)}}
+@keyframes v2-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes v2-pop{from{opacity:0;transform:translateY(18px) scale(.96) rotate(-1deg)}to{opacity:1;transform:none}}
+@keyframes v2-float{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+@keyframes v2-desenha{from{stroke-dashoffset:640}to{stroke-dashoffset:0}}
+@keyframes v2-brilho{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+@keyframes v2-pulse-ring{0%{box-shadow:0 0 0 0 rgba(14,107,122,.45)}70%{box-shadow:0 0 0 16px rgba(14,107,122,0)}100%{box-shadow:0 0 0 0 rgba(14,107,122,0)}}
+@keyframes v2-marquee{to{transform:translateX(-50%)}}
+html.js .hero .eyebrow{animation:v2-up .6s cubic-bezier(.22,1,.36,1) both}
+html.js .hero h1{animation:v2-up .7s .08s cubic-bezier(.22,1,.36,1) both}
+html.js .hero .sub{animation:v2-up .7s .18s cubic-bezier(.22,1,.36,1) both}
+html.js .hero .ctas{animation:v2-up .7s .28s cubic-bezier(.22,1,.36,1) both}
+html.js .hero-visual{animation:v2-pop .8s .2s cubic-bezier(.22,1,.36,1) both}
+.hero-visual{position:relative;overflow:visible;box-shadow:0 26px 54px rgba(16,42,46,.16);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.hero-badge{position:absolute;z-index:2;background:var(--fundo);border:1.5px solid var(--linha);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.88rem;box-shadow:0 14px 30px rgba(16,42,46,.16);animation:v2-float 5.2s ease-in-out infinite}
+.hero-badge.b1{top:-16px;left:18px;color:var(--primaria)}
+.hero-badge.b2{bottom:-16px;right:18px;color:var(--acento);animation-delay:-2.4s}
+.arco-principal{stroke-dasharray:640;animation:v2-desenha 1.6s .3s cubic-bezier(.22,1,.36,1) both}
+.implante{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s ease;transform-box:fill-box;transform-origin:top center}
+#simulador[data-modo="Carga imediata"] .implante{transform:translateY(-10px) scaleY(1.18)}
+#simulador[data-modo="Implantes"] .i2{transform:translateY(-6px)}
+.brilho{transform-box:fill-box;transform-origin:center;animation:v2-brilho 2.2s ease-in-out infinite}
+.brilho:nth-child(2){animation-delay:.5s}.brilho:nth-child(3){animation-delay:1s}
+.sim-corpo{padding:6px 10px 12px}
+.sim-titulo{font-family:var(--fonte-display);font-weight:700;font-size:1.15rem;margin-bottom:12px}
+.sim-opcoes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sim-opt{min-height:50px;padding:12px 20px;border-radius:999px;border:2px solid var(--primaria);background:transparent;color:var(--primaria);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease}
+.sim-opt:hover{transform:translateY(-2px)}
+.sim-opt:active{transform:scale(.96)}
+.sim-opt[aria-pressed="true"]{background:var(--primaria);color:#fff;box-shadow:0 12px 26px rgba(14,107,122,.32)}
+.sim-passos{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.sim-passo{display:flex;align-items:center;gap:10px;font-weight:600;opacity:.45;transition:opacity .35s ease,transform .35s ease}
+.sim-passo span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--primaria);color:var(--primaria);font-weight:700;transition:background .3s ease,color .3s ease}
+.sim-passo.ativo{opacity:1;transform:translateX(6px)}
+.sim-passo.ativo span{background:var(--primaria);color:#fff}
+.sim-resultado{margin-bottom:16px}
+.sim-cta{width:100%}
+.marquee{overflow:hidden;background:var(--primaria);color:#fff;padding:15px 0;transform:rotate(-.6deg) scale(1.02);box-shadow:0 14px 30px rgba(14,107,122,.28)}
+.marquee-track{display:flex;width:max-content;animation:v2-marquee 18s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{white-space:nowrap;font-weight:700;font-size:1.02rem;letter-spacing:.03em;padding-right:10px}
+html.js .prumo-reveal{transform:translateY(30px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.cartao.frente{cursor:pointer;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,outline-color .25s ease}
+.cartao.frente:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 20px 38px rgba(16,42,46,.14)}
+.cartao.frente.sel{outline:3px solid var(--primaria);outline-offset:-3px}
+.passo{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.passo:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 20px 38px rgba(16,42,46,.14)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .55s ease;pointer-events:none}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(120%)}
+.flutuante.show{animation:v2-pulse-ring 2.4s ease-out infinite}
+h2{position:relative}
+section.bloco h2::after,.prumo-sec h2::after{content:"";display:block;width:64px;height:5px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,var(--primaria),var(--acento))}
+@media(max-width:820px){.hero-badge{font-size:.8rem;padding:7px 12px}.sim-opt{flex:1}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html.js .prumo-reveal{opacity:1;transform:none}
+ .marquee-track{animation:none!important;transform:none}
+ .arco-principal{stroke-dashoffset:0}
+}
+</style>
+<!-- /prumo-motion-v2:head -->
 </head>
 <body>
+<div id="prumo-progress" aria-hidden="true"></div>
 <p class="banner">Prévia conceitual criada para demonstração — não é o site oficial do negócio.</p>
 <header class="site"><div class="wrap header-in">
 <a class="marca" href="#inicio" aria-label="Essence, início da prévia"><span class="monograma" aria-hidden="true">E</span><span class="wordmark">Essence<small>Clínica Odontológica</small></span></a>
@@ -184,31 +257,50 @@ img{max-width:100%;height:auto}
 <a class="btn secundario" href="#tratamentos">Ver tratamentos</a></div>
 <p class="hero-nota">R. Dr José Peroba 297, sala 1510, Stiep, Salvador/BA · <a href="https://instagram.com/essenceclinicaodonto" target="_blank" rel="noopener">@essenceclinicaodonto</a></p>
 </div>
-<div class="hero-visual" aria-hidden="true"><svg viewBox="0 0 460 380" role="presentation">
+<div class="hero-visual" id="simulador">
+<span class="hero-badge b1">Stiep · Salvador/BA</span><span class="hero-badge b2">Implantes e carga imediata</span>
+<svg viewBox="0 0 460 300" role="img" aria-label="Ilustração de sorriso com implantes" class="hero-svg">
 <defs><pattern id="pontos" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#0E6B7A" fill-opacity=".18"/></pattern></defs>
-<rect width="460" height="380" fill="url(#pontos)"/>
-<path d="M60 130c60 110 280 110 340 0" fill="none" stroke="#0E6B7A" stroke-width="14" stroke-linecap="round"/>
-<path d="M105 118c50 76 200 76 250 0" fill="none" stroke="#0E6B7A" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
-<g stroke="#B45309" stroke-width="6" stroke-linecap="round"><path d="M150 252v34M230 268v34M310 252v34"/></g>
-<text x="230" y="80" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="34" font-weight="700" fill="#102A2E">Essence</text>
-</svg></div></div></section>
+<rect width="460" height="300" fill="url(#pontos)"/>
+<path class="arco arco-fundo" d="M105 88c50 76 200 76 250 0" fill="none" stroke="#0E6B7A" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+<path class="arco arco-principal" d="M60 100c60 110 280 110 340 0" fill="none" stroke="#0E6B7A" stroke-width="14" stroke-linecap="round"/>
+<g class="implantes" stroke="#B45309" stroke-width="7" stroke-linecap="round"><path class="implante i1" d="M150 205v36"/><path class="implante i2" d="M230 222v36"/><path class="implante i3" d="M310 205v36"/></g>
+<g class="brilhos" fill="#B45309"><circle class="brilho" cx="150" cy="188" r="5"/><circle class="brilho" cx="230" cy="205" r="5"/><circle class="brilho" cx="310" cy="188" r="5"/></g>
+<text x="230" y="56" text-anchor="middle" font-family="Outfit,system-ui,sans-serif" font-size="34" font-weight="700" fill="#102A2E">Essence</text>
+</svg>
+<div class="sim-corpo">
+<p class="sim-titulo">Simule seu caminho</p>
+<div class="sim-opcoes" role="group" aria-label="Escolha o que você procura">
+<button type="button" class="sim-opt" data-sim="Implantes" aria-pressed="true">Implantes</button>
+<button type="button" class="sim-opt" data-sim="Carga imediata" aria-pressed="false">Carga imediata</button>
+</div>
+<ol class="sim-passos">
+<li class="sim-passo ativo"><span>1</span>Você escolhe a frente</li>
+<li class="sim-passo"><span>2</span>A clínica avalia o seu caso</li>
+<li class="sim-passo"><span>3</span>Indicação e prazos confirmados</li>
+</ol>
+<p class="sim-resultado" aria-live="polite">Você está simulando <strong>Implantes</strong>. Na avaliação, a clínica confirma indicação, prazos e condições do seu caso.</p>
+<a class="btn sim-cta" id="sim-cta" href="https://wa.me/5571999073168?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20implantes." target="_blank" rel="noopener">Perguntar sobre Implantes</a>
+</div>
+</div></section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Implantes ✦ Carga imediata ✦ Stiep, Salvador/BA ✦ Avaliação pelo WhatsApp ✦ </span><span>Implantes ✦ Carga imediata ✦ Stiep, Salvador/BA ✦ Avaliação pelo WhatsApp ✦ </span></div></div>
 <section class="bloco alt" id="tratamentos"><div class="wrap">
-<p class="eyebrow">Tratamentos</p><h2>Tratamentos apresentados com clareza</h2>
-<p class="lead-sec">Nesta prévia, os tratamentos aparecem como espaços reservados: os detalhes reais entram depois, confirmados com a clínica — nada é anunciado sem confirmação.</p>
-<div class="grade"><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><path d="M6 30c8-14 20-20 36-20"/><path d="M14 36v-8M24 38v-10M34 36v-8" stroke="#B45309"/></svg><h3>Implantes — a confirmar com a clínica</h3><span class="tag">A confirmar</span></article><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><path d="M6 26c10-12 26-12 36 0"/><path d="M16 34v-6M24 36v-8M32 34v-6" stroke="#B45309"/></svg><h3>Carga imediata — indicação e prazos a confirmar na avaliação</h3><span class="tag">A confirmar</span></article><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M10 28c8-8 20-8 28 0" stroke-opacity=".5"/></svg><h3>Tratamento a confirmar</h3><span class="tag">A confirmar</span></article><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><path d="M8 34c10-16 22-22 32-22"/><path d="M8 40h32" stroke-opacity=".4"/></svg><h3>Tratamento a confirmar</h3><span class="tag">A confirmar</span></article><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><path d="M12 10v28M24 10v28M36 10v28" stroke-opacity=".35"/><path d="M6 26c12-8 24-8 36 0"/></svg><h3>Tratamento a confirmar</h3><span class="tag">A confirmar</span></article><article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0E6B7A" stroke-width="2" aria-hidden="true"><path d="M6 20c12-8 24-8 36 0"/><path d="M6 30c12-8 24-8 36 0" stroke-opacity=".55"/><path d="M6 40c12-8 24-8 36 0" stroke-opacity=".3"/></svg><h3>Tratamento a confirmar</h3><span class="tag">A confirmar</span></article></div></div></section>
+<h2>Tratamentos apresentados com clareza</h2>
+<p class="lead-sec">Duas frentes em destaque na Essence: implantes e carga imediata. Indicação, prazos e condições de cada caso são confirmados na avaliação, direto com a clínica.</p>
+<div class="grade"></div></div></section>
 <section class="bloco" id="avaliacao"><div class="wrap">
-<p class="eyebrow">Como funciona a avaliação</p><h2>Três passos até falar com a clínica</h2>
+<h2>Três passos até falar com a clínica</h2>
 <p class="lead-sec">Sem formulário complicado: o caminho é o WhatsApp, direto com a clínica.</p>
 <ol class="passos"><li class="passo"><p class="num">01</p><h3>Chame no WhatsApp</h3><p>Toque no botão e a conversa abre já com uma mensagem pronta — é só enviar.</p></li><li class="passo"><p class="num">02</p><h3>Conte o que procura</h3><p>Diga o que você procura e tire suas dúvidas com a clínica.</p></li><li class="passo"><p class="num">03</p><h3>Combine direto</h3><p>A avaliação é combinada na conversa, direto com a clínica.</p></li></ol>
 </div></section>
 <section class="bloco alt" id="localizacao"><div class="wrap local-grid"><div>
-<p class="eyebrow">Localização</p><h2>Onde fica a clínica</h2>
+<h2>Onde fica a clínica</h2>
 <p class="endereco">R. Dr José Peroba 297, sala 1510<br>Stiep, Salvador/BA</p>
 <p style="margin-bottom:26px">Endereço conforme o cadastro do negócio. Toque para abrir a rota no mapa.</p>
 <div class="ctas"><a class="btn secundario" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Dr%20Jos%C3%A9%20Peroba%20297%2C%20sala%201510%2C%20Stiep%2C%20Salvador%2C%20BA" target="_blank" rel="noopener">Ver no mapa</a></div>
 </div><div class="mapa" aria-hidden="true"><svg viewBox="0 0 460 320" role="presentation"><rect width="460" height="320" fill="#EAF6F6"/><g stroke="#0E6B7A" stroke-opacity=".18" stroke-width="10"><path d="M-10 80H470M-10 180H470M-10 272H470M90-10V330M230-10V330M368-10V330"/></g><g stroke="#FFFFFF" stroke-width="3" stroke-dasharray="14 12"><path d="M-10 180H470M230-10V330"/></g><path d="M230 108c-26 0-44 18-44 41 0 30 44 63 44 63s44-33 44-63c0-23-18-41-44-41Z" fill="#0E6B7A"/><circle cx="230" cy="150" r="15" fill="#FFFFFF"/><circle cx="230" cy="150" r="6" fill="#B45309"/></svg></div></div></section>
 <section class="bloco" id="contato"><div class="wrap">
-<p class="eyebrow">Contato</p><h2>Fale com a Essence Clínica Odontológica</h2>
+<h2>Fale com a Essence Clínica Odontológica</h2>
 <ul class="dados">
 <li><strong>WhatsApp</strong><span>(71) 99907-3168</span></li>
 <li><strong>Instagram</strong><a href="https://instagram.com/essenceclinicaodonto" target="_blank" rel="noopener">@essenceclinicaodonto</a></li>
@@ -218,14 +310,13 @@ img{max-width:100%;height:auto}
 <a class="btn" href="https://wa.me/5571999073168?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>Agende sua avaliação</a>
 </div></section>
 <!-- prumo-motion-v1:interacao -->
-<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
+<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
 <!-- /prumo-motion-v1:interacao -->
 <!-- prumo-motion-v1:faq -->
 <section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
-<p class="prumo-kicker">Dúvidas frequentes</p>
 <h2 id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com Essence Clínica Odontológica.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Implantes e carga imediata, no Stiep, Salvador/BA. Indicação, prazos e condições de cada caso são confirmados direto com a Essence Clínica Odontológica, na avaliação.</p></div></div>
 <div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Essence Clínica Odontológica? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
 <div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Onde fica a clínica R. Dr José Peroba 297, sala 1510 Stiep, Salvador/BA Endereço conforme o cadastro do negócio. Toque para abrir a rota no mapa.</p></div></div>
 <div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
@@ -247,7 +338,7 @@ img{max-width:100%;height:auto}
 /* prumo-motion-v1 */
 (function(){
 "use strict";
-var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571999073168", "instaHref": "https://instagram.com/essenceclinicaodonto", "telHref": "", "ctaHref": "https://wa.me/5571999073168?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20avalia%C3%A7%C3%A3o.", "ctaLabel": "WhatsApp"};
+var CFG = {"mode": "quiz", "options": ["Implantes", "Carga imediata"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571999073168", "instaHref": "https://instagram.com/essenceclinicaodonto", "telHref": "", "ctaHref": "https://wa.me/5571999073168?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20avalia%C3%A7%C3%A3o.", "ctaLabel": "WhatsApp"};
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
 var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
@@ -392,5 +483,83 @@ if(CFG.mode === "filter"){
 })();
 </script>
 <!-- /prumo-motion-v1:script -->
+<!-- prumo-motion-v2:script -->
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var bar = document.getElementById("prumo-progress");
+if(bar){
+  var ticking=false;
+  window.addEventListener("scroll",function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+      ticking=false;
+    });
+  },{passive:true});
+}
+var sim=document.getElementById("simulador");
+if(!sim) return;
+var opts=sim.querySelectorAll(".sim-opt");
+var passos=sim.querySelectorAll(".sim-passo");
+var resultado=sim.querySelector(".sim-resultado");
+var cta=document.getElementById("sim-cta");
+var textos={
+ "Implantes":"Você está simulando <strong>Implantes</strong>. Na avaliação, a clínica confirma indicação, prazos e condições do seu caso.",
+ "Carga imediata":"Você está simulando <strong>Carga imediata</strong>. Na avaliação, a clínica confirma se o seu caso tem indicação e quais são os prazos."
+};
+var timer=null;
+function ativarPassos(){
+  passos.forEach(function(p){p.classList.remove("ativo");});
+  if(reduced){ passos.forEach(function(p){p.classList.add("ativo");}); return; }
+  var i=0;
+  clearInterval(timer);
+  passos[0].classList.add("ativo");
+  timer=setInterval(function(){
+    i++;
+    if(i>=passos.length){ clearInterval(timer); return; }
+    passos[i].classList.add("ativo");
+  },420);
+}
+function escolher(nome, rolar){
+  sim.setAttribute("data-modo",nome);
+  opts.forEach(function(o){ o.setAttribute("aria-pressed", o.getAttribute("data-sim")===nome?"true":"false"); });
+  document.querySelectorAll(".cartao.frente").forEach(function(c){
+    c.classList.toggle("sel", c.getAttribute("data-frente")===nome);
+  });
+  resultado.innerHTML=textos[nome];
+  cta.textContent="Perguntar sobre "+nome;
+  cta.href="https://wa.me/5571999073168?text="+encodeURIComponent("Olá! Vim pela prévia do site e quero saber sobre "+nome.toLowerCase()+".");
+  ativarPassos();
+  if(rolar){ sim.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}); }
+}
+opts.forEach(function(o){
+  o.addEventListener("click",function(){ escolher(o.getAttribute("data-sim"),false); });
+});
+document.querySelectorAll(".cartao.frente").forEach(function(c){
+  c.setAttribute("tabindex","0");
+  c.setAttribute("role","button");
+  c.setAttribute("aria-label","Simular "+c.getAttribute("data-frente")+" no topo da página");
+  c.addEventListener("click",function(){ escolher(c.getAttribute("data-frente"),true); });
+  c.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); escolher(c.getAttribute("data-frente"),true); }
+  });
+});
+escolher("Implantes",false);
+/* tilt leve no visual do hero (desktop, sem reduced-motion) */
+if(!reduced && window.matchMedia("(hover:hover)").matches){
+  sim.addEventListener("pointermove",function(e){
+    var r=sim.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    sim.style.transform="perspective(900px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg)";
+  });
+  sim.addEventListener("pointerleave",function(){ sim.style.transform=""; });
+}
+})();
+</script>
+<!-- /prumo-motion-v2:script -->
 </body>
 </html>
