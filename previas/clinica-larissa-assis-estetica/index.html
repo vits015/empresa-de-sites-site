@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clínica Larissa Assis Estética — prévia conceitual de site</title>
-<meta name="description" content="Prévia conceitual criada para demonstração — não é o site oficial do negócio.">
+<title>Clínica Larissa Assis Estética — Estética Corporal, Facial e Cursos no Cabula, Salvador/BA (prévia)</title>
+<meta name="description" content="Prévia conceitual: estética corporal e facial, cursos, mentorias e ebook no Cabula, Salvador/BA, com agendamento num lugar só. Não é o site oficial do negócio.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Prumo Studio">
-<meta property="og:title" content="Clínica Larissa Assis Estética — prévia conceitual de site">
-<meta property="og:description" content="Prévia conceitual criada para demonstração — não é o site oficial do negócio.">
+<meta property="og:title" content="Clínica Larissa Assis Estética — Estética Corporal, Facial e Cursos no Cabula, Salvador/BA (prévia)">
+<meta property="og:description" content="Prévia conceitual: estética corporal e facial, cursos, mentorias e ebook no Cabula, Salvador/BA, com agendamento num lugar só. Não é o site oficial do negócio.">
 <meta property="og:url" content="https://empresa-de-sites-site.vercel.app/previas/clinica-larissa-assis-estetica/">
 <meta property="og:image" content="https://empresa-de-sites-site.vercel.app/previas/clinica-larissa-assis-estetica/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -123,14 +123,37 @@ box-shadow:0 10px 28px rgba(0,0,0,.32);text-decoration:none}
 
 h1,h2{font-weight:400;text-transform:uppercase;letter-spacing:.03em}@media (max-width:760px){h1{font-size:1.55rem}}
 </style>
-<!-- prumo-motion-v1:head -->
+<!-- prumo-motion-v2:head -->
+<style>:root{--cartao:var(--superficie)}</style>
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* prumo-motion-v1 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
-html.js .prumo-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-html.js .prumo-reveal.in{opacity:1;transform:none}
-html.js .prumo-reveal.d1{transition-delay:.08s}html.js .prumo-reveal.d2{transition-delay:.16s}html.js .prumo-reveal.d3{transition-delay:.24s}
-@keyframes prumo-hero-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* prumo-motion-v2 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
+html.js .prumo-reveal{opacity:0;transform:translateY(28px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s cubic-bezier(.22,1,.36,1)}
+html.js .prumo-reveal.in{opacity:1;transform:none;filter:none}
+html.js .prumo-reveal.d1{transition-delay:.1s}html.js .prumo-reveal.d2{transition-delay:.2s}html.js .prumo-reveal.d3{transition-delay:.3s}
+@keyframes prumo-hero-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes prumo-word-in{from{opacity:0;transform:translateY(110%) rotate(2deg)}to{opacity:1;transform:none}}
+html.js .hero h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+html.js .hero h1 .word>span{display:inline-block;animation:prumo-word-in .75s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes prumo-draw{to{stroke-dashoffset:0}}
+html.js .hero-visual .hero-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:prumo-draw 1.6s cubic-bezier(.22,1,.36,1) .25s forwards}
+.hero-visual{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease;transform-style:preserve-3d;will-change:transform}
+.hero-visual .hero-accent{transition:fill .45s ease,opacity .45s ease}
+.hero-visual .hero-draw{transition:stroke .45s ease}
+.hero-visual .hero-dot{transition:fill .45s ease,cx .45s ease,cy .45s ease}
+.hero-fronts{margin-top:28px;border-top:1px solid var(--linha);padding-top:22px}
+.hero-fronts h2{font-size:1.05rem;font-family:var(--fonte-texto);text-transform:none;letter-spacing:0;margin-bottom:12px}
+.hero-fronts-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero-front-btn{min-height:48px;padding:11px 18px;border-radius:999px;border:2px solid var(--primaria);background:transparent;color:var(--texto);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,color .2s ease,border-color .2s ease}
+.hero-front-btn[aria-pressed="true"]{background:var(--primaria);color:var(--btn-fg)}
+.hero-front-btn:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+@media(hover:hover){.hero-front-btn:hover{transform:translateY(-2px)}.cartao:hover,.passo:hover,.painel:hover{transform:translateY(-5px);border-color:var(--primaria)}}
+.hero-front-btn:active{transform:scale(.96)}
+.hero-front-feedback{margin-top:14px;font-weight:600}
+.hero-front-msg{margin-top:10px;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+.hero-front-cta{margin-top:14px}
+.cartao,.passo,.painel{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.cartao:active,.passo:active{transform:scale(.985)}
 html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:prumo-hero-in .55s ease both}
 html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-delay:.16s}
 .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn{transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
@@ -140,7 +163,6 @@ html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-dela
 img{max-width:100%;height:auto}
 .prumo-sec{padding:72px 0}
 .prumo-sec .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-.prumo-kicker{margin:0 0 10px;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento,var(--primaria,#7C4A2D))}
 .prumo-sec h2{margin:0 0 12px}
 .prumo-lead{margin:0 0 26px;max-width:42em}
 .prumo-card{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:22px;padding:28px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
@@ -161,7 +183,7 @@ img{max-width:100%;height:auto}
 .prumo-faq-item{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:16px;overflow:hidden}
 .prumo-faq-item h3{margin:0}
 .faq-btn{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.faq-btn .caret{flex:none;transition:transform .2s ease}
+.faq-btn .caret{flex:none;display:inline-flex;align-items:center;transition:transform .2s ease}
 .faq-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .faq-panel{padding:0 20px 18px}
 .faq-panel p{margin:0}
@@ -179,16 +201,19 @@ img{max-width:100%;height:auto}
   html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:none}
   .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn,.faq-btn .caret,.prumo-progress i{transition:none!important}
   .flutuante{transform:none}
+  html.js .hero h1 .word>span,html.js .hero-visual .hero-draw{animation:none}
+  html.js .hero-visual .hero-draw{stroke-dashoffset:0}
+  .hero-visual,.cartao,.passo,.painel,.hero-front-btn{transition:none!important;transform:none!important}
 }
 </style>
-<!-- /prumo-motion-v1:head -->
+<!-- /prumo-motion-v2:head -->
 </head>
 <body>
 <p class="banner" role="note"><svg class="banner-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Prévia conceitual criada para demonstração — não é o site oficial do negócio.</span></p>
 <header class="site"><div class="wrap header-in">
 <a class="wordmark" href="#inicio">Clínica Larissa Assis Estética</a>
 <nav class="ancoras" aria-label="Seções da prévia">
-<a href="#servicos">Procedimentos</a>
+<a href="#servicos">Tratamentos e cursos</a>
 <a href="#como-funciona">Como funciona</a>
 <a href="#localizacao">Localização</a>
 <a class="btn pequeno" href="https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
@@ -197,19 +222,31 @@ img{max-width:100%;height:auto}
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="eyebrow">Clínica Larissa Assis Estética · Cabula, Salvador/BA</p>
-<h1>Estética com procedimentos e agendamento num lugar só, no Cabula.</h1>
-<p class="sub">Quem pesquisa antes de agendar encontra a clínica apresentada com calma — e chama direto no WhatsApp.</p>
+<h1>Estética corporal, facial e cursos no Cabula.</h1>
+<p class="sub">Tratamentos, cursos, mentorias e ebook da Clínica Larissa Assis num lugar só — sem depender só do link da bio.</p>
 <div class="ctas">
 <a class="btn" href="https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
-<a class="btn secundario" href="#servicos">Ver procedimentos ↓</a>
+<a class="btn secundario" href="#servicos">Ver tratamentos e cursos ↓</a>
+</div>
+<div class="hero-fronts" id="hero-fronts">
+<h2>Escolha o que você procura</h2>
+<div class="hero-fronts-btns" role="group" aria-label="Frentes da Clínica Larissa Assis Estética">
+<button type="button" class="hero-front-btn" data-front="corporal" aria-pressed="true">Estética corporal</button>
+<button type="button" class="hero-front-btn" data-front="facial" aria-pressed="false">Estética facial</button>
+<button type="button" class="hero-front-btn" data-front="cursos" aria-pressed="false">Cursos e mentorias</button>
+<button type="button" class="hero-front-btn" data-front="ebook" aria-pressed="false">Ebook</button>
+</div>
+<p class="hero-front-feedback" id="hero-front-feedback" aria-live="polite">Estética corporal — atendimento na clínica, no Cabula, Salvador/BA.</p>
+<p class="hero-front-msg" id="hero-front-msg">Olá! Vim pela prévia do site e quero informações sobre estética corporal na Clínica Larissa Assis.</p>
+<a class="btn hero-front-cta" id="hero-front-cta" href="https://wa.me/5571988718305?text=Ol%C3%A1!%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20informa%C3%A7%C3%B5es%20sobre%20est%C3%A9tica%20corporal%20na%20Cl%C3%ADnica%20Larissa%20Assis." target="_blank" rel="noopener">Chamar no WhatsApp</a>
 </div>
 </div>
-<div class="hero-visual"><svg viewBox="0 0 466 300" role="img" aria-label="Monograma tipográfico ilustrativo" class="hero-svg"><path d="M148 258 V150 a85 108 0 0 1 170 0 V258" fill="none" stroke="var(--primaria)" stroke-width="3.5"/><text x="233" y="196" text-anchor="middle" font-family="var(--fonte-display)" font-size="86" fill="var(--primaria)">LA</text><path d="M100 240 C172 194 254 278 366 212" fill="none" stroke="var(--acento)" stroke-width="3.5" stroke-linecap="round"/><circle cx="170" cy="86" r="4.5" fill="var(--acento)"/><circle cx="233" cy="58" r="4.5" fill="var(--acento)"/><circle cx="296" cy="86" r="4.5" fill="var(--acento)"/></svg></div>
+<div class="hero-visual" id="hero-visual" data-front="corporal"><svg viewBox="0 0 466 300" role="img" aria-label="Monograma tipográfico ilustrativo" class="hero-svg"><path d="M148 258 V150 a85 108 0 0 1 170 0 V258" fill="none" stroke="var(--primaria)" stroke-width="3.5"/><text x="233" y="196" text-anchor="middle" font-family="var(--fonte-display)" font-size="86" fill="var(--primaria)">LA</text><path class="hero-draw" id="hero-draw" pathLength="1" d="M70 250c70-80 190-90 300-30" fill="none" stroke="#9D174D" stroke-width="5" stroke-linecap="round"/><circle class="hero-dot" id="hero-dot" cx="376" cy="222" r="8" fill="#854D0E"/><text id="hero-caption" x="233" y="288" text-anchor="middle" font-family="var(--fonte-texto)" font-size="19" font-weight="600" fill="#9D174D">Estética corporal</text><circle cx="170" cy="86" r="4.5" fill="var(--acento)"/><circle cx="233" cy="58" r="4.5" fill="var(--acento)"/><circle cx="296" cy="86" r="4.5" fill="var(--acento)"/></svg></div>
 </div></section>
 <section class="bloco alt" id="servicos"><div class="wrap">
-<h2>Procedimentos e áreas</h2>
-<p class="lead-sec">Procedimentos e áreas entram aqui, confirmados com a clínica — sem promessa e sem antes/depois inventado.</p>
-<div class="editorial"><div class="ed-item"><span class="ed-num">01</span><div><h3>Procedimento/área a confirmar com a clínica</h3><p>Descrição real entra com a palavra da clínica.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">02</span><div><h3>Procedimento/área a confirmar com a clínica</h3><p>Descrição real entra com a palavra da clínica.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">03</span><div><h3>Procedimento/área a confirmar com a clínica</h3><p>Descrição real entra com a palavra da clínica.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">04</span><div><h3>Procedimento/área a confirmar com a clínica</h3><p>Descrição real entra com a palavra da clínica.</p><span class="tag">a confirmar</span></div></div></div>
+<h2>Tratamentos, cursos e ebook</h2>
+<p class="lead-sec">A clínica reúne estética corporal e facial e também forma profissionais, com cursos, mentorias e ebook — cada frente no seu lugar.</p>
+<div class="editorial"><div class="ed-item"><span class="ed-num">01</span><div><h3>Estética corporal</h3><p>Atendimento corporal na clínica, no Cabula, Salvador/BA.</p><span class="tag">Na clínica</span></div></div><div class="ed-item"><span class="ed-num">02</span><div><h3>Estética facial</h3><p>Atendimento facial na clínica, com agendamento direto pela conversa.</p><span class="tag">Na clínica</span></div></div><div class="ed-item"><span class="ed-num">03</span><div><h3>Cursos e mentorias</h3><p>Formação para profissionais da estética, divulgada no Instagram da clínica.</p><span class="tag">Formação</span></div></div><div class="ed-item"><span class="ed-num">04</span><div><h3>Ebook</h3><p>Conteúdo em ebook da clínica, para quem quer aprender mais sobre estética.</p><span class="tag">Online</span></div></div></div>
 </div></section>
 
 <section class="bloco" id="como-funciona"><div class="wrap">
@@ -233,33 +270,81 @@ img{max-width:100%;height:auto}
 <a class="btn" href="https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
 </div>
 </div></section>
-<!-- prumo-motion-v1:interacao -->
-<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
-<!-- /prumo-motion-v1:interacao -->
-<!-- prumo-motion-v1:faq -->
+<!-- prumo-motion-v2:interacao -->
+<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
+<!-- /prumo-motion-v2:interacao -->
+<!-- prumo-motion-v2:faq -->
 <section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
 <p class="prumo-kicker">Dúvidas frequentes</p>
 <h2 id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com Clínica Larissa Assis Estética.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Estética corporal, estética facial, cursos, mentorias e ebook. Detalhes e disponibilidade são combinados direto com a Clínica Larissa Assis Estética.</p></div></div>
 <div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Clínica Larissa Assis Estética? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Cabula, R. Silveira Martins, 109C Salvador/BA</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
-</div></div></section><!-- /prumo-motion-v1:faq -->
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>No Cabula, R. Silveira Martins, 109C, Salvador/BA. Toque em “Ver no mapa” na seção de localização para abrir a rota.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Valores e horários são informados direto pela clínica na conversa — esta prévia conceitual não informa preços nem horários.</p></div></div>
+</div></div></section><!-- /prumo-motion-v2:faq -->
 </main>
 <footer class="site"><div class="wrap">
 <p class="banner-fim" role="note">Prévia conceitual criada para demonstração — não é o site oficial do negócio.</p>
-<p>Prévia criada pela Prumo Studio para demonstração. Conteúdo marcado como “a confirmar” entra com os dados reais do negócio, com autorização, antes de qualquer publicação.</p>
+<p>Clínica Larissa Assis Estética · Cabula, Salvador/BA — prévia criada pela Prumo Studio para demonstração.</p>
 </div></footer>
 <a class="flutuante" href="https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp (demonstração)"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 
-<!-- prumo-motion-v1:script -->
+<!-- prumo-motion-v2:script -->
 <script>
-/* prumo-motion-v1 */
+/* prumo-motion-v2 */
 (function(){
 "use strict";
-var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571988718305", "instaHref": "https://instagram.com/larissaassis.estetica", "telHref": "", "ctaHref": "https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.", "ctaLabel": "WhatsApp"};
+var CFG = {"mode": "quiz", "options": ["Estética corporal", "Estética facial", "Cursos e mentorias", "Ebook"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571988718305", "instaHref": "https://instagram.com/larissaassis.estetica", "telHref": "", "ctaHref": "https://wa.me/5571988718305?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20saber%20sobre%20agendamento.", "ctaLabel": "WhatsApp"};
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PRUMO_MOTION = "prumo-motion-v2";
+/* H1 palavra a palavra (só com JS; sem JS o título fica inteiro e visível) */
+var h1 = document.querySelector(".hero h1");
+if(h1 && !reduced){
+  var words = h1.textContent.trim().split(/\s+/);
+  h1.textContent = "";
+  words.forEach(function(w,i){
+    var outer=document.createElement("span"); outer.className="word";
+    var inner=document.createElement("span"); inner.style.setProperty("--i",i); inner.textContent=w;
+    outer.appendChild(inner); h1.appendChild(outer);
+    if(i<words.length-1) h1.appendChild(document.createTextNode(" "));
+  });
+}
+/* Interação-assinatura no hero: seletor das 4 frentes reais muda visual, legenda, mensagem e CTA */
+var FRONTS = {
+  "corporal":{label:"Estética corporal",color:"#9D174D",alt:"#854D0E",path:"M70 250c70-80 190-90 300-30",dot:[376,222],feedback:"Estética corporal — atendimento na clínica, no Cabula, Salvador/BA.",msg:"Olá! Vim pela prévia do site e quero informações sobre estética corporal na Clínica Larissa Assis.",ctaLabel:"Chamar no WhatsApp",ctaHref:"https://wa.me/5571988718305?text="+encodeURIComponent("Olá! Vim pela prévia do site e quero informações sobre estética corporal na Clínica Larissa Assis.")},
+  "facial":{label:"Estética facial",color:"#854D0E",alt:"#9D174D",path:"M60 270c80-110 220-130 340-70",dot:[404,204],feedback:"Estética facial — atendimento na clínica, no Cabula, Salvador/BA.",msg:"Olá! Vim pela prévia do site e quero informações sobre estética facial na Clínica Larissa Assis.",ctaLabel:"Chamar no WhatsApp",ctaHref:"https://wa.me/5571988718305?text="+encodeURIComponent("Olá! Vim pela prévia do site e quero informações sobre estética facial na Clínica Larissa Assis.")},
+  "cursos":{label:"Cursos e mentorias",color:"#9D174D",alt:"#854D0E",path:"M60 290c90-90 210-110 340-60 M90 320c80-70 190-85 300-45",dot:[404,234],feedback:"Cursos e mentorias — a clínica também forma profissionais da estética.",msg:"Olá! Vim pela prévia do site e quero informações sobre cursos e mentorias da Clínica Larissa Assis.",ctaLabel:"Ver no Instagram",ctaHref:"https://instagram.com/larissaassis.estetica"},
+  "ebook":{label:"Ebook",color:"#854D0E",alt:"#9D174D",path:"M90 310L230 170l140 140 M140 310h180",dot:[230,170],feedback:"Ebook — conteúdo da clínica para quem quer aprender mais.",msg:"Olá! Vim pela prévia do site e quero informações sobre o ebook da Clínica Larissa Assis.",ctaLabel:"Ver no Instagram",ctaHref:"https://instagram.com/larissaassis.estetica"}
+};
+var heroVisual=document.getElementById("hero-visual");
+document.querySelectorAll(".hero-front-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var f=FRONTS[btn.getAttribute("data-front")]; if(!f) return;
+    document.querySelectorAll(".hero-front-btn").forEach(function(b){ b.setAttribute("aria-pressed", b===btn?"true":"false"); });
+    if(heroVisual) heroVisual.setAttribute("data-front",btn.getAttribute("data-front"));
+    var draw=document.getElementById("hero-draw"), dot=document.getElementById("hero-dot"),
+        cap=document.getElementById("hero-caption"), sa=document.getElementById("hero-stripe-a"), sb=document.getElementById("hero-stripe-b");
+    if(draw){ draw.setAttribute("d",f.path); draw.setAttribute("stroke",f.color);
+      if(!reduced){ draw.style.animation="none"; void draw.getBoundingClientRect(); draw.style.animation=""; } }
+    if(dot){ dot.setAttribute("cx",f.dot[0]); dot.setAttribute("cy",f.dot[1]); dot.setAttribute("fill",f.alt); }
+    if(cap){ cap.textContent=f.label; cap.setAttribute("fill",f.color); }
+    if(sa) sa.setAttribute("fill",f.color);
+    if(sb) sb.setAttribute("fill",f.alt);
+    var fb=document.getElementById("hero-front-feedback"); if(fb) fb.textContent=f.feedback;
+    var mg=document.getElementById("hero-front-msg"); if(mg) mg.textContent=f.msg;
+    var ctaEl=document.getElementById("hero-front-cta"); if(ctaEl){ ctaEl.textContent=f.ctaLabel; ctaEl.href=f.ctaHref; }
+  });
+});
+/* Tilt/parallax leve no hero-visual (só pointer fino com hover, respeita reduced-motion) */
+if(heroVisual && !reduced && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  heroVisual.addEventListener("pointermove",function(e){
+    var r=heroVisual.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    heroVisual.style.transform="perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-2px)";
+  });
+  heroVisual.addEventListener("pointerleave",function(){ heroVisual.style.transform=""; });
+}
 /* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
 var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
 var seen = [];
@@ -376,7 +461,10 @@ if(CFG.mode === "filter"){
       var q2=document.createElement("p"); q2.className="prumo-q"; q2.textContent="Sua mensagem está pronta"; box.appendChild(q2);
       var ta=document.createElement("textarea"); ta.className="prumo-msg"; ta.readOnly=true; ta.value=msg; ta.setAttribute("data-prumo-quiz-msg",""); box.appendChild(ta);
       var row=document.createElement("div"); row.className="prumo-row";
-      if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
+      if(CFG.agendaHref && answers[2].indexOf("Agendamento")!==-1){
+        var ag=document.createElement("a"); ag.className="btn"; ag.target="_blank"; ag.rel="noopener"; ag.href=CFG.agendaHref;
+        ag.textContent="Abrir agendamento online"; row.appendChild(ag);
+      } else if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
         var send=document.createElement("a"); send.className="btn"; send.target="_blank"; send.rel="noopener";
         send.href="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent(msg);
         send.textContent="Enviar pelo WhatsApp"; row.appendChild(send);
@@ -402,6 +490,6 @@ if(CFG.mode === "filter"){
 }
 })();
 </script>
-<!-- /prumo-motion-v1:script -->
+<!-- /prumo-motion-v2:script -->
 </body>
 </html>

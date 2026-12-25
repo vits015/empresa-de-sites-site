@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barbearia Dr NAVALHA — prévia conceitual de site</title>
-<meta name="description" content="Prévia conceitual criada para demonstração — não é o site oficial do negócio.">
+<title>Barbearia Dr NAVALHA — a mais charmosa de Salvador, no Engenho Velho de Brotas (prévia)</title>
+<meta name="description" content="Prévia conceitual: a barbearia mais charmosa de Salvador/BA, no Engenho Velho de Brotas, com serviço premium, atendimento por ordem de chegada e com agenda. Não é o site oficial do negócio.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Prumo Studio">
-<meta property="og:title" content="Barbearia Dr NAVALHA — prévia conceitual de site">
-<meta property="og:description" content="Prévia conceitual criada para demonstração — não é o site oficial do negócio.">
+<meta property="og:title" content="Barbearia Dr NAVALHA — a mais charmosa de Salvador, no Engenho Velho de Brotas (prévia)">
+<meta property="og:description" content="Prévia conceitual: a barbearia mais charmosa de Salvador/BA, no Engenho Velho de Brotas, com serviço premium, atendimento por ordem de chegada e com agenda. Não é o site oficial do negócio.">
 <meta property="og:url" content="https://empresa-de-sites-site.vercel.app/previas/barbearia-dr-navalha/">
 <meta property="og:image" content="https://empresa-de-sites-site.vercel.app/previas/barbearia-dr-navalha/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -121,14 +121,36 @@ box-shadow:0 10px 28px rgba(0,0,0,.32);text-decoration:none}
 
 h1,h2{text-transform:uppercase;letter-spacing:.02em}.sub{border-top:3px double var(--acento);padding-top:18px}
 </style>
-<!-- prumo-motion-v1:head -->
+<!-- prumo-motion-v2:head -->
 <script>document.documentElement.classList.add('js');</script>
 <style>
-/* prumo-motion-v1 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
-html.js .prumo-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-html.js .prumo-reveal.in{opacity:1;transform:none}
-html.js .prumo-reveal.d1{transition-delay:.08s}html.js .prumo-reveal.d2{transition-delay:.16s}html.js .prumo-reveal.d3{transition-delay:.24s}
-@keyframes prumo-hero-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* prumo-motion-v2 — pacote motion+interativo #127/#128 (reveal IO 1x, filtro/quiz, FAQ, CTA mobile) */
+html.js .prumo-reveal{opacity:0;transform:translateY(28px) scale(.97);filter:blur(6px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s cubic-bezier(.22,1,.36,1)}
+html.js .prumo-reveal.in{opacity:1;transform:none;filter:none}
+html.js .prumo-reveal.d1{transition-delay:.1s}html.js .prumo-reveal.d2{transition-delay:.2s}html.js .prumo-reveal.d3{transition-delay:.3s}
+@keyframes prumo-hero-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes prumo-word-in{from{opacity:0;transform:translateY(110%) rotate(2deg)}to{opacity:1;transform:none}}
+html.js .hero h1 .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+html.js .hero h1 .word>span{display:inline-block;animation:prumo-word-in .75s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes prumo-draw{to{stroke-dashoffset:0}}
+html.js .hero-visual .hero-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:prumo-draw 1.6s cubic-bezier(.22,1,.36,1) .25s forwards}
+.hero-visual{transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s ease;transform-style:preserve-3d;will-change:transform}
+.hero-visual .hero-accent{transition:fill .45s ease,opacity .45s ease}
+.hero-visual .hero-draw{transition:stroke .45s ease}
+.hero-visual .hero-dot{transition:fill .45s ease,cx .45s ease,cy .45s ease}
+.hero-fronts{margin-top:28px;border-top:1px solid var(--linha);padding-top:22px}
+.hero-fronts h2{font-size:1.05rem;font-family:var(--fonte-texto);text-transform:none;letter-spacing:0;margin-bottom:12px}
+.hero-fronts-btns{display:flex;flex-wrap:wrap;gap:10px}
+.hero-front-btn{min-height:48px;padding:11px 18px;border-radius:999px;border:2px solid var(--primaria);background:transparent;color:var(--texto);font:inherit;font-weight:700;cursor:pointer;transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,color .2s ease,border-color .2s ease}
+.hero-front-btn[aria-pressed="true"]{background:var(--primaria);color:var(--btn-fg)}
+.hero-front-btn:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+@media(hover:hover){.hero-front-btn:hover{transform:translateY(-2px)}.cartao:hover,.passo:hover,.painel:hover{transform:translateY(-5px);border-color:var(--primaria)}}
+.hero-front-btn:active{transform:scale(.96)}
+.hero-front-feedback{margin-top:14px;font-weight:600}
+.hero-front-msg{margin-top:10px;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+.hero-front-cta{margin-top:14px}
+.cartao,.passo,.painel{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.cartao:active,.passo:active{transform:scale(.985)}
 html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:prumo-hero-in .55s ease both}
 html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-delay:.16s}
 .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn{transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
@@ -138,7 +160,6 @@ html.js .hero .sub{animation-delay:.08s}html.js .hero .hero-acoes{animation-dela
 img{max-width:100%;height:auto}
 .prumo-sec{padding:72px 0}
 .prumo-sec .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-.prumo-kicker{margin:0 0 10px;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento,var(--primaria,#7C4A2D))}
 .prumo-sec h2{margin:0 0 12px}
 .prumo-lead{margin:0 0 26px;max-width:42em}
 .prumo-card{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:22px;padding:28px;box-shadow:0 16px 38px rgba(0,0,0,.07)}
@@ -159,7 +180,7 @@ img{max-width:100%;height:auto}
 .prumo-faq-item{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:16px;overflow:hidden}
 .prumo-faq-item h3{margin:0}
 .faq-btn{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.faq-btn .caret{flex:none;transition:transform .2s ease}
+.faq-btn .caret{flex:none;display:inline-flex;align-items:center;transition:transform .2s ease}
 .faq-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .faq-panel{padding:0 20px 18px}
 .faq-panel p{margin:0}
@@ -177,9 +198,28 @@ img{max-width:100%;height:auto}
   html.js .hero h1,html.js .hero .sub,html.js .hero .hero-acoes{animation:none}
   .btn,.btn-secundario,.flutuante,.prumo-chip,.prumo-opt,.faq-btn,.faq-btn .caret,.prumo-progress i{transition:none!important}
   .flutuante{transform:none}
+  html.js .hero h1 .word>span,html.js .hero-visual .hero-draw{animation:none}
+  html.js .hero-visual .hero-draw{stroke-dashoffset:0}
+  .hero-visual,.cartao,.passo,.painel,.hero-front-btn{transition:none!important;transform:none!important}
 }
+
+/* adaptacao Dr NAVALHA: tema escuro + classes locais (.card/.prumo-kicker) */
+:root{--cartao:#2A1D16}
+.prumo-kicker{margin:0 0 10px;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acento)}
+.card{border-style:solid;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+@media(hover:hover){.card:hover{transform:translateY(-5px);border-color:var(--acento)}}
+.card:active{transform:scale(.985)}
+.prumo-card,.prumo-faq-item{border-color:var(--linha)}
+.prumo-opt{border-color:color-mix(in srgb,var(--texto) 30%,transparent)}
+.prumo-opt[aria-pressed="true"]{border-color:var(--acento);background:color-mix(in srgb,var(--acento) 14%,transparent)}
+.prumo-progress{background:color-mix(in srgb,var(--texto) 16%,transparent)}
+.prumo-progress i{background:var(--acento)}
+.prumo-back{border-color:color-mix(in srgb,var(--texto) 32%,transparent)}
+.prumo-msg{border-color:color-mix(in srgb,var(--texto) 30%,transparent)}
+.hero-front-msg{background:var(--superficie);border-color:var(--linha)}
+@media(prefers-reduced-motion:reduce){.card{transition:none!important;transform:none!important}}
 </style>
-<!-- /prumo-motion-v1:head -->
+<!-- /prumo-motion-v2:head -->
 </head>
 <body>
 <p class="banner" role="note"><svg class="banner-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Prévia conceitual criada para demonstração — não é o site oficial do negócio.</span></p>
@@ -195,25 +235,37 @@ img{max-width:100%;height:auto}
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="eyebrow">Barbearia Dr NAVALHA · Engenho Velho de Brotas, Salvador/BA</p>
-<h1>Barbearia com serviços e agendamento num lugar só.</h1>
-<p class="sub">Quem busca barbearia no Engenho Velho de Brotas encontra serviços, endereço e WhatsApp direto.</p>
+<h1>A barbearia mais charmosa de Salvador, no Engenho Velho de Brotas.</h1>
+<p class="sub">Serviço premium, com atendimento por ordem de chegada ou com agenda — você escolhe como quer ser atendido.</p>
 <div class="ctas">
 <a class="btn" href="https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
 <a class="btn secundario" href="#servicos">Ver serviços ↓</a>
 </div>
+<div class="hero-fronts" id="hero-fronts">
+<h2>Escolha como quer ser atendido</h2>
+<div class="hero-fronts-btns" role="group" aria-label="Formas de atendimento da Barbearia Dr NAVALHA">
+<button type="button" class="hero-front-btn" data-front="premium" aria-pressed="true">Serviço premium</button>
+<button type="button" class="hero-front-btn" data-front="agenda" aria-pressed="false">Com agenda</button>
+<button type="button" class="hero-front-btn" data-front="chegada" aria-pressed="false">Ordem de chegada</button>
+<button type="button" class="hero-front-btn" data-front="conhecer" aria-pressed="false">Conhecer a barbearia</button>
 </div>
-<div class="hero-visual"><svg viewBox="0 0 466 300" role="img" aria-label="Navalha clássica e poste de barbeiro ilustrativos" class="hero-svg"><g transform="translate(-32 -20) scale(1.2)"><path d="M44 62 L172 112 Q186 118 178 136 L166 158 Q104 130 58 106 Q40 88 44 62Z" fill="var(--acento)" fill-opacity=".14" stroke="var(--acento)" stroke-width="4" stroke-linejoin="round"/><path d="M54 74 L170 122" fill="none" stroke="var(--acento)" stroke-width="2.5" opacity=".7"/><path d="M62 98 Q108 124 160 146" fill="none" stroke="var(--acento)" stroke-width="2.5"/><path d="M70 86 Q112 110 164 132" fill="none" stroke="var(--acento)" stroke-width="2" opacity=".55"/><path d="M166 150 L232 240 Q242 254 256 244 Q268 235 256 220 L196 138" fill="none" stroke="var(--acento)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="144" r="8" fill="var(--primaria)"/></g><defs><clipPath id="poste34"><rect x="356" y="52" width="64" height="216" rx="32"/></clipPath></defs><g clip-path="url(#poste34)"><rect x="356" y="52" width="64" height="216" fill="var(--texto)"/><path d="M266 282 L330 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path d="M292 282 L356 44" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M318 282 L382 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path d="M344 282 L408 44" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M370 282 L434 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path d="M396 282 L460 44" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M422 282 L486 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/></g><rect x="356" y="52" width="64" height="216" rx="32" fill="none" stroke="var(--acento)" stroke-width="3.5"/><path d="M44 282H422" stroke="var(--acento)" stroke-width="3" opacity=".7"/></svg></div>
+<p class="hero-front-feedback" id="hero-front-feedback" aria-live="polite">Serviço premium — a barbearia mais charmosa de Salvador/BA.</p>
+<p class="hero-front-msg" id="hero-front-msg">Olá! Vim pela prévia do site e quero conhecer o serviço premium da Barbearia Dr NAVALHA.</p>
+<a class="btn hero-front-cta" id="hero-front-cta" href="https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20conhecer%20o%20servi%C3%A7o%20premium%20da%20Barbearia%20Dr%20NAVALHA." target="_blank" rel="noopener">Falar no WhatsApp</a>
+</div>
+</div>
+<div class="hero-visual" id="hero-visual" data-front="premium"><svg viewBox="0 0 466 300" role="img" aria-label="Navalha clássica e poste de barbeiro ilustrativos" class="hero-svg"><g transform="translate(-32 -20) scale(1.2)"><path d="M44 62 L172 112 Q186 118 178 136 L166 158 Q104 130 58 106 Q40 88 44 62Z" fill="var(--acento)" fill-opacity=".14" stroke="var(--acento)" stroke-width="4" stroke-linejoin="round"/><path class="hero-draw" id="hero-draw" pathLength="1" d="M44 252c70-64 180-78 292-38" fill="none" stroke="#D6A85C" stroke-width="5" stroke-linecap="round"/><path d="M62 98 Q108 124 160 146" fill="none" stroke="var(--acento)" stroke-width="2.5"/><path d="M70 86 Q112 110 164 132" fill="none" stroke="var(--acento)" stroke-width="2" opacity=".55"/><path d="M166 150 L232 240 Q242 254 256 244 Q268 235 256 220 L196 138" fill="none" stroke="var(--acento)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="144" r="8" fill="var(--primaria)"/></g><defs><clipPath id="poste34"><rect x="356" y="52" width="64" height="216" rx="32"/></clipPath></defs><g clip-path="url(#poste34)"><rect x="356" y="52" width="64" height="216" fill="var(--texto)"/><path class="hero-accent" id="hero-stripe-a" d="M266 282 L330 44" fill="#D6A85C" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path class="hero-accent" id="hero-stripe-b" d="M292 282 L356 44" fill="#F5EFE6" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M318 282 L382 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path d="M344 282 L408 44" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M370 282 L434 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/><path d="M396 282 L460 44" stroke="var(--acento)" stroke-width="16" opacity=".92"/><path d="M422 282 L486 44" stroke="var(--primaria)" stroke-width="16" opacity=".92"/></g><rect x="356" y="52" width="64" height="216" rx="32" fill="none" stroke="var(--acento)" stroke-width="3.5"/><path d="M44 282H422" stroke="var(--acento)" stroke-width="3" opacity=".7"/><circle class="hero-dot" id="hero-dot" cx="340" cy="216" r="9" fill="#F5EFE6"/><text id="hero-caption" x="44" y="238" font-family="Archivo,Arial,sans-serif" font-size="21" font-weight="700" fill="#D6A85C">Serviço premium</text></svg></div>
 </div></section>
 <section class="bloco alt" id="servicos"><div class="wrap">
-<h2>Serviços</h2>
-<p class="lead-sec">A lista de serviços entra aqui, confirmada com a barbearia — sem preço inventado nesta prévia.</p>
-<div class="grade"><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="36" r="6"/><circle cx="13" cy="12" r="6"/><path d="M18 16 40 38M18 32 40 10"/></svg><h3>Serviço a confirmar</h3><p>Espaço reservado para o conteúdo real do negócio, conferido antes de publicar.</p><span class="tag">a confirmar</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42V20a10 12 0 0 1 20 0v22"/><path d="M8 42h32"/></svg><h3>Serviço a confirmar</h3><p>Espaço reservado para o conteúdo real do negócio, conferido antes de publicar.</p><span class="tag">a confirmar</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 20h34M16 5v9M32 5v9"/></svg><h3>Serviço a confirmar</h3><p>Espaço reservado para o conteúdo real do negócio, conferido antes de publicar.</p><span class="tag">a confirmar</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h32v24H20l-9 8v-8H8Z"/><path d="M15 18h18M15 25h12"/></svg><h3>Serviço a confirmar</h3><p>Espaço reservado para o conteúdo real do negócio, conferido antes de publicar.</p><span class="tag">a confirmar</span></article></div>
+<h2>Como a Dr NAVALHA atende</h2>
+<p class="lead-sec">Serviço premium no Engenho Velho de Brotas, por ordem de chegada ou com agenda.</p>
+<div class="grade"><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="36" r="6"/><circle cx="13" cy="12" r="6"/><path d="M18 16 40 38M18 32 40 10"/></svg><h3>Serviço premium</h3><p>A Dr NAVALHA se apresenta como a barbearia mais charmosa de Salvador, com serviço premium.</p><span class="tag">premium</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42V20a10 12 0 0 1 20 0v22"/><path d="M8 42h32"/></svg><h3>Por ordem de chegada</h3><p>Dá para chegar e ser atendido por ordem de chegada, sem marcar antes.</p><span class="tag">ordem de chegada</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 20h34M16 5v9M32 5v9"/></svg><h3>Também com agenda</h3><p>Prefere marcar? O atendimento também funciona com agenda: combine pelo WhatsApp (71) 98651-5427.</p><span class="tag">agenda</span></article><article class="card"><svg viewBox="0 0 48 48" aria-hidden="true" class="card-ico" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h32v24H20l-9 8v-8H8Z"/><path d="M15 18h18M15 25h12"/></svg><h3>No Engenho Velho de Brotas</h3><p>Av. General Graça Lessa, 1002, Salvador/BA — a barbearia mais charmosa da cidade, no seu bairro.</p><span class="tag">Salvador/BA</span></article></div>
 </div></section>
 
 <section class="bloco" id="como-funciona"><div class="wrap">
 <h2>Como agendar</h2>
-<p class="lead-sec">O caminho até a conversa é curto: tudo começa no WhatsApp.</p>
-<div class="passos"><article class="passo"><span class="num">1</span><h3>Chame no WhatsApp</h3><p>Toque no botão e comece a conversa direto com a equipe.</p></article><article class="passo"><span class="num">2</span><h3>Conte o que você procura</h3><p>Diga o que precisa e tire suas dúvidas na conversa.</p></article><article class="passo"><span class="num">3</span><h3>Combine o horário</h3><p>A equipe confirma o melhor horário com você, sem intermediário.</p></article></div>
+<p class="lead-sec">Por ordem de chegada ou com agenda: o caminho até a conversa é curto e começa no WhatsApp.</p>
+<div class="passos"><article class="passo"><span class="num">1</span><h3>Chame no WhatsApp</h3><p>Toque no botão e comece a conversa direto com a equipe.</p></article><article class="passo"><span class="num">2</span><h3>Conte o que você procura</h3><p>Diga o que precisa e tire suas dúvidas na conversa.</p></article><article class="passo"><span class="num">3</span><h3>Combine como vai</h3><p>Marque um horário na agenda ou combine de ir por ordem de chegada, direto com a barbearia.</p></article></div>
 </div></section>
 <section class="bloco alt" id="localizacao"><div class="wrap local-grid">
 <div>
@@ -231,33 +283,133 @@ img{max-width:100%;height:auto}
 <a class="btn" href="https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
 </div>
 </div></section>
-<!-- prumo-motion-v1:interacao -->
+<!-- prumo-motion-v2:interacao -->
 <section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
-<!-- /prumo-motion-v1:interacao -->
-<!-- prumo-motion-v1:faq -->
+<!-- /prumo-motion-v2:interacao -->
+<!-- prumo-motion-v2:faq -->
 <section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
 <p class="prumo-kicker">Dúvidas frequentes</p>
 <h2 id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com Barbearia Dr NAVALHA.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Barbearia Dr NAVALHA? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Engenho Velho de Brotas, Av. General Graça Lessa, 1002 Salvador/BA</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
-</div></div></section><!-- /prumo-motion-v1:faq -->
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que é a Barbearia Dr NAVALHA? <span class="caret" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>É a barbearia que se apresenta como a mais charmosa de Salvador/BA, com serviço premium no Engenho Velho de Brotas. O atendimento é por ordem de chegada e também com agenda.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com a Barbearia Dr NAVALHA? <span class="caret" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelo WhatsApp (71) 98651-5427 ou pelo Instagram @dr._navalha, nos botões de contato desta página. A conversa é direto com a barbearia, sem intermediário.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica a barbearia? <span class="caret" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>No Engenho Velho de Brotas, Av. General Graça Lessa, 1002, Salvador/BA.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E valores e horários? <span class="caret" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Valores e horários são informados direto pela barbearia na conversa, pelo WhatsApp (71) 98651-5427 — esta prévia conceitual não informa valores nem horários.</p></div></div>
+</div></div></section><!-- /prumo-motion-v2:faq -->
 </main>
 <footer class="site"><div class="wrap">
 <p class="banner-fim" role="note">Prévia conceitual criada para demonstração — não é o site oficial do negócio.</p>
-<p>Prévia criada pela Prumo Studio para demonstração. Conteúdo marcado como “a confirmar” entra com os dados reais do negócio, com autorização, antes de qualquer publicação.</p>
+<p>Prévia criada pela Prumo Studio para demonstração. Barbearia Dr NAVALHA · Engenho Velho de Brotas, Salvador/BA · @dr._navalha</p>
 </div></footer>
 <a class="flutuante" href="https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp (demonstração)"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 
-<!-- prumo-motion-v1:script -->
+<!-- prumo-motion-v2:script -->
 <script>
-/* prumo-motion-v1 */
+/* prumo-motion-v2 */
 (function(){
 "use strict";
-var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571986515427", "instaHref": "https://instagram.com/dr._navalha", "telHref": "", "ctaHref": "https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio.", "ctaLabel": "WhatsApp"};
+var CFG = {"mode": "quiz", "options": ["Quero agendar um horário", "Prefiro ir por ordem de chegada", "Quero conhecer a barbearia"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571986515427", "instaHref": "https://instagram.com/dr._navalha", "telHref": "", "ctaHref": "https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio.", "ctaLabel": "WhatsApp"};
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PRUMO_MOTION = "prumo-motion-v2";
+/* H1 palavra a palavra (só com JS; sem JS o título fica inteiro e visível) */
+var h1 = document.querySelector(".hero h1");
+if(h1 && !reduced){
+  var words = h1.textContent.trim().split(/\s+/);
+  h1.textContent = "";
+  words.forEach(function(w,i){
+    var outer=document.createElement("span"); outer.className="word";
+    var inner=document.createElement("span"); inner.style.setProperty("--i",i); inner.textContent=w;
+    outer.appendChild(inner); h1.appendChild(outer);
+    if(i<words.length-1) h1.appendChild(document.createTextNode(" "));
+  });
+}
+/* Interação-assinatura no hero: seletor das 4 frentes reais da Dr NAVALHA muda visual, legenda, mensagem e CTA */
+var FRONTS = {
+  "premium": {
+    "label": "Serviço premium",
+    "color": "#D6A85C",
+    "alt": "#F5EFE6",
+    "path": "M44 252c70-64 180-78 292-38",
+    "dot": [
+      340,
+      216
+    ],
+    "feedback": "Serviço premium — a barbearia mais charmosa de Salvador/BA.",
+    "msg": "Olá! Vim pela prévia do site e quero conhecer o serviço premium da Barbearia Dr NAVALHA.",
+    "ctaLabel": "Falar no WhatsApp",
+    "ctaHref": "https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20conhecer%20o%20servi%C3%A7o%20premium%20da%20Barbearia%20Dr%20NAVALHA."
+  },
+  "agenda": {
+    "label": "Com agenda",
+    "color": "#F5EFE6",
+    "alt": "#D6A85C",
+    "path": "M44 262c80-84 200-104 300-58",
+    "dot": [
+      348,
+      206
+    ],
+    "feedback": "Com agenda — combine o horário direto com a barbearia pelo WhatsApp.",
+    "msg": "Olá! Vim pela prévia do site e quero agendar um horário na Barbearia Dr NAVALHA.",
+    "ctaLabel": "Agendar pelo WhatsApp",
+    "ctaHref": "https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Dr%20NAVALHA."
+  },
+  "chegada": {
+    "label": "Ordem de chegada",
+    "color": "#D6A85C",
+    "alt": "#991B1B",
+    "path": "M44 242c90-48 190-56 292-24",
+    "dot": [
+      340,
+      220
+    ],
+    "feedback": "Por ordem de chegada — o atendimento também funciona assim, sem marcar antes.",
+    "msg": "Olá! Vim pela prévia do site. Vocês atendem por ordem de chegada hoje?",
+    "ctaLabel": "Perguntar no WhatsApp",
+    "ctaHref": "https://wa.me/5571986515427?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site.%20Voc%C3%AAs%20atendem%20por%20ordem%20de%20chegada%20hoje%3F"
+  },
+  "conhecer": {
+    "label": "Conhecer a barbearia",
+    "color": "#F5EFE6",
+    "alt": "#D6A85C",
+    "path": "M44 268c70-40 180-48 292-18",
+    "dot": [
+      340,
+      252
+    ],
+    "feedback": "No Engenho Velho de Brotas, Av. General Graça Lessa, 1002, Salvador/BA.",
+    "msg": "Olá! Vim pela prévia do site e quero conhecer a Barbearia Dr NAVALHA.",
+    "ctaLabel": "Ver o Instagram @dr._navalha",
+    "ctaHref": "https://instagram.com/dr._navalha"
+  }
+};
+var heroVisual=document.getElementById("hero-visual");
+document.querySelectorAll(".hero-front-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var f=FRONTS[btn.getAttribute("data-front")]; if(!f) return;
+    document.querySelectorAll(".hero-front-btn").forEach(function(b){ b.setAttribute("aria-pressed", b===btn?"true":"false"); });
+    if(heroVisual) heroVisual.setAttribute("data-front",btn.getAttribute("data-front"));
+    var draw=document.getElementById("hero-draw"), dot=document.getElementById("hero-dot"),
+        cap=document.getElementById("hero-caption"), sa=document.getElementById("hero-stripe-a"), sb=document.getElementById("hero-stripe-b");
+    if(draw){ draw.setAttribute("d",f.path); draw.setAttribute("stroke",f.color);
+      if(!reduced){ draw.style.animation="none"; void draw.getBoundingClientRect(); draw.style.animation=""; } }
+    if(dot){ dot.setAttribute("cx",f.dot[0]); dot.setAttribute("cy",f.dot[1]); dot.setAttribute("fill",f.alt); }
+    if(cap){ cap.textContent=f.label; cap.setAttribute("fill",f.color); }
+    if(sa) sa.setAttribute("fill",f.color);
+    if(sb) sb.setAttribute("fill",f.alt);
+    var fb=document.getElementById("hero-front-feedback"); if(fb) fb.textContent=f.feedback;
+    var mg=document.getElementById("hero-front-msg"); if(mg) mg.textContent=f.msg;
+    var ctaEl=document.getElementById("hero-front-cta"); if(ctaEl){ ctaEl.textContent=f.ctaLabel; ctaEl.href=f.ctaHref; }
+  });
+});
+/* Tilt/parallax leve no hero-visual (só pointer fino com hover, respeita reduced-motion) */
+if(heroVisual && !reduced && window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  heroVisual.addEventListener("pointermove",function(e){
+    var r=heroVisual.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    heroVisual.style.transform="perspective(900px) rotateY("+(x*6)+"deg) rotateX("+(-y*6)+"deg) translateY(-2px)";
+  });
+  heroVisual.addEventListener("pointerleave",function(){ heroVisual.style.transform=""; });
+}
 /* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
 var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
 var seen = [];
@@ -374,7 +526,10 @@ if(CFG.mode === "filter"){
       var q2=document.createElement("p"); q2.className="prumo-q"; q2.textContent="Sua mensagem está pronta"; box.appendChild(q2);
       var ta=document.createElement("textarea"); ta.className="prumo-msg"; ta.readOnly=true; ta.value=msg; ta.setAttribute("data-prumo-quiz-msg",""); box.appendChild(ta);
       var row=document.createElement("div"); row.className="prumo-row";
-      if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
+      if(CFG.agendaHref && answers[2].indexOf("Agendamento")!==-1){
+        var ag=document.createElement("a"); ag.className="btn"; ag.target="_blank"; ag.rel="noopener"; ag.href=CFG.agendaHref;
+        ag.textContent="Abrir agendamento online"; row.appendChild(ag);
+      } else if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
         var send=document.createElement("a"); send.className="btn"; send.target="_blank"; send.rel="noopener";
         send.href="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent(msg);
         send.textContent="Enviar pelo WhatsApp"; row.appendChild(send);
@@ -400,6 +555,6 @@ if(CFG.mode === "filter"){
 }
 })();
 </script>
-<!-- /prumo-motion-v1:script -->
+<!-- /prumo-motion-v2:script -->
 </body>
 </html>
