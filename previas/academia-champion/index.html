@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- prumo-motion-v2 -->
+<!-- prumo-motion-v3 correcao #1600 staging, aguardando publicacao+recarimbo -->
 <meta name="prumo-motion" content="prumo-motion-v2">
 <title>Academia Champion — prévia conceitual de site</title>
 <meta name="description" content="Prévia conceitual de site de Academia Champion, feita pela Prumo Studio.">
@@ -66,23 +66,67 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;opa
 .week .day:nth-child(2){animation-delay:.05s}.week .day:nth-child(3){animation-delay:.1s}.week .day:nth-child(4){animation-delay:.15s}
 .week .day:nth-child(5){animation-delay:.2s}.week .day:nth-child(6){animation-delay:.25s}.week .day:nth-child(7){animation-delay:.3s}
 @media(max-width:480px){.day{min-height:54px;font-size:13px;padding:0 2px}}
+/* --- correcao motion #1600 (carimbo #1597) --- */
+.hero{position:relative}
+.hero-ghost{position:absolute;right:-30px;top:6px;font-family:var(--display);font-weight:800;font-size:clamp(5rem,13vw,11rem);letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(163,198,20,.20);pointer-events:none;user-select:none;will-change:transform;z-index:0}
+.hero>*:not(.hero-ghost){position:relative;z-index:1}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:block;transform:translateY(112%);animation:maskup .5s cubic-bezier(.22,1,.36,1) forwards}
+.mask.m2>span{animation-delay:.1s}
+@keyframes maskup{to{transform:translateY(0)}}
+.rise.d4{animation-delay:.3s}.rise.d5{animation-delay:.4s}.rise.d6{animation-delay:.5s}
+.ringwrap{display:flex;align-items:center;gap:18px;margin:4px 0 14px}
+.ring{flex:0 0 auto}
+.ring .track{fill:none;stroke:var(--line);stroke-width:7}
+.ring .arc{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .5s cubic-bezier(.22,1,.36,1)}
+.ring .dot{fill:#2A333B;transition:fill .25s}
+.ring .dot.on{fill:var(--accent)}
+.ringwrap .ringtext{font-size:14.5px;opacity:.85;margin:0}
+.rows .row{opacity:0;transform:translateY(22px);transition:opacity .5s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}
+.rows.in .row{opacity:1;transform:none}
+.rows.in .row:nth-child(2){transition-delay:.1s}
+.rows.in .row:nth-child(3){transition-delay:.2s}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;font-weight:700;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{color:var(--accent);font-size:24px;line-height:1;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.faq details[open ] summary .plus{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;opacity:.85;max-width:46em}
+.faq .reveal-item{opacity:0;transform:translateY(18px);transition:opacity .5s ease-out,transform .5s cubic-bezier(.22,1,.36,1)}
+.faq.in .reveal-item{opacity:1;transform:none}
+.faq.in .reveal-item:nth-child(2){transition-delay:.1s}
+.faq.in .reveal-item:nth-child(3){transition-delay:.2s}
+.faq.in .reveal-item:nth-child(4){transition-delay:.3s}
+.counter.bump{animation:pop .28s cubic-bezier(.22,1,.36,1)}
+.msgtext.swap{animation:swap .35s cubic-bezier(.22,1,.36,1)}
+@keyframes swap{from{opacity:.15;transform:translateY(5px)}to{opacity:1;transform:none}}
+.chip.pop{animation:pop .28s cubic-bezier(.22,1,.36,1)}
+@media(max-width:860px){.hero-ghost{font-size:4.6rem;right:-8px;top:0}}
+@media(prefers-reduced-motion:reduce){.mask>span{transform:none}.rows .row,.faq .reveal-item{opacity:1;transform:none}.ring .arc{transition:none}}
+
 </style>
 </head>
 <body>
 <div class="banner">Prévia conceitual de site — feita pela <b>Prumo Studio</b></div>
 
 <div class="wrap">
-<nav><a class="brand" href="#topo">Academia Champion</a><div class="navlinks"><a href="#sim">Sua semana</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></div><a class="cta small" href="tel:+557130433012">Ligar agora</a></nav>
+<nav><a class="brand" href="#topo">Academia Champion</a><div class="navlinks"><a href="#sim">Sua semana</a><a href="#como">Como funciona</a><a href="#faq">Perguntas</a><a href="#contato">Contato</a></div><a class="cta small" href="tel:+557130433012">Ligar</a></nav>
 <header class="hero" id="topo">
+<div class="hero-ghost" aria-hidden="true" id="ghost">CHAMPION</div>
 <div>
-<h1 class="rise">Sua semana,<br><em>marcada</em> no quadro.</h1>
-<p class="sub rise d1">A Academia Champion fica na Ladeira do Ypiranga, 85, em Salvador. Monte os dias em que você consegue treinar e ligue com a pergunta pronta.</p>
-<a class="cta rise d2" href="tel:+557130433012">Ligar agora</a>
-<p class="addr rise d3">Ladeira do Ypiranga, 85, CEP 40313-030, Salvador/BA<br>(71) 3043-3012</p>
+<h1><span class="mask"><span>Sua semana,</span></span><span class="mask m2"><span><em>marcada</em> no quadro.</span></span></h1>
+<p class="sub rise d4">A Academia Champion fica na Ladeira do Ypiranga, 85, em Salvador. Monte os dias em que você consegue treinar e ligue com a pergunta pronta.</p>
+<a class="cta rise d5" href="tel:+557130433012">Ligar agora</a>
+<p class="addr rise d6">Ladeira do Ypiranga, 85, CEP 40313-030, Salvador/BA<br>(71) 3043-3012</p>
 </div>
-<div class="sim rise d1" id="sim">
+<div class="sim rise d2" id="sim">
 <h2>Monte sua semana</h2>
 <p class="lead">Toque nos dias em que você consegue treinar. O quadro acende e conta por você.</p>
+<div class="ringwrap"><svg class="ring" width="112" height="112" viewBox="0 0 120 120" role="img" aria-label="Anel da semana: dias marcados acendem">
+<circle class="track" cx="60" cy="60" r="52"></circle>
+<circle class="arc" id="ringarc" cx="60" cy="60" r="52"></circle>
+<g id="ringdots"></g>
+</svg><p class="ringtext">O anel fecha conforme você marca os dias ao lado — é a sua semana tomando forma antes da ligação.</p></div>
 <div class="week" role="group" aria-label="Dias de treino"><button class="day" data-day="Seg" aria-pressed="true">Seg</button><button class="day" data-day="Ter" aria-pressed="false">Ter</button><button class="day" data-day="Qua" aria-pressed="true">Qua</button><button class="day" data-day="Qui" aria-pressed="false">Qui</button><button class="day" data-day="Sex" aria-pressed="true">Sex</button><button class="day" data-day="Sáb" aria-pressed="false">Sáb</button><button class="day" data-day="Dom" aria-pressed="false">Dom</button></div>
 <p class="counter" aria-live="polite"><span id="count">3</span>x por semana</p>
 <p class="label">E o seu objetivo?</p>
@@ -94,15 +138,22 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;opa
 <p class="feedback" id="feedback" aria-live="polite">Seg, Qua e Sex marcados — 3x por semana.</p>
 <div class="msg"><p class="label">Roteiro da ligação</p>
 <p class="msgtext" id="roteiro">“Olá! Quero começar a treinar, consigo Seg, Qua e Sex. Como funciona a matrícula e quais são os horários?”</p>
-<a class="cta" href="tel:+557130433012">Ligar agora</a>
+<a class="cta" href="tel:+557130433012">Ligar com o roteiro pronto</a>
 <p class="micro">Modalidades e horários são confirmados na ligação.</p></div>
 </div>
 </header>
 <section class="block reveal" id="como"><h2>Do quadro para o treino</h2>
-<div class="rows">
+<div class="rows" data-stagger>
 <div class="row"><span class="n">01</span><h3>Marque seus dias</h3><p>Os dias reais da sua rotina, não os de um plano genérico.</p></div>
 <div class="row"><span class="n">02</span><h3>Ligue com o roteiro</h3><p>Objetivo e dias já na primeira frase da conversa.</p></div>
 <div class="row"><span class="n">03</span><h3>Confirme o resto</h3><p>Modalidades, horários e matrícula direto com a Champion.</p></div>
+</div></section>
+<section class="block" id="faq"><h2 class="reveal">Perguntas antes de ligar</h2>
+<div class="faq" data-stagger>
+<details class="reveal-item"><summary>Quais são as modalidades e os horários?<span class="plus" aria-hidden="true">+</span></summary><p>Modalidades e horários são confirmados direto com a Champion na ligação — monte seus dias no quadro acima e pergunte já com a sua semana pronta.</p></details>
+<details class="reveal-item"><summary>Como funciona a matrícula?<span class="plus" aria-hidden="true">+</span></summary><p>A matrícula é confirmada com a equipe da academia pelo telefone (71) 3043-3012. O roteiro da ligação, montado nesta página, já leva seu objetivo e seus dias na primeira frase.</p></details>
+<details class="reveal-item"><summary>Onde fica a Academia Champion?<span class="plus" aria-hidden="true">+</span></summary><p>Na Ladeira do Ypiranga, 85, CEP 40313-030, Salvador/BA.</p></details>
+<details class="reveal-item"><summary>Preciso decidir os dias antes de ligar?<span class="plus" aria-hidden="true">+</span></summary><p>Não precisa decidir tudo: marque os dias em que você consegue treinar para a conversa começar objetiva, e ajuste o resto com a equipe na ligação.</p></details>
 </div></section>
 <section class="block reveal" id="contato"><h2>Onde fica a Champion</h2>
 <p class="addr" style="font-size:15px;opacity:1">Ladeira do Ypiranga, 85, CEP 40313-030, Salvador/BA<br>(71) 3043-3012</p>
@@ -110,13 +161,20 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;font-size:13.5px;opa
 </section>
 <div class="final reveal"><h2>A semana começa<br>no primeiro dia marcado.</h2>
 <p class="msgtext" id="roteiro-final">“Olá! Quero começar a treinar, consigo Seg, Qua e Sex. Como funciona a matrícula e quais são os horários?”</p>
-<a class="cta" href="tel:+557130433012">Ligar agora</a></div>
+<a class="cta" href="tel:+557130433012">Ligar para a Champion</a></div>
 <footer><span>Academia Champion · Salvador/BA</span><span>Prévia conceitual — não é o site oficial.</span></footer>
 </div>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.reveal,[data-stagger]').forEach(el=>io.observe(el));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ghost=document.getElementById('ghost');
+if(ghost&&!reduced){let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{ghost.style.transform='translateY('+(scrollY*.14)+'px)';tick=false})}},{passive:true})}
+const dotsG=document.getElementById('ringdots');const NS='http://www.w3.org/2000/svg';
+for(let i=0;i<7;i++){const a=(i/7)*Math.PI*2-Math.PI/2;const c=document.createElementNS(NS,'circle');
+c.setAttribute('cx',60+52*Math.cos(a));c.setAttribute('cy',60+52*Math.sin(a));c.setAttribute('r',4.5);
+c.setAttribute('class','dot');c.dataset.i=i;dotsG.appendChild(c)}
 function pick(group,btn){document.querySelectorAll('[data-group="'+group+'"]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'))}
 </script>
 <script>
@@ -128,14 +186,21 @@ function atualiza(){
  document.getElementById('feedback').textContent=d.length?lista+' marcado'+(d.length>1?'s':'')+' — '+d.length+'x por semana.':'Nenhum dia marcado — toque num dia do quadro.';
  const t=d.length?'“Olá! Quero '+objetivo+', consigo '+lista+'. Como funciona a matrícula e quais são os horários?”'
    :'“Olá! Quero '+objetivo+'. Como funciona a matrícula e quais são os horários?”';
- document.getElementById('roteiro').textContent=t;
- document.getElementById('roteiro-final').textContent=t;
+ const r1=document.getElementById('roteiro'),r2=document.getElementById('roteiro-final');
+ r1.textContent=t;r2.textContent=t;
+ [r1,r2].forEach(r=>{r.classList.remove('swap');void r.offsetWidth;r.classList.add('swap')});
+ const arc=document.getElementById('ringarc');
+ if(arc)arc.style.strokeDashoffset=(326.7*(1-d.length/7)).toFixed(1);
+ const order=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+ document.querySelectorAll('#ringdots .dot').forEach(dot=>dot.classList.toggle('on',d.includes(order[+dot.dataset.i])));
+ const counter=document.querySelector('.counter');
+ counter.classList.remove('bump');void counter.offsetWidth;counter.classList.add('bump');
 }
 document.querySelectorAll('.day').forEach(b=>b.addEventListener('click',()=>{
  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
  b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');atualiza();
 }));
-document.querySelectorAll('[data-group="obj"]').forEach(b=>b.addEventListener('click',()=>{pick('obj',b);objetivo=b.dataset.val;atualiza()}));
+document.querySelectorAll('[data-group="obj"]').forEach(b=>b.addEventListener('click',()=>{pick('obj',b);objetivo=b.dataset.val;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');atualiza()}));
 atualiza();
 </script>
 </body></html>
