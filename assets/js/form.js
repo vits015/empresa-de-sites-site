@@ -7,7 +7,10 @@
      (mensagem pronta + mailto/copiar), nunca "recebido" fingido.
      Retorno ao visitante é por e-mail (campo-email/_replyto) ou direct
      @prumostudi0. WhatsApp NÃO é canal de retorno (#477) — sem wa.me aqui.
-   - formEndpoint vazio → mensagem pronta + copiar/mailto. */
+   - formEndpoint vazio (#1898, estado atual: FormSubmit não ativado)
+     → monta a mensagem, copia p/ colar no direct @prumostudi0, com
+     confirmação visível; se a cópia falhar, mostra a mensagem montada
+     p/ copiar manualmente. Nenhum envio a servidor/e-mail. */
 (function () {
   "use strict";
 
@@ -88,6 +91,7 @@
   var mensagemPronta = document.getElementById("form-mensagem-pronta");
   var btnCopiar = document.getElementById("btn-copiar");
   var btnEmail = document.getElementById("btn-email");
+  var btnDirect = document.getElementById("btn-direct-resultado");
   var rotuloBotao = botao.innerHTML;
 
   function mostrarErro(campo, texto) {
@@ -106,6 +110,7 @@
       mensagemPronta.hidden = false;
       btnCopiar.hidden = false;
       btnCopiar.textContent = "Copiar mensagem";
+      if (btnDirect) btnDirect.hidden = false;
       var mailto = montarMailto(cfg.email, mensagem);
       if (btnEmail && mailto) {
         btnEmail.href = mailto;
@@ -116,25 +121,37 @@
     } else {
       mensagemPronta.hidden = true;
       btnCopiar.hidden = true;
+      if (btnDirect) btnDirect.hidden = true;
       if (btnEmail) btnEmail.hidden = true;
     }
     resultado.hidden = false;
     resultado.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
 
-  btnCopiar.addEventListener("click", function () {
-    function ok() { btnCopiar.textContent = "Mensagem copiada ✓"; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(mensagemPronta.value).then(ok, function () {
-        mensagemPronta.select();
-        document.execCommand("copy");
-        ok();
-      });
-    } else {
+  function copiarMensagem() {
+    function fallback() {
+      mensagemPronta.hidden = false;
+      mensagemPronta.focus();
       mensagemPronta.select();
-      document.execCommand("copy");
-      ok();
+      try { return document.execCommand("copy") === true; }
+      catch (e) { return false; }
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(mensagemPronta.value)
+        .then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  btnCopiar.addEventListener("click", function () {
+    copiarMensagem().then(function (copiou) {
+      btnCopiar.textContent = copiou
+        ? "Mensagem copiada ✓"
+        : "Selecione o texto acima e copie manualmente";
+      if (copiou) {
+        resultadoTitulo.textContent = "Mensagem copiada \u2713 Cole no direct @prumostudi0 para enviar. Nada foi enviado ainda \u2014 o envio acontece quando você cola no direct.";
+      }
+    });
   });
 
   form.addEventListener("submit", function (e) {
@@ -174,14 +191,27 @@
         mostrarResultado("Recebido! A gente responde no seu e-mail para continuar a conversa.", null);
         form.reset();
       }).catch(function () {
-        mostrarResultado("Não conseguimos confirmar o envio agora e nada foi capturado. Toque em \u201cEnviar por e-mail\u201d, copie a mensagem abaixo ou chame no direct @prumostudi0:", mensagem);
+        mostrarResultado("Não conseguimos confirmar o envio agora e nada foi capturado. Copie a mensagem abaixo e cole no direct @prumostudi0:", mensagem);
       }).finally(function () {
         botao.disabled = false;
         botao.innerHTML = rotuloBotao;
       });
     } else {
-      /* sem endpoint confirmado (decisão do Vitor pendente) — nada de sucesso fingido */
-      mostrarResultado("Mensagem pronta — toque em \u201cEnviar por e-mail\u201d para abrir seu e-mail com a mensagem pronta (você confirma o envio), ou copie a mensagem abaixo. Este formulário ainda não envia nem captura seus dados: nada foi enviado ainda.", mensagem);
+      /* #1898 modo honesto: sem endpoint ativado, nada é enviado/capturado.
+         Monta, tenta copiar e confirma visivelmente; fallback = mensagem
+         montada visível p/ copiar manualmente e colar no direct. */
+      mostrarResultado("Montando sua mensagem\u2026", mensagem);
+      copiarMensagem().then(function (copiou) {
+        if (copiou) {
+          btnCopiar.textContent = "Mensagem copiada \u2713";
+          resultadoTitulo.textContent = "Mensagem copiada \u2713 Cole no direct @prumostudi0 para enviar. Nada foi enviado ainda \u2014 o envio acontece quando você cola no direct.";
+        } else {
+          btnCopiar.textContent = "Copiar mensagem";
+          resultadoTitulo.textContent = "Mensagem pronta abaixo \u2014 copie manualmente e cole no direct @prumostudi0. Nada foi enviado nem capturado por este formulário.";
+          mensagemPronta.focus();
+          mensagemPronta.select();
+        }
+      });
     }
   });
 })();

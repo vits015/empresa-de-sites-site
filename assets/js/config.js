@@ -20,7 +20,7 @@ window.SITE = {
   name: "PRUMO", // PROVISÓRIO — aguardando aprovação do Vitor (opções na DESIGN-SPEC §2)
   descriptor: "estúdio de sites",
   whatsappNumber: "", // NÃO USAR: retorno por WhatsApp proibido (ordem do Vitor, tarefa #477). Manter vazio.
-  formEndpoint: "https://formsubmit.co/ajax/prumostudi015@gmail.com", // PREPARADO #1218, NÃO ATIVADO: exige clique 'Activate Form' do Vitor na caixa prumostudi015@gmail.com após o 1º envio de teste aprovado. Sem ativação, nada é entregue/capturado.
+  formEndpoint: "", // #1898 DESATIVADO: FormSubmit não ativado pelo Vitor (#1712). Vazio = formulário só monta/copia p/ direct, sem envio/captura. Só preencher após Activate Form + teste real aprovado + carimbo do Olho Clínico.
   email: "prumostudi015@gmail.com", // Aprovado pelo Vitor em 22/12/2026 (#107b) como destino de contato da página. Aparece no contato e no rodapé (mailto).
   instagramDirect: "https://ig.me/m/prumostudi0" // CTA de retorno inbound #1218: direct oficial @prumostudi0 (nunca WhatsApp).
 };
