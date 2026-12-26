@@ -178,235 +178,291 @@ img{max-width:100%;height:auto}
 }
 </style>
 <!-- /prumo-motion-v1:head -->
+
+<style>
+/* correcao #1789 — motion padrao Lotus: sticky+scrollspy, scroll-progress, marquee,
+   reveal escalonado, hover/microinteracao, builder no hero */
+.banner{position:static}
+header.site{position:sticky;top:0;z-index:70;padding:0;
+ background:color-mix(in srgb,var(--fundo) 88%,transparent);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--linha);transition:box-shadow .25s ease}
+header.site.rolou{box-shadow:0 10px 30px rgba(33,29,26,.12)}
+.header-in{min-height:66px}
+nav.ancoras a{position:relative}
+nav.ancoras a:not(.btn)::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:3px;
+ border-radius:99px;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav.ancoras a:not(.btn):hover::after,nav.ancoras a.ativo::after{transform:scaleX(1)}
+nav.ancoras a.ativo{color:var(--acento)}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;background:var(--acento);
+ transform:scaleX(0);transform-origin:left;pointer-events:none}
+section[id],.builder{scroll-margin-top:88px}
+/* marquee */
+.faixa{background:var(--primaria);color:#fff;overflow:hidden;padding:13px 0}
+.faixa-trilho{display:flex;width:max-content;animation:faixa-anda 28s linear infinite;
+ font-family:var(--fonte-display);font-size:1.05rem;letter-spacing:.02em;white-space:nowrap}
+.faixa:hover .faixa-trilho{animation-play-state:paused}
+.faixa-grupo{display:flex;align-items:center;gap:44px;padding-right:44px}
+.faixa-grupo i{font-style:normal;opacity:.55;font-size:.7em}
+@keyframes faixa-anda{to{transform:translateX(-50%)}}
+/* reveal escalonado */
+html.js .sobe{opacity:0;transform:translateY(22px);
+ transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.25,1)}
+html.js .sobe.in{opacity:1;transform:none}
+/* hero vivo */
+.hero-visual{animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hero-svg .bulb{transform-box:fill-box;transform-origin:center;animation:bulb 2.6s ease-in-out infinite}
+.hero-svg circle:nth-of-type(2){animation-delay:.3s}.hero-svg circle:nth-of-type(3){animation-delay:.6s}
+.hero-svg circle:nth-of-type(4){animation-delay:.9s}.hero-svg circle:nth-of-type(5){animation-delay:1.2s}
+.hero-svg circle:nth-of-type(6){animation-delay:1.5s}.hero-svg circle:nth-of-type(7){animation-delay:1.8s}
+.hero-svg circle:nth-of-type(8){animation-delay:2.1s}
+@keyframes bulb{0%,100%{opacity:.4;transform:scale(.82)}50%{opacity:1;transform:scale(1.18)}}
+/* builder / interacao-assinatura no hero */
+.builder{margin-top:30px;background:#fff;border:1px solid var(--linha);border-radius:22px;
+ padding:22px;box-shadow:0 16px 38px rgba(33,29,26,.08);max-width:560px}
+.builder.pulsa{animation:builder-pulso .9s ease}
+@keyframes builder-pulso{0%{box-shadow:0 0 0 0 rgba(138,90,18,.45)}100%{box-shadow:0 0 0 18px rgba(138,90,18,0)}}
+.builder-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acento);margin-bottom:6px}
+.builder-q{font-family:var(--fonte-display);font-size:1.3rem;font-weight:700;margin-bottom:14px}
+.builder-bar{height:6px;border-radius:99px;background:rgba(33,29,26,.12);overflow:hidden;margin-bottom:16px}
+.builder-bar i{display:block;height:100%;width:50%;background:var(--acento);border-radius:99px;transition:width .35s ease}
+.builder[data-passo="2"] .builder-bar i{width:100%}
+.builder-chips{display:flex;flex-wrap:wrap;gap:10px}
+.builder-chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:11px 18px;
+ border-radius:999px;border:2px solid var(--linha);background:transparent;color:inherit;
+ font:inherit;font-weight:700;cursor:pointer;
+ transition:transform .18s ease,border-color .18s ease,background .18s ease,color .18s ease}
+.builder-chip .chip-check{display:inline-flex;width:0;overflow:hidden;transition:width .2s ease}
+@media(hover:hover){.builder-chip:hover{transform:translateY(-2px);border-color:var(--acento)}}
+.builder-chip:active{transform:scale(.97)}
+.builder-chip[aria-pressed="true"]{background:var(--primaria);border-color:var(--primaria);color:#fff}
+.builder-chip[aria-pressed="true"] .chip-check{width:15px}
+.builder-result{margin-top:16px}
+.builder-result .builder-hint{opacity:.85;font-size:.97rem}
+.builder-pick{animation:pick-in .35s ease;margin-bottom:14px}
+.builder-pick strong{color:var(--acento)}
+@keyframes pick-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.builder-cta{animation:pick-in .35s ease .05s both}
+/* linhas de servico clicaveis com hover */
+button.ed-item{width:100%;background:transparent;border:0;border-bottom:1px solid var(--linha);
+ font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:14px;
+ transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.ed-txt{flex:1}
+.ed-titulo{display:block;font-family:var(--fonte-display);font-size:1.35rem;font-weight:700;margin-bottom:4px}
+.ed-desc{display:block;opacity:.88}
+.ed-item .ed-num{transition:transform .22s ease,color .22s ease}
+.ed-item .tag{margin-top:0;flex:none;transition:background .2s ease,color .2s ease}
+@media(hover:hover){
+ button.ed-item:hover{transform:translateX(8px);background:var(--fundo);box-shadow:0 12px 28px rgba(33,29,26,.10)}
+ button.ed-item:hover .ed-num{transform:scale(1.18);color:var(--primaria)}
+ button.ed-item:hover .tag{background:var(--acento);color:#fff}}
+button.ed-item.selecionado{background:var(--fundo);box-shadow:inset 4px 0 0 var(--acento)}
+button.ed-item.selecionado .tag{background:var(--acento);color:#fff}
+/* passos com hover */
+.passo{transition:transform .22s ease,box-shadow .22s ease}
+@media(hover:hover){.passo:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(33,29,26,.12)}}
+.passos-cta{margin-top:28px}
+.contato .btn.secundario{color:var(--btn-fg);border-color:rgba(255,255,255,.45);margin-left:10px}
+.contato .btn.secundario:hover{background:rgba(255,255,255,.12)}
+.faq-btn .caret{display:inline-flex;flex:none}
+@media(max-width:760px){.builder{padding:18px}.contato .btn.secundario{margin-left:0;margin-top:12px}}
+@media(prefers-reduced-motion:reduce){
+ .faixa-trilho,.hero-visual,.hero-svg .bulb,.builder.pulsa,.builder-pick,.builder-cta{animation:none!important}
+ html.js .sobe{opacity:1;transform:none;transition:none}
+ .builder-chip,button.ed-item,.passo,.builder-bar i{transition:none!important}}
+</style>
 </head>
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 <p class="banner" role="note"><svg class="banner-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Prévia conceitual criada para demonstração — não é o site oficial do negócio.</span></p>
 <header class="site"><div class="wrap header-in">
 <a class="wordmark" href="#inicio">SALONE</a>
 <nav class="ancoras" aria-label="Seções da prévia">
-<a href="#servicos">Serviços</a>
-<a href="#equipe">Equipe</a>
-<a href="#como-funciona">Como agendar</a>
-<a href="#localizacao">Localização</a>
-<a class="btn pequeno" href="https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> WhatsApp</a>
+<a href="#servicos" data-spy="servicos">Serviços</a>
+<a href="#como-funciona" data-spy="como-funciona">Como agendar</a>
+<a href="#localizacao" data-spy="localizacao">Localização</a>
+<a class="btn pequeno" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online</a>
 </nav></div></header>
 <main id="inicio">
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="eyebrow">SALONE · Salão de beleza · Av. São Rafael, Salvador/BA</p>
 <h1>Beleza com hora marcada, sem depender só do Instagram.</h1>
-<p class="sub">Serviços, equipe e o agendamento que o salão já usa, reunidos num lugar só.</p>
-<div class="ctas">
-<a class="btn" href="https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
-<a class="btn secundario" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online</a>
-<a class="btn secundario" href="#servicos">Ver serviços ↓</a>
+<p class="sub">Sobrancelhas, unhas, estética facial e cabelos no Evolution Business, na Av. São Rafael — com o agendamento online que o salão já usa, num lugar só.</p>
+<div class="ctas hero-acoes">
+<a class="btn" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn secundario" href="#servicos">Ver serviços</a>
+</div>
+<div class="builder" id="agendar" data-passo="1">
+<p class="builder-kicker">Monte seu agendamento</p>
+<p class="builder-q" id="builderQ">O que você quer cuidar hoje?</p>
+<div class="builder-bar" aria-hidden="true"><i></i></div>
+<div class="builder-chips" role="group" aria-labelledby="builderQ">
+<button type="button" class="builder-chip" data-servico="Sobrancelhas" aria-pressed="false"><span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Sobrancelhas</button>
+<button type="button" class="builder-chip" data-servico="Unhas" aria-pressed="false"><span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Unhas</button>
+<button type="button" class="builder-chip" data-servico="Estética facial" aria-pressed="false"><span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Estética facial</button>
+<button type="button" class="builder-chip" data-servico="Cabelos" aria-pressed="false"><span class="chip-check" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Cabelos</button>
+</div>
+<div class="builder-result" id="builderResult" aria-live="polite">
+<p class="builder-hint">Escolha um serviço e a gente te leva direto ao agendamento online que o SALONE já usa.</p>
 </div>
 </div>
-<div class="hero-visual"><svg viewBox="0 0 466 300" role="img" aria-label="Espelho de camarim abstrato" class="hero-svg"><path d="M168 282 V140 a65 82 0 0 1 130 0 V282" fill="var(--acento)" opacity=".10"/><path d="M168 282 V140 a65 82 0 0 1 130 0 V282" fill="none" stroke="var(--acento)" stroke-width="3.5"/><circle cx="150" cy="96" r="7" fill="var(--acento)" opacity=".85"/><circle cx="150" cy="160" r="7" fill="var(--acento)" opacity=".85"/><circle cx="150" cy="224" r="7" fill="var(--acento)" opacity=".85"/><circle cx="316" cy="96" r="7" fill="var(--acento)" opacity=".85"/><circle cx="316" cy="160" r="7" fill="var(--acento)" opacity=".85"/><circle cx="316" cy="224" r="7" fill="var(--acento)" opacity=".85"/><circle cx="196" cy="52" r="7" fill="var(--acento)" opacity=".85"/><circle cx="270" cy="52" r="7" fill="var(--acento)" opacity=".85"/><path d="M120 282H346" stroke="var(--primaria)" stroke-width="3"/></svg></div>
+</div>
+<div class="hero-visual"><svg viewBox="0 0 466 300" role="img" aria-label="Espelho de camarim abstrato" class="hero-svg"><path d="M168 282 V140 a65 82 0 0 1 130 0 V282" fill="var(--acento)" opacity=".10"/><path d="M168 282 V140 a65 82 0 0 1 130 0 V282" fill="none" stroke="var(--acento)" stroke-width="3.5"/><circle cx="150" cy="96" r="7" class="bulb" fill="var(--acento)"/><circle cx="150" cy="160" r="7" class="bulb" fill="var(--acento)"/><circle cx="150" cy="224" r="7" class="bulb" fill="var(--acento)"/><circle cx="316" cy="96" r="7" class="bulb" fill="var(--acento)"/><circle cx="316" cy="160" r="7" class="bulb" fill="var(--acento)"/><circle cx="316" cy="224" r="7" class="bulb" fill="var(--acento)"/><circle cx="196" cy="52" r="7" class="bulb" fill="var(--acento)"/><circle cx="270" cy="52" r="7" class="bulb" fill="var(--acento)"/><path d="M120 282H346" stroke="var(--primaria)" stroke-width="3"/></svg></div>
 </div></section>
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho"><div class="faixa-grupo"><span>Sobrancelhas</span><i>●</i><span>Unhas</span><i>●</i><span>Estética facial</span><i>●</i><span>Cabelos</span><i>●</i><span>Agendamento online</span><i>●</i><span>Av. São Rafael · Salvador/BA</span><i>●</i></div><div class="faixa-grupo"><span>Sobrancelhas</span><i>●</i><span>Unhas</span><i>●</i><span>Estética facial</span><i>●</i><span>Cabelos</span><i>●</i><span>Agendamento online</span><i>●</i><span>Av. São Rafael · Salvador/BA</span><i>●</i></div></div></div>
 <section class="bloco alt" id="servicos"><div class="wrap">
-<h2>Serviços</h2>
-<p class="lead-sec">A lista de serviços entra aqui, confirmada com o salão — apresentada como editorial, do jeito da casa.</p>
-<div class="editorial"><div class="ed-item"><span class="ed-num">01</span><div><h3>Serviço a confirmar</h3><p>Descrição real entra com a palavra do salão.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">02</span><div><h3>Serviço a confirmar</h3><p>Descrição real entra com a palavra do salão.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">03</span><div><h3>Serviço a confirmar</h3><p>Descrição real entra com a palavra do salão.</p><span class="tag">a confirmar</span></div></div><div class="ed-item"><span class="ed-num">04</span><div><h3>Serviço a confirmar</h3><p>Descrição real entra com a palavra do salão.</p><span class="tag">a confirmar</span></div></div></div>
+<h2 class="sobe">Serviços</h2>
+<p class="lead-sec sobe">O que o SALONE divulga no perfil, num lugar só. Toque num serviço para montar seu agendamento.</p>
+<div class="editorial">
+<button type="button" class="ed-item sobe" data-servico="Sobrancelhas" aria-pressed="false"><span class="ed-num">01</span><span class="ed-txt"><span class="ed-titulo">Sobrancelhas</span><span class="ed-desc">O olhar em dia, com horário marcado pelo agendamento online do salão.</span></span><span class="tag">Escolher e agendar</span></button>
+<button type="button" class="ed-item sobe" data-servico="Unhas" aria-pressed="false"><span class="ed-num">02</span><span class="ed-txt"><span class="ed-titulo">Unhas</span><span class="ed-desc">Unhas cuidadas sem depender de DM: escolha aqui e agende online.</span></span><span class="tag">Escolher e agendar</span></button>
+<button type="button" class="ed-item sobe" data-servico="Estética facial" aria-pressed="false"><span class="ed-num">03</span><span class="ed-txt"><span class="ed-titulo">Estética facial</span><span class="ed-desc">Cuidado com a pele do rosto, com agendamento pelo caminho que o salão já usa.</span></span><span class="tag">Escolher e agendar</span></button>
+<button type="button" class="ed-item sobe" data-servico="Cabelos" aria-pressed="false"><span class="ed-num">04</span><span class="ed-txt"><span class="ed-titulo">Cabelos</span><span class="ed-desc">Cabelos cuidados no Evolution Business, na Av. São Rafael.</span></span><span class="tag">Escolher e agendar</span></button>
+</div>
 </div></section>
 
-<section class="bloco" id="equipe"><div class="wrap">
-<h2>Equipe</h2>
-<p class="lead-sec">Quem atende no SALONE entra aqui, apresentado pelo próprio salão.</p>
-<div class="editorial"><div class="ed-item"><span class="ed-num">01</span><div><h3>Equipe a confirmar com o salão</h3><p>Nomes e especialidades reais entram com a palavra do salão — nenhum nome é inventado nesta prévia.</p><span class="tag">a confirmar</span></div></div></div>
-</div></section>
 
 <section class="bloco alt" id="como-funciona"><div class="wrap">
-<h2>Como agendar</h2>
-<p class="lead-sec">Agende online pelo caminho que o salão já usa ou chame direto no WhatsApp.</p>
-<div class="passos"><article class="passo"><span class="num">1</span><h3>Chame no WhatsApp</h3><p>Toque no botão e comece a conversa direto com a equipe.</p></article><article class="passo"><span class="num">2</span><h3>Conte o que você procura</h3><p>Diga o que precisa e tire suas dúvidas na conversa.</p></article><article class="passo"><span class="num">3</span><h3>Combine o horário</h3><p>A equipe confirma o melhor horário com você, sem intermediário.</p></article></div>
+<h2 class="sobe">Como agendar</h2>
+<p class="lead-sec sobe">Do toque no serviço ao horário marcado, pelo caminho que o salão já usa.</p>
+<div class="passos">
+<article class="passo sobe"><span class="num">1</span><h3>Escolha o serviço</h3><p>Sobrancelhas, unhas, estética facial ou cabelos — toque no que você quer cuidar.</p></article>
+<article class="passo sobe"><span class="num">2</span><h3>Agende online</h3><p>O botão leva ao SalonSoft, o agendamento que o SALONE já usa, para você escolher o horário.</p></article>
+<article class="passo sobe"><span class="num">3</span><h3>Chegue no salão</h3><p>Evolution Business, Av. São Rafael, 1405 — ou combine antes pelo WhatsApp.</p></article>
+</div>
+<p class="passos-cta sobe"><a class="btn" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
 </div></section>
 <section class="bloco" id="localizacao"><div class="wrap local-grid">
-<div>
+<div class="sobe">
 <h2>Localização</h2>
 <p class="endereco">Evolution Business, Av. São Rafael, 1405, CEP 41253-190<br>Salvador/BA</p>
 <a class="btn secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Evolution%20Business%2C%20Av.%20S%C3%A3o%20Rafael%2C%201405%2C%20CEP%2041253-190%2C%20Salvador/BA"><svg viewBox="0 0 24 24" aria-hidden="true" class="pin-ico"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg> Ver no mapa</a>
 </div>
-<div class="mapa"><svg viewBox="0 0 466 260" role="img" aria-label="Mapa estilizado ilustrativo da localização"><path d="M40 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M98 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M156 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M214 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M272 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M330 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M388 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M446 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 40 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 94 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 148 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 202 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 256 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 200 C140 160 300 120 456 60" stroke="var(--acento)" stroke-width="5" fill="none" opacity=".65"/><g transform="translate(233 128)"><path d="M0 34 C-20 10-25-3-25-15 a25 25 0 1 1 50 0 C25-3 20 10 0 34Z" fill="var(--primaria)"/><circle cy="-15" r="10" fill="var(--fundo)"/></g></svg></div>
+<div class="mapa sobe"><svg viewBox="0 0 466 260" role="img" aria-label="Mapa estilizado ilustrativo da localização"><path d="M40 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M98 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M156 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M214 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M272 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M330 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M388 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M446 10 V250" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 40 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 94 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 148 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 202 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 256 H456" stroke="var(--primaria)" stroke-width="2" opacity=".25"/><path d="M10 200 C140 160 300 120 456 60" stroke="var(--acento)" stroke-width="5" fill="none" opacity=".65"/><g transform="translate(233 128)"><path d="M0 34 C-20 10-25-3-25-15 a25 25 0 1 1 50 0 C25-3 20 10 0 34Z" fill="var(--primaria)"/><circle cy="-15" r="10" fill="var(--fundo)"/></g></svg></div>
 </div></section>
 <section class="bloco alt" id="contato"><div class="wrap">
 <div class="contato">
 <h2>Sua hora de beleza</h2>
-<p>Agende online ou chame direto no WhatsApp e combine com a equipe.</p>
+<p>Agende online pelo SalonSoft ou chame direto no WhatsApp e combine com o salão.</p>
 <p class="dados">(71) 99238-3194<br><a href="https://instagram.com/salone_casadabeleza" target="_blank" rel="noopener">@salone_casadabeleza</a></p>
-<a class="btn" href="https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
-<a class="btn secundario" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online</a>
+<a class="btn" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar online <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn secundario" href="https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg> Agendar pelo WhatsApp</a>
 </div>
 </div></section>
-<!-- prumo-motion-v1:interacao -->
-<section class="prumo-sec" id="prumo-interacao" aria-labelledby="prumo-interacao-titulo" hidden><div class="wrap"><p class="prumo-kicker">Monte seu pedido</p><h2 id="prumo-interacao-titulo">Três passos e a mensagem fica pronta</h2><p class="prumo-lead">Responda às três perguntas e a mensagem se monta para você enviar pelo canal do negócio. Nada é enviado sozinho.</p><div class="prumo-card" id="prumo-interacao-box"></div></div></section>
-<!-- /prumo-motion-v1:interacao -->
 <!-- prumo-motion-v1:faq -->
 <section class="prumo-sec" id="prumo-faq" aria-labelledby="prumo-faq-titulo"><div class="wrap">
 <p class="prumo-kicker">Dúvidas frequentes</p>
-<h2 id="prumo-faq-titulo">Antes de chamar</h2>
+<h2 class="sobe" id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com SALONE.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com SALONE? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Evolution Business, Av. São Rafael, 1405, CEP 41253-190 Salvador/BA</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
+<div class="prumo-faq-item sobe"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os serviços que o SALONE divulga no perfil: sobrancelhas, unhas, estética facial e cabelos — com o agendamento online que o salão já usa. É uma prévia conceitual, não o site oficial do negócio.</p></div></div>
+<div class="prumo-faq-item sobe"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com SALONE? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelo agendamento online, pelo WhatsApp ou pelo Instagram @salone_casadabeleza. A conversa é direto com o negócio, sem intermediário.</p></div></div>
+<div class="prumo-faq-item sobe"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Evolution Business, Av. São Rafael, 1405, CEP 41253-190, Salvador/BA.</p></div></div>
+<div class="prumo-faq-item sobe"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preços e horários são confirmados direto com o negócio — esta prévia não informa valores nem horários que não foram confirmados publicamente.</p></div></div>
 </div></div></section><!-- /prumo-motion-v1:faq -->
 </main>
 <footer class="site"><div class="wrap">
 <p class="banner-fim" role="note">Prévia conceitual criada para demonstração — não é o site oficial do negócio.</p>
-<p>Prévia criada pela Prumo Studio para demonstração. Conteúdo marcado como “a confirmar” entra com os dados reais do negócio, com autorização, antes de qualquer publicação.</p>
+<p>Prévia criada pela Prumo Studio para demonstração, com os serviços que o SALONE divulga publicamente.</p>
 </div></footer>
 <a class="flutuante" href="https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp (demonstração)"><svg viewBox="0 0 24 24" aria-hidden="true" class="wa-ico"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg></a>
 
-<!-- prumo-motion-v1:script -->
+<!-- salone-motion-1789 -->
 <script>
-/* prumo-motion-v1 */
 (function(){
 "use strict";
-var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571992383194", "instaHref": "https://instagram.com/salone_casadabeleza", "telHref": "", "ctaHref": "https://wa.me/5571992383194?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio.", "ctaLabel": "WhatsApp"};
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
-var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
-var seen = [];
-targets.forEach(function(el,i){
-  if(el.closest(".hero") || el.classList.contains("prumo-reveal")) return;
-  el.classList.add("prumo-reveal");
-  if(i%4===1)el.classList.add("d1"); else if(i%4===2)el.classList.add("d2"); else if(i%4===3)el.classList.add("d3");
-  seen.push(el);
-});
-function revealIn(el){ el.classList.add("in","on","visivel"); }
-if(reduced || !("IntersectionObserver" in window)){ seen.forEach(revealIn); }
-else{
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ revealIn(e.target); io.unobserve(e.target); } }); },{threshold:0,rootMargin:"0px 0px -4% 0px"});
-  seen.forEach(function(el){ io.observe(el); });
-  /* elementos ja existentes com .reveal (marina/tenari/m2) tambem ganham o estado final */
-  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+/* header sticky: sombra ao rolar + scroll-progress */
+var header = document.querySelector("header.site");
+var barra = document.getElementById("scrollProgress");
+function aoRolar(){
+  var y = window.scrollY || 0;
+  if(header) header.classList.toggle("rolou", y > 8);
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  if(barra) barra.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
 }
-/* FAQ acessivel: paineis visiveis sem JS; com JS, primeiro aberto e demais fechados */
-document.querySelectorAll(".faq-btn").forEach(function(btn,idx){
+window.addEventListener("scroll", aoRolar, {passive:true}); aoRolar();
+/* reveal escalonado */
+var alvos = document.querySelectorAll(".sobe");
+alvos.forEach(function(el, i){ el.style.transitionDelay = (i % 4) * 0.09 + "s"; });
+if(reduced || !("IntersectionObserver" in window)){
+  alvos.forEach(function(el){ el.classList.add("in"); el.style.transitionDelay = ""; });
+} else {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add("in"); io.unobserve(e.target);
+        setTimeout(function(){ e.target.classList.remove("sobe","in"); e.target.style.transitionDelay=""; }, 1100);
+      }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px -4% 0px"});
+  alvos.forEach(function(el){ io.observe(el); });
+}
+/* scrollspy */
+var linksSpy = document.querySelectorAll("[data-spy]");
+if("IntersectionObserver" in window && linksSpy.length){
+  var spy = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        linksSpy.forEach(function(a){ a.classList.toggle("ativo", a.getAttribute("data-spy") === e.target.id); });
+      }
+    });
+  }, {rootMargin:"-38% 0px -55% 0px"});
+  ["servicos","como-funciona","localizacao"].forEach(function(id){
+    var sec = document.getElementById(id); if(sec) spy.observe(sec);
+  });
+}
+/* interacao-assinatura: escolher servico -> agendamento SalonSoft */
+var builder = document.getElementById("agendar");
+var resultado = document.getElementById("builderResult");
+var chips = document.querySelectorAll(".builder-chip");
+var linhas = document.querySelectorAll("button.ed-item[data-servico]");
+function escolher(servico, rolar){
+  chips.forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-servico") === servico ? "true" : "false"); });
+  linhas.forEach(function(l){
+    var sel = l.getAttribute("data-servico") === servico;
+    l.classList.toggle("selecionado", sel); l.setAttribute("aria-pressed", sel ? "true" : "false");
+  });
+  if(builder) builder.setAttribute("data-passo", "2");
+  if(resultado){
+    resultado.innerHTML =
+      '<p class="builder-pick">Você escolheu <strong>' + servico + '</strong>. ' +
+      'Próximo passo: escolher o horário no agendamento online do salão.</p>' +
+      '<a class="btn builder-cta" href="https://agendeonline.salonsoft.com.br/salonecasadabeleza" target="_blank" rel="noopener">Agendar ' +
+      servico.toLowerCase() + ' online <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+  }
+  if(rolar && builder){
+    builder.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+    builder.classList.remove("pulsa"); void builder.offsetWidth; builder.classList.add("pulsa");
+  }
+}
+chips.forEach(function(c){ c.addEventListener("click", function(){ escolher(c.getAttribute("data-servico"), false); }); });
+linhas.forEach(function(l){ l.addEventListener("click", function(){ escolher(l.getAttribute("data-servico"), true); }); });
+/* FAQ acessivel: primeiro aberto, um por vez */
+document.querySelectorAll(".faq-btn").forEach(function(btn, idx){
   var panel = document.getElementById(btn.getAttribute("aria-controls"));
   if(!panel) return;
-  var open = idx===0;
-  btn.setAttribute("aria-expanded", open?"true":"false");
-  panel.hidden = !open;
-  btn.addEventListener("click",function(){
-    var willOpen = btn.getAttribute("aria-expanded")!=="true";
+  btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+  panel.hidden = idx !== 0;
+  btn.addEventListener("click", function(){
+    var abrir = btn.getAttribute("aria-expanded") !== "true";
     document.querySelectorAll(".faq-btn").forEach(function(b){
-      b.setAttribute("aria-expanded","false");
-      var p=document.getElementById(b.getAttribute("aria-controls")); if(p)p.hidden=true;
+      b.setAttribute("aria-expanded", "false");
+      var p = document.getElementById(b.getAttribute("aria-controls")); if(p) p.hidden = true;
     });
-    if(willOpen){ btn.setAttribute("aria-expanded","true"); panel.hidden=false; }
+    if(abrir){ btn.setAttribute("aria-expanded", "true"); panel.hidden = false; }
   });
 });
-/* CTA fixo mobile pos-hero */
-var cta = document.querySelector(".flutuante");
-if(!cta && CFG.ctaHref){
-  cta = document.createElement("a");
-  cta.className = "flutuante prumo-criado";
-  cta.href = CFG.ctaHref; cta.textContent = CFG.ctaLabel || "Falar agora";
-  if(/^https?:/.test(CFG.ctaHref)){ cta.target="_blank"; cta.rel="noopener"; }
-  document.body.appendChild(cta);
-}
-var hero = document.querySelector(".hero") || document.querySelector("main section");
-if(cta && hero && "IntersectionObserver" in window){
-  new IntersectionObserver(function(es){ es.forEach(function(e){ cta.classList.toggle("show", !e.isIntersecting); }); },{threshold:.05}).observe(hero);
-} else if(cta){ cta.classList.add("show"); }
-/* Interacao-assinatura */
-var box = document.getElementById("prumo-interacao-box");
-var sec = document.getElementById("prumo-interacao");
-if(!box || !sec) return;
-sec.hidden = false;
-function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
-if(CFG.mode === "filter"){
-  var section = null;
-  CFG.sectionIds.forEach(function(id){ if(!section) section = document.getElementById(id); });
-  var items = [];
-  if(section){
-    section.querySelectorAll("h3").forEach(function(h){
-      var item = h.closest("li,article") || h.parentElement;
-      if(item && items.indexOf(item)===-1){ item.setAttribute("data-prumo-item",""); item.setAttribute("data-prumo-label", h.textContent.split(/\s+[\u2014\u2013-]\s+/)[0].trim()); items.push(item); }
-    });
-  }
-  var chipsWrap = document.createElement("div"); chipsWrap.className="prumo-chips"; chipsWrap.setAttribute("role","group"); chipsWrap.setAttribute("aria-label","Filtrar itens desta prévia");
-  var count = document.createElement("p"); count.className="prumo-count"; count.setAttribute("data-prumo-count",""); count.setAttribute("aria-live","polite");
-  function applyFilter(label){
-    var visible = 0;
-    items.forEach(function(item){
-      var show = label==="Todos" || norm(item.getAttribute("data-prumo-label"))===norm(label);
-      item.hidden = !show;
-      if(show){ visible++; revealIn(item); }
-    });
-    count.textContent = visible + " de " + items.length + (label==="Todos" ? " itens" : " itens em \u201C"+label+"\u201D");
-    chipsWrap.querySelectorAll("[data-prumo-filter]").forEach(function(c){ c.setAttribute("aria-pressed", c.getAttribute("data-prumo-filter")===label ? "true":"false"); });
-  }
-  ["Todos"].concat(CFG.options).forEach(function(label){
-    var b=document.createElement("button"); b.type="button"; b.className="prumo-chip";
-    b.setAttribute("data-prumo-filter",label); b.setAttribute("aria-pressed", label==="Todos"?"true":"false");
-    b.textContent=label;
-    b.addEventListener("click",function(){ applyFilter(label); });
-    chipsWrap.appendChild(b);
-  });
-  box.appendChild(chipsWrap); box.appendChild(count);
-  applyFilter("Todos");
-} else {
-  /* Quiz curto de pedido/orcamento: monta a mensagem, nao envia nada sozinho */
-  var channels = CFG.channels.length ? CFG.channels : ["Copiar a mensagem"];
-  var steps = [
-    {q:"O que você procura?", opts:CFG.options},
-    {q:"Para quando?", opts:["Hoje","Esta semana","Só estou pesquisando"]},
-    {q:"Como prefere falar?", opts:channels}
-  ];
-  var answers = [], step = 0;
-  function render(){
-    box.innerHTML = "";
-    var bar=document.createElement("div"); bar.className="prumo-progress"; bar.setAttribute("aria-hidden","true");
-    var fill=document.createElement("i"); fill.style.width = Math.round((step+1)/(steps.length+1)*100)+"%"; bar.appendChild(fill); box.appendChild(bar);
-    if(step < steps.length){
-      var q=document.createElement("p"); q.className="prumo-q"; q.textContent = "Passo "+(step+1)+" de "+steps.length+" — "+steps[step].q; box.appendChild(q);
-      var opts=document.createElement("div"); opts.className="prumo-opts";
-      steps[step].opts.forEach(function(label){
-        var b=document.createElement("button"); b.type="button"; b.className="prumo-opt";
-        b.setAttribute("data-prumo-quiz-opt",label); b.setAttribute("aria-pressed", answers[step]===label?"true":"false");
-        b.textContent=label;
-        b.addEventListener("click",function(){ answers[step]=label; step++; render(); });
-        opts.appendChild(b);
-      });
-      box.appendChild(opts);
-      if(step>0){
-        var back=document.createElement("button"); back.type="button"; back.className="prumo-back"; back.textContent="Voltar";
-        back.addEventListener("click",function(){ step--; render(); }); box.appendChild(back);
-      }
-    } else {
-      var msg = "Olá! Vim pela prévia do site. Procuro: "+answers[0]+". Para: "+answers[1].toLowerCase()+". Pode me passar mais informações?";
-      var q2=document.createElement("p"); q2.className="prumo-q"; q2.textContent="Sua mensagem está pronta"; box.appendChild(q2);
-      var ta=document.createElement("textarea"); ta.className="prumo-msg"; ta.readOnly=true; ta.value=msg; ta.setAttribute("data-prumo-quiz-msg",""); box.appendChild(ta);
-      var row=document.createElement("div"); row.className="prumo-row";
-      if(CFG.waNumber && answers[2].indexOf("WhatsApp")!==-1){
-        var send=document.createElement("a"); send.className="btn"; send.target="_blank"; send.rel="noopener";
-        send.href="https://wa.me/"+CFG.waNumber+"?text="+encodeURIComponent(msg);
-        send.textContent="Enviar pelo WhatsApp"; row.appendChild(send);
-      } else if(CFG.instaHref && answers[2].indexOf("Instagram")!==-1){
-        var ig=document.createElement("a"); ig.className="btn"; ig.target="_blank"; ig.rel="noopener"; ig.href=CFG.instaHref;
-        ig.textContent="Abrir o Instagram"; row.appendChild(ig);
-      } else if(CFG.telHref && answers[2].indexOf("Telefone")!==-1){
-        var tel=document.createElement("a"); tel.className="btn"; tel.href=CFG.telHref; tel.textContent="Ligar agora"; row.appendChild(tel);
-      }
-      var copy=document.createElement("button"); copy.type="button"; copy.className="prumo-back"; copy.textContent="Copiar mensagem";
-      copy.addEventListener("click",function(){
-        ta.select();
-        if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(msg); }
-        copy.textContent="Copiado";
-      });
-      row.appendChild(copy);
-      var again=document.createElement("button"); again.type="button"; again.className="prumo-back"; again.textContent="Refazer";
-      again.addEventListener("click",function(){ answers=[]; step=0; render(); }); row.appendChild(again);
-      box.appendChild(row);
-    }
-  }
-  render();
-}
+/* CTA flutuante mobile pos-hero */
+var flutuante = document.querySelector(".flutuante");
+var hero = document.querySelector(".hero");
+if(flutuante && hero && "IntersectionObserver" in window){
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){ flutuante.classList.toggle("show", !e.isIntersecting); });
+  }, {threshold:.05}).observe(hero);
+} else if(flutuante){ flutuante.classList.add("show"); }
 })();
 </script>
-<!-- /prumo-motion-v1:script -->
+<!-- /salone-motion-1789 -->
 </body>
 </html>
