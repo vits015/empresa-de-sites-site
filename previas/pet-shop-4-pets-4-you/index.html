@@ -76,6 +76,7 @@ h2{font-family:var(--fonte-display);font-weight:700;font-size:clamp(1.7rem,3.6vw
 display:flex;flex-direction:column;gap:12px}
 .cartao svg{width:46px;height:46px}
 .cartao h3{font-size:1.06rem;font-weight:700;line-height:1.35}
+.cartao p{font-size:.95rem;line-height:1.55}
 .tag{align-self:flex-start;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 color:var(--acento);border:1px dashed var(--acento);border-radius:999px;padding:4px 12px}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none}
@@ -158,8 +159,8 @@ img{max-width:100%;height:auto}
 .prumo-faq-item{background:var(--cartao,#fff);border:1px solid rgba(0,0,0,.14);border-radius:16px;overflow:hidden}
 .prumo-faq-item h3{margin:0}
 .faq-btn{width:100%;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:left;padding:16px 20px;background:transparent;border:0;color:inherit;font:inherit;font-weight:700;cursor:pointer}
-.faq-btn .caret{flex:none;transition:transform .2s ease}
-.faq-btn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.faq-btn .caret{flex:none;font-size:1.45rem;font-weight:700;line-height:1;color:var(--primaria,#831843)}
+
 .faq-panel{padding:0 20px 18px}
 .faq-panel p{margin:0}
 .prumo-chip:focus-visible,.prumo-opt:focus-visible,.faq-btn:focus-visible,.prumo-back:focus-visible{outline:3px solid var(--acento,var(--primaria,#7C4A2D));outline-offset:3px}
@@ -238,12 +239,12 @@ img{max-width:100%;height:auto}
     <div class="wrap">
       <p class="eyebrow">Serviços</p>
       <h2>Cuidado para o pet, apresentado com clareza</h2>
-      <p class="lead-sec">Nesta prévia, cada serviço aparece como espaço reservado: os nomes reais entram depois, confirmados com o pet shop — nada é anunciado sem confirmação.</p>
+      <p class="lead-sec">Banho e tosa especialista, consultório e vacinas: os serviços do pet shop reunidos num lugar só, com contato direto para combinar os detalhes.</p>
       <div class="grade">
-        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#831843" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 38a16 16 0 0 1 32 0"/></svg><h3>Serviço a confirmar com o pet shop</h3><span class="tag">A confirmar</span></article>
-        <article class="cartao"><svg viewBox="0 0 48 48" fill="#9A3412" aria-hidden="true"><ellipse cx="15" cy="16" rx="4.5" ry="6.5" transform="rotate(-18 15 16)"/><ellipse cx="24" cy="11" rx="4.5" ry="6.5"/><ellipse cx="33" cy="16" rx="4.5" ry="6.5" transform="rotate(18 33 16)"/><ellipse cx="24" cy="30" rx="9" ry="7"/></svg><h3>Serviço a confirmar com o pet shop</h3><span class="tag">A confirmar</span></article>
-        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0B4F4A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M40 10a16 16 0 0 1 0 28"/></svg><h3>Serviço a confirmar com o pet shop</h3><span class="tag">A confirmar</span></article>
-        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 10a16 16 0 0 0 32 0"/></svg><h3>Serviço a confirmar com o pet shop</h3><span class="tag">A confirmar</span></article>
+        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#831843" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6c6 8 11 14.2 11 21a11 11 0 1 1-22 0c0-6.8 5-13 11-21Z"/><circle cx="19" cy="29" r="2.4" fill="#831843" stroke="none"/><circle cx="28" cy="34" r="1.8" fill="#831843" stroke="none"/></svg><h3>Banho</h3><p>Banho para o seu pet, dentro do serviço de banho e tosa especialista do pet shop.</p><span class="tag">Banho e tosa</span></article>
+        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="35" r="6"/><circle cx="13" cy="13" r="6"/><path d="M18 17 40 38M18 31 40 10"/></svg><h3>Tosa especialista</h3><p>Tosa feita por especialista, como o próprio pet shop apresenta o serviço.</p><span class="tag">Banho e tosa</span></article>
+        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#0B4F4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 15v18M15 24h18"/></svg><h3>Consultório</h3><p>Consultório para cuidar da saúde do seu pet, com contato direto com a loja.</p><span class="tag">Consultório e vacinas</span></article>
+        <article class="cartao"><svg viewBox="0 0 48 48" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m30 6 12 12M34 10l4 4M26 14l8 8-14 14-8-8 14-14ZM12 36l-5 5M20 28l4 4"/></svg><h3>Vacinas</h3><p>Vacinas para manter a proteção do seu pet em dia, combinadas direto com o pet shop.</p><span class="tag">Consultório e vacinas</span></article>
       </div>
     </div>
   </section>
@@ -309,10 +310,10 @@ img{max-width:100%;height:auto}
 <p class="prumo-kicker">Dúvidas frequentes</p>
 <h2 id="prumo-faq-titulo">Antes de chamar</h2>
 <div class="prumo-faq">
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Os itens apresentados nesta página são: a confirmar com o negocio. Detalhes, disponibilidade e condições são confirmados direto com Pet Shop 4 Pets 4 You.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Pet Shop 4 Pets 4 You? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Onde fica o pet shop Av. Octávio Mangabeira, 815, Lj 29 Pituba Sol Shopping · Pituba, Salvador/BA Endereço conforme o cadastro do negócio. Toque para abrir a rota no mapa.</p></div></div>
-<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">&#9662;</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário a confirmar direto com o negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb1" aria-expanded="true" aria-controls="prumo-fp1">O que aparece nesta prévia? <span class="caret" aria-hidden="true">+</span></button></h3><div class="faq-panel" id="prumo-fp1" role="region" aria-labelledby="prumo-fb1"><p>Nesta página você encontra os serviços do pet shop — banho e tosa especialista, consultório e vacinas — além do endereço e dos canais de contato. Detalhes, disponibilidade e condições são confirmados direto com Pet Shop 4 Pets 4 You.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb2" aria-expanded="true" aria-controls="prumo-fp2">Como falo com Pet Shop 4 Pets 4 You? <span class="caret" aria-hidden="true">+</span></button></h3><div class="faq-panel" id="prumo-fp2" role="region" aria-labelledby="prumo-fb2"><p>Pelos botões de contato desta página (WhatsApp ou Instagram). A conversa é direto com o negócio, sem intermediário.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb3" aria-expanded="true" aria-controls="prumo-fp3">Onde fica / onde atende? <span class="caret" aria-hidden="true">+</span></button></h3><div class="faq-panel" id="prumo-fp3" role="region" aria-labelledby="prumo-fb3"><p>Onde fica o pet shop Av. Octávio Mangabeira, 815, Lj 29 Pituba Sol Shopping · Pituba, Salvador/BA Endereço conforme o cadastro do negócio. Toque para abrir a rota no mapa.</p></div></div>
+<div class="prumo-faq-item"><h3><button type="button" class="faq-btn" id="prumo-fb4" aria-expanded="true" aria-controls="prumo-fp4">E preço e horário? <span class="caret" aria-hidden="true">+</span></button></h3><div class="faq-panel" id="prumo-fp4" role="region" aria-labelledby="prumo-fb4"><p>Preço e horário são informados direto pelo negócio — esta prévia conceitual não informa valores nem horários que não foram confirmados.</p></div></div>
 </div></div></section><!-- /prumo-motion-v1:faq -->
 </main>
 
@@ -333,7 +334,7 @@ img{max-width:100%;height:auto}
 /* prumo-motion-v1 */
 (function(){
 "use strict";
-var CFG = {"mode": "quiz", "options": ["Quero saber o que está disponível (a confirmar)", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571991147218", "instaHref": "https://instagram.com/4pets4you", "telHref": "", "ctaHref": "https://wa.me/5571991147218?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20mais%20informa%C3%A7%C3%B5es.", "ctaLabel": "WhatsApp"};
+var CFG = {"mode": "quiz", "options": ["Banho e tosa", "Consultório e vacinas", "Outro / ainda não sei"], "sectionIds": [], "channels": ["WhatsApp", "Instagram"], "waNumber": "5571991147218", "instaHref": "https://instagram.com/4pets4you", "telHref": "", "ctaHref": "https://wa.me/5571991147218?text=Ol%C3%A1%21%20Vim%20pela%20pr%C3%A9via%20do%20site%20e%20quero%20mais%20informa%C3%A7%C3%B5es.", "ctaLabel": "WhatsApp"};
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Reveal contido: IO, 1x por elemento, so com html.js (sem JS o conteudo fica visivel) */
 var targets = document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) li, main section:not(.hero) article, .prumo-faq-item, .prumo-card");
@@ -358,14 +359,16 @@ document.querySelectorAll(".faq-btn").forEach(function(btn,idx){
   if(!panel) return;
   var open = idx===0;
   btn.setAttribute("aria-expanded", open?"true":"false");
+  var caret0 = btn.querySelector(".caret"); if(caret0) caret0.textContent = open ? "\u2212" : "+";
   panel.hidden = !open;
   btn.addEventListener("click",function(){
     var willOpen = btn.getAttribute("aria-expanded")!=="true";
     document.querySelectorAll(".faq-btn").forEach(function(b){
       b.setAttribute("aria-expanded","false");
+      var c=b.querySelector(".caret"); if(c)c.textContent="+";
       var p=document.getElementById(b.getAttribute("aria-controls")); if(p)p.hidden=true;
     });
-    if(willOpen){ btn.setAttribute("aria-expanded","true"); panel.hidden=false; }
+    if(willOpen){ btn.setAttribute("aria-expanded","true"); var c2=btn.querySelector(".caret"); if(c2)c2.textContent="\u2212"; panel.hidden=false; }
   });
 });
 /* CTA fixo mobile pos-hero */
