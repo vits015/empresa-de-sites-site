@@ -392,7 +392,7 @@
       <div class="container faq-grid">
         <div class="secao-cabecalho faq-cabecalho" data-reveal>
           <h2 class="secao-titulo" id="faq-titulo">Perguntas de quem nunca contratou um site</h2>
-          <p class="secao-intro">Não achou a sua? Preencha o formulário aqui embaixo, monte e copie a mensagem pronta e cole no direct @prumostudi0 — sem compromisso. O formulário não envia nada sozinho.</p>
+          <p class="secao-intro">Não achou a sua? Preencha o formulário aqui embaixo e toque em “Enviar pedido de orçamento” — sem compromisso.</p>
         </div>
 
         <div class="faq-lista" data-reveal>
@@ -445,14 +445,13 @@
       <div class="container contato-grid">
         <div class="contato-texto" data-reveal>
           <h2 class="secao-titulo" id="contato-titulo">Vamos tirar seu site do papel?</h2>
-          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Preencha, toque em “Montar e copiar mensagem” e cole no direct @prumostudi0 — sem compromisso — ou chame direto no Instagram.</p>
-          <!-- #1898 modo honesto: FormSubmit NÃO ativado (#1712), formEndpoint vazio
-               em config.js. Formulário só monta/copia a mensagem p/ colar no direct
-               @prumostudi0; não envia, não captura e não promete resposta por e-mail.
-               Reativar endpoint só após ativação + teste real aprovado + carimbo QA. -->
-          <p class="contato-nota mono" id="contato-nota">você copia e cola no direct @prumostudi0 — este formulário não envia nem captura dados</p>
+          <p class="secao-intro">Conte o que seu negócio faz e o que você imagina. Toque em enviar: seu pedido já vai preenchido, sem compromisso.</p>
+          <!-- #2421: CTA principal é mailto p/ prumostudi015@gmail.com com
+               assunto/corpo montados dos campos (assets/js/form.js). Sem
+               copiar-colar: o botão abre o e-mail do visitante já preenchido. -->
+          <p class="contato-nota mono" id="contato-nota">Página única parecida com a prévia: R$ 250,00, prazo de 3 dias úteis, uma rodada de ajuste, pagamento por Pix. Outros formatos: orçamento personalizado.</p>
           <p class="contato-email" id="contato-email" hidden></p>
-          <p class="contato-divisor mono">prefere conversar antes de preencher?</p>
+          <p class="contato-divisor mono">Prefere conversar antes?</p>
           <a class="btn btn-direct" href="https://ig.me/m/prumostudi0" target="_blank" rel="noopener noreferrer" aria-label="Chamar no direct do Instagram da Prumo Studio (@prumostudi0), abre em nova aba">
             Chamar no direct <span class="btn-direct-handle">@prumostudi0</span> <span class="btn-seta" aria-hidden="true">→</span>
           </a>
@@ -496,15 +495,12 @@
           </div>
 
           <button class="btn btn-primario btn-grande btn-enviar" id="btn-enviar" type="submit">
-            Montar e copiar mensagem <span class="btn-seta" aria-hidden="true">→</span>
+            Enviar pedido de orçamento <span class="btn-seta" aria-hidden="true">→</span>
           </button>
 
           <div class="form-resultado" id="form-resultado" role="status" aria-live="polite" hidden>
             <p class="form-resultado-titulo" id="form-resultado-titulo"></p>
-            <label class="visualmente-oculto" for="form-mensagem-pronta">Mensagem montada para copiar</label>
-            <textarea class="form-mensagem-pronta" id="form-mensagem-pronta" rows="4" readonly hidden></textarea>
-            <a class="btn btn-primario" id="btn-direct-resultado" href="https://ig.me/m/prumostudi0" target="_blank" rel="noopener noreferrer" hidden>Abrir direct @prumostudi0 →</a>
-            <button class="btn btn-secundario" id="btn-copiar" type="button" hidden>Copiar mensagem</button>
+            <a class="btn btn-primario" id="btn-email-resultado" href="mailto:prumostudi015@gmail.com?subject=Pedido%20de%20or%C3%A7amento%20%E2%80%94%20site%20Prumo%20Studio" hidden>Abrir seu e-mail com o pedido preenchido →</a>
           </div>
         </form>
       </div>
